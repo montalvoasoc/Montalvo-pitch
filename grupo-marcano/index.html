@@ -11,7 +11,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Oswald:wght@500;600;700&family=Poppins:wght@400;500;600;700&family=Playfair+Display:ital,wght@1,500;1,600&display=swap" rel="stylesheet">
-<link rel="preload" as="image" href="assets/b/hero-poster.jpg">
+<link rel="preload" as="image" href="assets/seq/inicio.jpg">
 <style>
 :root{
   --verde:#008037; --verde-osc:#005C28; --verde-noche:#0C2B1B; --salvia:#56846A; --salvia-luz:#59A779;
@@ -64,19 +64,41 @@ header.nav.solid{box-shadow:0 10px 30px -22px rgba(0,0,0,.5)}
 .hamb{display:none;background:none;border:0;cursor:pointer;padding:.4rem}
 .hamb span{display:block;width:26px;height:2.5px;background:var(--tinta);margin:5px 0;border-radius:2px}
 
-/* HERO con video */
-.hero{position:relative;min-height:calc(100svh - 108px);display:flex;align-items:flex-end;padding:7rem 0 clamp(2.5rem,5vw,4rem);color:#fff;overflow:hidden;background:#3d6fb5}
-.hero-media{position:absolute;inset:0;z-index:0}
-.hero-media video{width:100%;height:100%;object-fit:cover;object-position:62% 50%}
-.hero::after{content:"";position:absolute;inset:0;z-index:1;background:linear-gradient(90deg,rgba(12,43,27,.82) 0%,rgba(12,43,27,.55) 38%,rgba(12,43,27,0) 70%),linear-gradient(0deg,rgba(12,43,27,.7) 0%,rgba(12,43,27,0) 40%)}
-.hero-in{position:relative;z-index:2}
-.hero h1{font:700 clamp(2.7rem,min(6vw,9.5vh),5.8rem)/.94 Oswald,sans-serif;text-transform:uppercase;color:#fff;max-width:15ch}
-.hero h1 .l{display:block;overflow:hidden;padding-bottom:.05em}
-.hero h1 .l>span{display:inline-block;animation:linea 1.2s var(--e) both}
-.hero h1 .l:nth-child(2)>span{animation-delay:.12s}.hero h1 .l:nth-child(3)>span{animation-delay:.24s}
-.hero h1 em{font:italic 500 .9em "Playfair Display",serif;text-transform:none;color:var(--arena)}
+/* HERO: secuencia controlada por el scroll */
+.secuencia{position:relative;height:330vh;padding:0;background:#3d6fb5}
+.sec-sticky{position:sticky;top:74px;height:calc(100svh - 74px);overflow:hidden;color:#fff}
+.sec-sticky canvas,.sec-poster{position:absolute;inset:0;width:100%;height:100%}
+.sec-poster{object-fit:cover;object-position:62% 50%}
+.sec-velo,.sec-velo2{position:absolute;inset:0;z-index:1;pointer-events:none}
+.sec-velo{background:linear-gradient(90deg,rgba(12,43,27,.82) 0%,rgba(12,43,27,.5) 38%,rgba(12,43,27,0) 70%),linear-gradient(0deg,rgba(12,43,27,.6) 0%,rgba(12,43,27,0) 35%)}
+.sec-velo2{background:linear-gradient(180deg,rgba(12,43,27,.78) 0%,rgba(12,43,27,.35) 30%,rgba(12,43,27,0) 55%);opacity:0}
+.hero-in{position:absolute;left:0;right:0;bottom:0;z-index:2;padding-bottom:clamp(1.6rem,5vh,4rem);will-change:transform,opacity}
+.agg{position:absolute;inset:0;z-index:3;display:flex;flex-direction:column;justify-content:space-between;padding:clamp(1.4rem,6vh,4rem) 0 clamp(1rem,4vh,2.6rem);opacity:0;visibility:hidden}
+.agg.on{visibility:visible}
+.agg-head{display:flex;justify-content:space-between;align-items:end;gap:2rem;flex-wrap:wrap}
+.agg-head .kicker{color:var(--arena)}
+.agg-head h2{color:#fff}.agg-head h2 em{color:var(--arena)}
+.agg-head p{color:#e3ece6;max-width:380px;font-size:.98rem}
+.agg-cards{display:grid;grid-template-columns:repeat(3,1fr);gap:1rem}
+.agg-card{display:flex;align-items:center;gap:1rem;background:rgba(247,246,243,.96);color:var(--tinta);border-radius:20px;padding:.7rem;box-shadow:0 24px 40px -22px rgba(0,0,0,.55);transition:background .3s}
+.agg-card:hover{background:#fff}
+.agg-card img{width:clamp(76px,9vw,118px);aspect-ratio:1;object-fit:cover;border-radius:14px;flex:none}
+.agg-card b{display:block;font:600 1.25rem/1.1 Oswald,sans-serif;text-transform:uppercase}
+.agg-card small{display:block;font-size:.8rem;color:var(--gris);margin:.2rem 0 .4rem}
+.agg-card span{font:600 .8rem Poppins,sans-serif;color:var(--verde-osc)}
+.agg-mas{justify-self:start;font:600 .85rem Poppins,sans-serif;color:#fff;border-bottom:1px solid currentColor;margin-top:.8rem;display:inline-block}
+.secuencia.quieto{height:auto}
+.secuencia.quieto .sec-sticky{position:relative;top:0;height:auto;min-height:calc(100svh - 74px)}
+.secuencia.quieto .hero-in{position:relative;padding-top:8rem}
+.secuencia.quieto canvas,.secuencia.quieto .sec-velo2{display:none}
+.secuencia.quieto .agg{position:relative;opacity:1;visibility:visible;background:linear-gradient(180deg,rgba(12,43,27,.8),rgba(12,43,27,.2)),url(assets/seq/fin.jpg) center/cover;min-height:80vh}
+.secuencia h1{font:700 clamp(2.7rem,min(6vw,9.5vh),5.8rem)/.94 Oswald,sans-serif;text-transform:uppercase;color:#fff;max-width:15ch}
+.secuencia h1 .l{display:block;overflow:hidden;padding-bottom:.05em}
+.secuencia h1 .l>span{display:inline-block;animation:linea 1.2s var(--e) both}
+.secuencia h1 .l:nth-child(2)>span{animation-delay:.12s}.secuencia h1 .l:nth-child(3)>span{animation-delay:.24s}
+.secuencia h1 em{font:italic 500 .9em "Playfair Display",serif;text-transform:none;color:var(--arena)}
 @keyframes linea{from{transform:translateY(108%)}}
-.hero p.sub{font-size:1.12rem;color:#e6efe9;margin:1.4rem 0 2rem;max-width:520px}
+.secuencia p.sub{font-size:1.12rem;color:#e6efe9;margin:1.4rem 0 2rem;max-width:520px}
 .hero-ctas{display:flex;gap:1rem;flex-wrap:wrap}
 .entra{animation:sube 1s var(--e) both}
 .d1{animation-delay:.4s}.d2{animation-delay:.52s}.d3{animation-delay:.7s}
@@ -120,7 +142,8 @@ header.nav.solid{box-shadow:0 10px 30px -22px rgba(0,0,0,.5)}
 .chips span{border:1px solid rgba(255,255,255,.35);border-radius:999px;padding:.3rem .85rem;font-size:.8rem;background:rgba(255,255,255,.08)}
 .panel-m .btn{align-self:flex-start}
 .cadena{margin-top:3.5rem;position:relative}
-.cadena svg{position:absolute;left:0;right:0;top:34px;width:100%;height:4px;overflow:visible}
+.cad-track{position:absolute;left:12.5%;right:12.5%;top:34px;height:3px;background:var(--linea);border-radius:3px;overflow:hidden}
+.cad-fill{position:absolute;inset:0;background:var(--verde);transform-origin:left;transform:scaleX(0)}
 .cadena-pasos{display:grid;grid-template-columns:repeat(4,1fr);gap:1rem;position:relative}
 .cpaso{text-align:center;padding:0 .5rem}
 .cpaso i{display:grid;place-items:center;width:70px;height:70px;margin:0 auto 1rem;border-radius:50%;background:#fff;border:2px solid var(--linea);transition:background .5s,border-color .5s,transform .6s var(--e)}
@@ -220,8 +243,11 @@ header.nav.solid{box-shadow:0 10px 30px -22px rgba(0,0,0,.5)}
 
 /* Planta: explorador de blocks */
 .planta-sec{background:#fff}
-.alpha-tag{display:inline-flex;align-items:center;gap:.6rem;background:var(--tinta);color:#fff;border-radius:999px;padding:.4rem 1rem .4rem .45rem;font:600 .8rem Poppins,sans-serif;margin-bottom:1.2rem}
-.alpha-tag b{display:grid;place-items:center;width:28px;height:28px;border-radius:50%;background:var(--arena);color:var(--tinta);font:700 .9rem Oswald,sans-serif}
+.alpha-logo{display:block;width:auto;height:66px;border-radius:14px}
+.alpha-tag{display:inline-block;line-height:0;margin-bottom:1.2rem}
+.panel-m img.alpha-logo{position:absolute;inset:auto;top:1.2rem;right:1.2rem;width:auto;height:58px;z-index:1;object-fit:contain;transform:none!important;box-shadow:0 8px 24px -10px rgba(0,0,0,.6)}
+.cap-txt .alpha-logo{height:74px;margin-bottom:1.2rem}
+.capitulo.planta .cap-txt small,.capitulo.planta .cap-txt h2 em,.pav .h2 em{color:#F07A52}
 .blk{display:grid;grid-template-columns:1.15fr .85fr;gap:2.5rem;margin-top:2.8rem;align-items:stretch}
 .blk-escena{position:relative;background:var(--hueso);border-radius:28px;overflow:hidden;min-height:440px;display:flex;flex-direction:column}
 .blk-escena .stage{position:relative;flex:1;min-height:340px}
@@ -377,18 +403,21 @@ footer{background:var(--tinta);color:#bdb8ad;padding:3.5rem 0 1.5rem}
   .menu{position:fixed;inset:74px 0 auto 0;background:var(--hueso);flex-direction:column;align-items:flex-start;padding:1.5rem 6%;gap:1.1rem;transform:translateY(-12px);opacity:0;visibility:hidden;transition:transform .3s,opacity .3s,visibility .3s;box-shadow:0 20px 30px -20px rgba(0,0,0,.3)}
   .menu.open{transform:none;opacity:1;visibility:visible}
   .hamb{display:block}
-  .hero::after{background:linear-gradient(0deg,rgba(12,43,27,.92) 0%,rgba(12,43,27,.6) 55%,rgba(12,43,27,.15) 100%)}
+  .sec-velo{background:linear-gradient(0deg,rgba(12,43,27,.92) 0%,rgba(12,43,27,.55) 55%,rgba(12,43,27,.1) 100%)}
+  .agg-cards{grid-template-columns:1fr;gap:.6rem}
+  .agg-card{padding:.5rem}.agg-card img{width:64px}
+  .agg-head p{display:none}
   .dos-head,.hist-grid,.corte-grid,.calc-grid,.mv-grid,.cotiza-grid,.trans-grid,.blk,.pav-grid{grid-template-columns:1fr}
   .marcas{flex-direction:column;height:auto}
   .panel-m{min-height:440px}
   .panel-m:hover,.panel-m:focus-within{flex:1}
   .cadena-pasos{grid-template-columns:repeat(2,1fr);row-gap:2rem}
-  .cadena svg{display:none}
+  .cad-track{display:none}
   .hist-foto{position:relative;top:0;height:340px}
   .hito{min-height:0;padding:2rem 0;opacity:1}
   .cap-in{grid-template-columns:1fr;gap:0}
   .cap-num{font-size:6rem;margin-bottom:.8rem}
-  .hero-media video{object-position:80% 50%}
+  .sec-poster{object-position:72% 50%}
   .trans-foto{aspect-ratio:16/10}
 }
 @media (max-width:560px){
@@ -399,6 +428,11 @@ footer{background:var(--tinta);color:#bdb8ad;padding:3.5rem 0 1.5rem}
   .blk-escena{min-height:360px}
   .blk-escena .stage{min-height:240px}
   .cap-datos{gap:1.4rem}
+  .secuencia h1{font-size:2.5rem}
+  .secuencia p.sub{font-size:.95rem;margin:1rem 0 1.3rem}
+  .hero-in .marcas-mini{display:none}
+  .hero-pie{margin-top:1rem;padding-top:1rem}
+  .panel-m img.alpha-logo{height:44px}
 }
 </style>
 <script src="assets/fx.js" defer></script>
@@ -425,12 +459,14 @@ footer{background:var(--tinta);color:#bdb8ad;padding:3.5rem 0 1.5rem}
   </div>
 </header>
 
-<!-- HERO -->
-<section class="hero" id="inicio">
-  <div class="hero-media">
-    <video class="vid" muted loop playsinline preload="metadata" poster="assets/b/hero-poster.jpg" aria-hidden="true"><source src="assets/b/hero.mp4" type="video/mp4"></video>
-  </div>
-  <div class="wrap hero-in">
+<!-- HERO: la cámara sigue la grava hasta el montículo -->
+<section class="secuencia" id="inicio">
+  <div class="sec-sticky">
+    <img class="sec-poster" src="assets/seq/inicio.jpg" alt="" aria-hidden="true">
+    <canvas id="secCanvas" aria-hidden="true"></canvas>
+    <div class="sec-velo" id="secVelo"></div>
+    <div class="sec-velo2" id="secVelo2"></div>
+    <div class="wrap hero-in">
     <h1><span class="l"><span>La base</span></span><span class="l"><span>de tu obra <em>sale</em></span></span><span class="l"><span>de nuestra mina</span></span></h1>
     <p class="sub entra d1">Desde 1972 extraemos agregados en nuestra mina de Bajos de Haina y, con Prefabricados Alpha, fabricamos blocks y pavimentos. Todo lo que tu proyecto necesita, de un solo grupo.</p>
     <div class="hero-ctas entra d2">
@@ -443,6 +479,21 @@ footer{background:var(--tinta);color:#bdb8ad;padding:3.5rem 0 1.5rem}
         <a href="#planta"><b>02</b><span><strong>Prefabricados Alpha · La planta</strong>Blocks y pavimentos</span></a>
       </div>
       <div class="desliza" aria-hidden="true">DESLIZA <i></i></div>
+    </div>
+  </div>
+    <div class="agg" id="agg">
+      <div class="wrap agg-head">
+        <div><span class="kicker">De la mina a tu obra</span><h2 class="h2">Nuestros <em>agregados</em></h2></div>
+        <p>Arenas, gravillas y gravas clasificadas en nuestra mina de Bajos de Haina.</p>
+      </div>
+      <div class="wrap">
+        <div class="agg-cards">
+          <a class="agg-card" href="#cantera" data-ag="1"><img src="assets/arena-lavada.jpg" alt="Arena Itabo Lavada" loading="lazy"><div><b>Arena</b><small>Itabo seca y lavada</small><span>Ver ficha →</span></div></a>
+          <a class="agg-card" href="#cantera" data-ag="2"><img src="assets/gravilla.jpg" alt="Gravilla" loading="lazy"><div><b>Gravilla</b><small>Media-fina, buen drenaje</small><span>Ver ficha →</span></div></a>
+          <a class="agg-card" href="#cantera" data-ag="4"><img src="assets/grava.jpg" alt="Grava" loading="lazy"><div><b>Grava</b><small>Mediana a grande</small><span>Ver ficha →</span></div></a>
+        </div>
+        <a class="agg-mas" href="#cantera">Ver los 6 agregados del catálogo</a>
+      </div>
     </div>
   </div>
 </section>
@@ -469,6 +520,7 @@ footer{background:var(--tinta);color:#bdb8ad;padding:3.5rem 0 1.5rem}
       <article class="panel-m planta">
         <img src="assets/b/blocks-patio.jpg" alt="Patio de blocks de Prefabricados Alpha" loading="lazy">
         <span class="num">02</span>
+        <img class="alpha-logo" src="assets/alpha-logo.jpg" alt="Logo de Prefabricados Alpha" width="271" height="84" loading="lazy">
         <small>Prefabricados Alpha · desde los 90</small>
         <h3>La planta</h3>
         <p>Nuestra planta de prefabricados fabrica blocks de concreto y pavimentos para muros, patios, aceras y parqueos.</p>
@@ -477,7 +529,7 @@ footer{background:var(--tinta);color:#bdb8ad;padding:3.5rem 0 1.5rem}
       </article>
     </div>
     <div class="cadena" id="cadena">
-      <svg viewBox="0 0 100 1" preserveAspectRatio="none" aria-hidden="true"><line x1="12.5" y1=".5" x2="87.5" y2=".5" stroke="#DAD7CF" vector-effect="non-scaling-stroke" style="stroke-width:2px"/><line id="cadLinea" x1="12.5" y1=".5" x2="87.5" y2=".5" stroke="#008037" vector-effect="non-scaling-stroke" style="stroke-width:3px" pathLength="1" stroke-dasharray="1" stroke-dashoffset="1"/></svg>
+      <div class="cad-track" aria-hidden="true"><div class="cad-fill" id="cadLinea"></div></div>
       <div class="cadena-pasos">
         <div class="cpaso"><i><svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M2 20h20M4 20l5-9 3 4 3-6 5 11"/></svg></i><em>Grupo Marcano</em><b>Extraemos</b><span>Agregados de mina propia</span></div>
         <div class="cpaso"><i><svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 6h16l-3 6H7z"/><path d="M8 16h2M14 16h2M12 12v8"/></svg></i><em>Grupo Marcano</em><b>Procesamos</b><span>Clasificado y lavado</span></div>
@@ -583,6 +635,7 @@ footer{background:var(--tinta);color:#bdb8ad;padding:3.5rem 0 1.5rem}
   <div class="wrap cap-in">
     <div class="cap-num" aria-hidden="true">02</div>
     <div class="cap-txt">
+      <img class="alpha-logo" src="assets/alpha-logo.jpg" alt="Prefabricados Alpha" width="271" height="84" loading="lazy">
       <small>Prefabricados Alpha · Una empresa de Grupo Marcano</small>
       <h2 data-fx="line">La planta, <em>bloque a bloque</em></h2>
       <p>Desde los años 90, Prefabricados Alpha fabrica los blocks de concreto y pavimentos del grupo, con medidas, rendimiento y peso documentados en ficha técnica.</p>
@@ -593,7 +646,7 @@ footer{background:var(--tinta);color:#bdb8ad;padding:3.5rem 0 1.5rem}
 
 <section class="planta-sec" id="blocks">
   <div class="wrap">
-    <span class="alpha-tag"><b>A</b>Prefabricados Alpha</span>
+    <span class="alpha-tag"><img class="alpha-logo" src="assets/alpha-logo.jpg" alt="Prefabricados Alpha" width="271" height="84"></span>
     <h2 data-fx="line" class="h2">Elige tu <em>block</em></h2>
     <p class="lead" style="margin-top:1rem">Compara las cinco medidas: cuántas unidades entran por metro cuadrado, cuánto pesan y cuál es su grosor.</p>
     <div class="blk">
@@ -654,7 +707,7 @@ footer{background:var(--tinta);color:#bdb8ad;padding:3.5rem 0 1.5rem}
 
 <section class="pav" id="pavimentos">
   <div class="wrap">
-    <span class="alpha-tag" style="background:#fff;color:var(--tinta)"><b>A</b>Prefabricados Alpha</span>
+    <span class="alpha-tag"><img class="alpha-logo" src="assets/alpha-logo.jpg" alt="Prefabricados Alpha" width="271" height="84" loading="lazy"></span>
     <h2 data-fx="line" class="h2">Pavimentos <em>que se notan</em></h2>
     <p class="lead" style="margin-top:1rem">Cinco formatos para patios, aceras, parqueos y áreas verdes. Se presentan solos, o elige uno.</p>
     <div class="pav-grid">
@@ -893,17 +946,38 @@ $('#cintaIn').innerHTML+=$('#cintaIn').innerHTML;
 $$('video.vid').forEach(v=>{if(quieto)return;
  new IntersectionObserver(es=>{if(es[0].isIntersecting){if(v.preload!=='auto')v.preload='auto';const p=v.play();if(p)p.catch(()=>{})}else v.pause()},{threshold:.1}).observe(v)});
 
+// ---- Hero: secuencia de cuadros controlada por el scroll ----
+const SEQ_N=121,sec=$('#inicio'),cv=$('#secCanvas'),ctx=cv.getContext('2d'),heroIn=sec.querySelector('.hero-in'),velo=$('#secVelo'),velo2=$('#secVelo2'),agg=$('#agg'),aggCards=$$('.agg-card');
+const cuadros=[];let fAct=0,fObj=0,seqP=0,dibujado=-1;
+$$('.agg-card').forEach(a=>a.addEventListener('click',()=>ficha(+a.dataset.ag)));
+function dibuja(i){let k=i;while(k>0&&!cuadros[k]?.complete)k--;const im=cuadros[k];if(!im||!im.complete||!im.naturalWidth||k===dibujado)return;dibujado=k;
+ const w=cv.clientWidth,h=cv.clientHeight,dpr=Math.min(devicePixelRatio||1,2);if(cv.width!==Math.round(w*dpr)){cv.width=Math.round(w*dpr);cv.height=Math.round(h*dpr)}
+ const s=Math.max(cv.width/im.naturalWidth,cv.height/im.naturalHeight),dw=im.naturalWidth*s,dh=im.naturalHeight*s,fx=innerWidth<860?.72:.62;
+ ctx.drawImage(im,(cv.width-dw)*fx,(cv.height-dh)/2,dw,dh);}
+if(quieto){sec.classList.add('quieto')}else{
+ const carga=i=>new Promise(r=>{const im=new Image();im.decoding='async';im.onload=im.onerror=()=>{r();if(i===Math.round(fAct))dibujado=-1};im.src=`assets/seq/f${String(i+1).padStart(3,'0')}.webp`;cuadros[i]=im});
+ (async()=>{await carga(0);dibujado=-1;dibuja(0);const orden=[];for(let st=8;st>=1;st=st>>1)for(let i=0;i<SEQ_N;i+=st)if(!cuadros[i])orden.push(i);
+  for(let i=0;i<orden.length;i+=6)await Promise.all(orden.slice(i,i+6).map(carga));})();
+ (function bucle(){fAct+=(fObj-fAct)*.18;if(Math.abs(fObj-fAct)<.05)fAct=fObj;const r=Math.round(fAct);if(r!==dibujado||dibujado<0)dibuja(r);requestAnimationFrame(bucle)})();
+ addEventListener('resize',()=>{dibujado=-1});}
+function secScroll(){if(quieto)return;const r=sec.getBoundingClientRect(),alto=sec.offsetHeight-(innerHeight-74);seqP=clamp(-r.top/alto,0,1);
+ fObj=clamp(seqP/.8,0,1)*(SEQ_N-1);
+ const a=clamp(seqP/.22,0,1);heroIn.style.opacity=1-a;heroIn.style.transform=`translate3d(0,${-a*90}px,0)`;heroIn.style.visibility=a>=1?'hidden':'visible';velo.style.opacity=1-a*.85;
+ const k=clamp((seqP-.76)/.16,0,1);agg.style.opacity=k;agg.classList.toggle('on',k>.02);velo2.style.opacity=k;
+ agg.querySelector('.agg-head').style.transform=`translate3d(0,${(1-k)*-30}px,0)`;
+ aggCards.forEach((c,i)=>{const ki=clamp((seqP-.78-i*.035)/.12,0,1);c.style.opacity=ki;c.style.transform=`translate3d(0,${(1-ki)*70}px,0)`});}
+
 // ---- Scroll ----
 const hitos=$$('.hito'),hImgs=$$('#histFoto img'),hAnio=$('#histAnio');let hAct=0;
 const tira=$('#tira'),op=$('#operacion'),cad=$('#cadena'),cadL=$('#cadLinea'),cpasos=$$('.cpaso'),camBox=$('#camion'),cam=camBox.querySelector('svg');
 const pars=$$('[data-par]'),secs=['marcas','mina','planta','calculadora','contacto'].map(id=>document.getElementById(id)),links=$$('.menu a:not(.btn)');
-function onScroll(){const vh=innerHeight,sy=scrollY,max=document.documentElement.scrollHeight-vh;
+function onScroll(){secScroll();const vh=innerHeight,sy=scrollY,max=document.documentElement.scrollHeight-vh;
   $('#prog').style.transform=`scaleX(${max>0?sy/max:0})`;
   hdr.classList.toggle('solid',sy>30);
   let act=0;hitos.forEach((h,i)=>{if(h.getBoundingClientRect().top<vh*.55)act=i});
   if(act!==hAct){hAct=act;hitos.forEach((h,i)=>h.classList.toggle('on',i===act));hImgs.forEach((im,i)=>im.classList.toggle('on',i===act));hAnio.textContent=hitos[act].dataset.anio}
   const rc=cad.getBoundingClientRect(),kc=quieto?1:clamp((vh*.9-rc.top)/(vh*.45),0,1);
-  cadL.style.strokeDashoffset=1-kc;cpasos.forEach((p,i)=>p.classList.toggle('on',kc>0&&kc>=i/3-.001));
+  cadL.style.transform=`scaleX(${kc})`;cpasos.forEach((p,i)=>p.classList.toggle('on',kc>0&&kc>=i/3-.001));
   let sa=0;secs.forEach((s,i)=>{if(s.getBoundingClientRect().top<vh*.4)sa=i+1});links.forEach((l,i)=>l.classList.toggle('act',i+1===sa));
   if(quieto)return;
   const rb=camBox.getBoundingClientRect(),kb=clamp((vh-rb.top)/(vh*.9),0,1);cam.style.transform=`translateX(${kb*(rb.width-170)}px)`;
