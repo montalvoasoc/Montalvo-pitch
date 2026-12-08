@@ -3,15 +3,16 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Grupo Marcano · La mina y Prefabricados Alpha — Propuesta de sitio web</title>
+<title>Grupo Marcano · Agregados, blocks y pavimentos desde 1972</title>
 <meta name="robots" content="noindex, nofollow">
-<meta name="description" content="Propuesta de sitio web para Grupo Marcano SRL: agregados desde nuestra mina y blocks y pavimentos de Prefabricados Alpha, desde 1972. Preparada por Montalvo.">
+<meta name="description" content="Agregados de nuestra mina en Bajos de Haina, transporte hasta tu obra, y blocks y pavimentos de Prefabricados Alpha. Calcula tus blocks y cotiza tu material con Grupo Marcano.">
 <meta name="theme-color" content="#008037">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23EFEEEB'/%3E%3Cpath d='M6 54 22 16l10 20 10-20 16 38z' fill='%23008037'/%3E%3Cpath d='M12 54l10-18 10 18zm20 0 10-18 10 18z' fill='%23DDB791'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Oswald:wght@500;600;700&family=Poppins:wght@400;500;600;700&family=Playfair+Display:ital,wght@1,500;1,600&display=swap" rel="stylesheet">
-<link rel="preload" as="image" href="assets/seq/inicio.jpg">
+<link rel="preload" as="image" href="assets/seq/portada-movil.webp" media="(max-width: 859px)" fetchpriority="high">
+<link rel="preload" as="image" href="assets/seq/portada.webp" media="(min-width: 860px)" fetchpriority="high">
 <style>
 :root{
   --verde:#008037; --verde-osc:#005C28; --verde-noche:#0C2B1B; --salvia:#56846A; --salvia-luz:#59A779;
@@ -28,6 +29,7 @@ a{color:inherit;text-decoration:none}
 button{font:inherit;color:inherit}
 ::selection{background:var(--verde);color:#fff}
 :focus-visible{outline:3px solid var(--verde);outline-offset:3px;border-radius:4px}
+:is(.secuencia,.capitulo,.cantera,.pav,.operacion,.mv,footer,.panel-m) :focus-visible{outline-color:var(--arena)}
 .wrap{width:min(1220px,92%);margin-inline:auto}
 section{padding:clamp(4.5rem,9vw,8rem) 0}
 .h2{font:600 clamp(2.3rem,5.4vw,4.4rem) Oswald,sans-serif;text-transform:uppercase;letter-spacing:.005em}
@@ -47,8 +49,10 @@ section{padding:clamp(4.5rem,9vw,8rem) 0}
 
 /* Barra de progreso, franja y navegación */
 .progreso{position:fixed;left:0;top:0;height:3px;width:100%;background:var(--verde);transform-origin:left;transform:scaleX(0);z-index:80}
-.propuesta{background:var(--tinta);color:#d9d6cf;font-size:.8rem;text-align:center;padding:.5rem 1rem}
-.propuesta b{color:#fff}
+.saltar{position:absolute;left:1rem;top:-60px;z-index:100;background:var(--tinta);color:#fff;padding:.7rem 1.1rem;border-radius:10px;font-weight:600}
+.saltar:focus{top:.6rem}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+main:focus{outline:0}
 header.nav{position:sticky;top:0;z-index:50;background:rgba(239,238,235,.9);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);transition:box-shadow .3s}
 header.nav.solid{box-shadow:0 10px 30px -22px rgba(0,0,0,.5)}
 .nav-in{display:flex;align-items:center;justify-content:space-between;height:74px}
@@ -61,7 +65,7 @@ header.nav.solid{box-shadow:0 10px 30px -22px rgba(0,0,0,.5)}
 .menu a:not(.btn)::after{content:"";position:absolute;left:0;right:0;bottom:-2px;height:2px;background:var(--verde);transform:scaleX(0);transform-origin:right;transition:transform .45s var(--e)}
 .menu a:not(.btn):hover::after,.menu a.act::after{transform:scaleX(1);transform-origin:left}
 .menu .btn{padding:.7rem 1.3rem}
-.hamb{display:none;background:none;border:0;cursor:pointer;padding:.4rem}
+.hamb{display:none;background:none;border:0;cursor:pointer;padding:.4rem;order:3}
 .hamb span{display:block;width:26px;height:2.5px;background:var(--tinta);margin:5px 0;border-radius:2px}
 
 /* HERO: secuencia controlada por el scroll */
@@ -69,12 +73,14 @@ header.nav.solid{box-shadow:0 10px 30px -22px rgba(0,0,0,.5)}
 .sec-sticky{position:sticky;top:74px;height:calc(100svh - 74px);overflow:hidden;color:#fff}
 .sec-sticky canvas,.sec-poster{position:absolute;inset:0;width:100%;height:100%}
 .sec-poster{object-fit:cover;object-position:62% 50%}
+.sec-sticky canvas{opacity:0;transition:opacity .4s}
+.sec-sticky canvas.listo{opacity:1}
 .sec-velo,.sec-velo2{position:absolute;inset:0;z-index:1;pointer-events:none}
-.sec-velo{background:linear-gradient(90deg,rgba(12,43,27,.82) 0%,rgba(12,43,27,.5) 38%,rgba(12,43,27,0) 70%),linear-gradient(0deg,rgba(12,43,27,.6) 0%,rgba(12,43,27,0) 35%)}
+.sec-velo{background:linear-gradient(90deg,rgba(12,43,27,.84) 0%,rgba(12,43,27,.76) 42%,rgba(12,43,27,.35) 58%,rgba(12,43,27,0) 74%),linear-gradient(0deg,rgba(12,43,27,.6) 0%,rgba(12,43,27,0) 35%)}
 .sec-velo2{background:linear-gradient(180deg,rgba(12,43,27,.78) 0%,rgba(12,43,27,.35) 30%,rgba(12,43,27,0) 55%);opacity:0}
 .hero-in{position:absolute;left:0;right:0;bottom:0;z-index:2;padding-bottom:clamp(1.6rem,5vh,4rem);will-change:transform,opacity}
-.agg{position:absolute;inset:0;z-index:3;display:flex;flex-direction:column;justify-content:space-between;padding:clamp(1.4rem,6vh,4rem) 0 clamp(1rem,4vh,2.6rem);opacity:0;visibility:hidden}
-.agg.on{visibility:visible}
+.agg{position:absolute;inset:0;z-index:3;display:flex;flex-direction:column;justify-content:space-between;padding:clamp(1.4rem,6vh,4rem) 0 clamp(1rem,4vh,2.6rem);opacity:0;pointer-events:none}
+.agg.on{pointer-events:auto}
 .agg-head{display:flex;justify-content:space-between;align-items:end;gap:2rem;flex-wrap:wrap}
 .agg-head .kicker{color:var(--arena)}
 .agg-head h2{color:#fff}.agg-head h2 em{color:var(--arena)}
@@ -86,12 +92,13 @@ header.nav.solid{box-shadow:0 10px 30px -22px rgba(0,0,0,.5)}
 .agg-card b{display:block;font:600 1.25rem/1.1 Oswald,sans-serif;text-transform:uppercase}
 .agg-card small{display:block;font-size:.8rem;color:var(--gris);margin:.2rem 0 .4rem}
 .agg-card span{font:600 .8rem Poppins,sans-serif;color:var(--verde-osc)}
-.agg-mas{justify-self:start;font:600 .85rem Poppins,sans-serif;color:#fff;border-bottom:1px solid currentColor;margin-top:.8rem;display:inline-block}
+.agg-mas{font:600 .85rem Poppins,sans-serif;color:#fff;background:rgba(12,43,27,.82);padding:.45rem 1rem;border-radius:999px;margin-top:.8rem;display:inline-block;text-decoration:underline;text-underline-offset:3px}
 .secuencia.quieto{height:auto}
 .secuencia.quieto .sec-sticky{position:relative;top:0;height:auto;min-height:calc(100svh - 74px)}
 .secuencia.quieto .hero-in{position:relative;padding-top:8rem}
 .secuencia.quieto canvas,.secuencia.quieto .sec-velo2{display:none}
-.secuencia.quieto .agg{position:relative;opacity:1;visibility:visible;background:linear-gradient(180deg,rgba(12,43,27,.8),rgba(12,43,27,.2)),url(assets/seq/fin.jpg) center/cover;min-height:80vh}
+.secuencia.quieto .agg{position:relative;opacity:1;pointer-events:auto;gap:3rem;background:linear-gradient(180deg,rgba(12,43,27,.85),rgba(12,43,27,.35) 60%,rgba(12,43,27,.2)),url(assets/seq/fin.webp) center 70%/cover;min-height:80vh;padding:clamp(3rem,8vh,5rem) 0 2.5rem}
+.secuencia.quieto .sec-poster{object-position:center}
 .secuencia h1{font:700 clamp(2.7rem,min(6vw,9.5vh),5.8rem)/.94 Oswald,sans-serif;text-transform:uppercase;color:#fff;max-width:15ch}
 .secuencia h1 .l{display:block;overflow:hidden;padding-bottom:.05em}
 .secuencia h1 .l>span{display:inline-block;animation:linea 1.2s var(--e) both}
@@ -119,10 +126,9 @@ header.nav.solid{box-shadow:0 10px 30px -22px rgba(0,0,0,.5)}
 
 /* Marquesina de materiales */
 .cinta{background:var(--arena);overflow:hidden;padding:1.1rem 0;border-block:1px solid rgba(35,35,35,.12)}
-.cinta-in{display:flex;width:max-content;animation:corre 38s linear infinite}
+.cinta-in{display:flex;width:max-content;will-change:transform}
 .cinta span{font:600 clamp(1.4rem,2.6vw,2.1rem) Oswald,sans-serif;text-transform:uppercase;letter-spacing:.04em;color:var(--tinta);padding-right:2.2rem;white-space:nowrap;display:flex;align-items:center;gap:2.2rem}
 .cinta span::after{content:"";width:12px;height:12px;border-radius:50%;background:var(--verde)}
-@keyframes corre{to{transform:translateX(-50%)}}
 
 /* Dos marcas */
 .dos-head{display:grid;grid-template-columns:1fr 1fr;gap:3rem;align-items:end;margin-bottom:3rem}
@@ -171,7 +177,7 @@ header.nav.solid{box-shadow:0 10px 30px -22px rgba(0,0,0,.5)}
 /* Capítulos con video */
 .capitulo{position:relative;min-height:92vh;display:flex;align-items:flex-end;color:#fff;overflow:hidden;padding:0 0 clamp(3rem,6vw,5rem);isolation:isolate}
 .capitulo .fondo{position:absolute;inset:-8% 0;z-index:-2}
-.capitulo .fondo video{width:100%;height:100%;object-fit:cover}
+.capitulo .fondo video,.capitulo .fondo .cap-poster{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
 .capitulo::before{content:"";position:absolute;inset:0;z-index:-1}
 .capitulo.mina::before{background:linear-gradient(0deg,rgba(0,50,22,.92) 0%,rgba(0,50,22,.45) 50%,rgba(0,50,22,.1) 100%)}
 .capitulo.planta::before{background:linear-gradient(0deg,rgba(30,30,30,.94) 0%,rgba(30,30,30,.45) 50%,rgba(30,30,30,.1) 100%)}
@@ -292,6 +298,21 @@ header.nav.solid{box-shadow:0 10px 30px -22px rgba(0,0,0,.5)}
 .resultado small{font-size:.75rem;opacity:.9}
 .calc-nota{font-size:.78rem;color:var(--gris);margin-top:.6rem}
 
+/* Controles de movimiento */
+.pausa{display:inline-flex;align-items:center;gap:.5rem;border:1.5px solid currentColor;background:transparent;border-radius:999px;padding:.5rem 1rem;font:600 .82rem Poppins,sans-serif;cursor:pointer;color:inherit}
+.pausa svg{width:14px;height:14px;fill:currentColor}
+.pausa:hover{background:rgba(255,255,255,.1)}
+.vid-ctrl{position:absolute;right:clamp(1rem,4vw,2.5rem);bottom:clamp(1rem,4vw,2.5rem);z-index:2;color:#fff;background:rgba(0,0,0,.35);backdrop-filter:blur(6px)}
+.pav-ctrl{display:flex;justify-content:space-between;align-items:center;gap:1rem;margin-top:.4rem;color:#e7e2d8;font-size:.8rem}
+/* Calculadora: explicación */
+.muro-exp{font-size:.85rem;color:var(--gris);margin-top:.8rem;line-height:1.55}
+.desp-nota{font-size:.85rem;color:var(--tinta);background:var(--hueso);border-radius:12px;padding:.7rem .9rem;margin-top:-.4rem}
+.resumen{background:#E8F3EC;border:1.5px solid #B9DCC6;border-radius:14px;padding:.8rem 1rem;font-size:.88rem;margin-bottom:.4rem}
+.resumen b{color:var(--verde-osc)}
+.mapa-fachada{position:relative;width:100%;height:100%;display:grid;place-items:center;background:radial-gradient(circle at 70% 30%,#14563A,#0C2B1B 70%);color:#fff;text-align:center;padding:1.5rem}
+.mapa-fachada p{margin:.6rem 0 1.2rem;color:#e3ece6}
+.mapa-fachada .acciones{display:flex;gap:.8rem;flex-wrap:wrap;justify-content:center}
+
 /* Pavimentos */
 .pav{background:var(--tinta);color:#fff}
 .pav .h2{color:#fff}.pav .h2 em{color:var(--arena)}
@@ -371,12 +392,6 @@ form.pedido .btn{width:100%;justify-content:center;margin-top:1.3rem}
 .familia p.cita{font:italic 500 clamp(1.5rem,3.2vw,2.5rem)/1.35 "Playfair Display",serif;max-width:900px;margin:0 auto 1.6rem}
 .familia span{font:600 .95rem Oswald,sans-serif;letter-spacing:.4em;color:var(--verde)}
 
-.logos{background:#fff}
-.logos-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:1rem;margin-top:2.6rem}
-.logos figure{background:var(--hueso);border-radius:22px;overflow:hidden;border:2px solid transparent;transition:border-color .3s,transform .5s var(--e)}
-.logos figure:hover{border-color:var(--verde);transform:translateY(-4px)}
-.logos figcaption{padding:1rem 1.2rem;font-size:.88rem;color:var(--gris)}
-.logos figcaption b{display:block;color:var(--tinta);font:600 1.1rem Oswald,sans-serif;text-transform:uppercase}
 
 footer{background:var(--tinta);color:#bdb8ad;padding:3.5rem 0 1.5rem}
 .foot{display:flex;justify-content:space-between;gap:2rem;flex-wrap:wrap;align-items:center}
@@ -396,14 +411,13 @@ footer{background:var(--tinta);color:#bdb8ad;padding:3.5rem 0 1.5rem}
 }
 @media (max-width:1020px){
   .valores{grid-template-columns:repeat(3,1fr);row-gap:2rem}
-  .logos-grid{grid-template-columns:repeat(2,1fr)}
   .guia-box{grid-template-columns:1fr}
 }
 @media (max-width:860px){
   .menu{position:fixed;inset:74px 0 auto 0;background:var(--hueso);flex-direction:column;align-items:flex-start;padding:1.5rem 6%;gap:1.1rem;transform:translateY(-12px);opacity:0;visibility:hidden;transition:transform .3s,opacity .3s,visibility .3s;box-shadow:0 20px 30px -20px rgba(0,0,0,.3)}
   .menu.open{transform:none;opacity:1;visibility:visible}
   .hamb{display:block}
-  .sec-velo{background:linear-gradient(0deg,rgba(12,43,27,.92) 0%,rgba(12,43,27,.55) 55%,rgba(12,43,27,.1) 100%)}
+  .sec-velo{background:linear-gradient(0deg,rgba(9,30,18,.35),rgba(9,30,18,0) 40%),rgba(9,30,18,.62)}
   .agg-cards{grid-template-columns:1fr;gap:.6rem}
   .agg-card{padding:.5rem}.agg-card img{width:64px}
   .agg-head p{display:none}
@@ -417,11 +431,11 @@ footer{background:var(--tinta);color:#bdb8ad;padding:3.5rem 0 1.5rem}
   .hito{min-height:0;padding:2rem 0;opacity:1}
   .cap-in{grid-template-columns:1fr;gap:0}
   .cap-num{font-size:6rem;margin-bottom:.8rem}
-  .sec-poster{object-position:72% 50%}
+  .secuencia.quieto .sec-poster{object-position:50% 30%}
   .trans-foto{aspect-ratio:16/10}
 }
 @media (max-width:560px){
-  .campos,.valores,.logos-grid,.obras{grid-template-columns:1fr}
+  .campos,.valores,.obras{grid-template-columns:1fr}
   .dos{grid-template-columns:1fr}
   form.pedido,.calc-box{padding:1.5rem}
   .marca small{display:none}
@@ -430,7 +444,9 @@ footer{background:var(--tinta);color:#bdb8ad;padding:3.5rem 0 1.5rem}
   .cap-datos{gap:1.4rem}
   .secuencia h1{font-size:2.5rem}
   .secuencia p.sub{font-size:.95rem;margin:1rem 0 1.3rem}
-  .hero-in .marcas-mini{display:none}
+  .marcas-mini a{flex:1 1 100%;padding:.55rem .9rem .55rem .55rem}
+  .marcas-mini b{width:32px;height:32px}
+  .secuencia.quieto .hero-in{padding-top:3.5rem}
   .hero-pie{margin-top:1rem;padding-top:1rem}
   .panel-m img.alpha-logo{height:44px}
 }
@@ -438,8 +454,8 @@ footer{background:var(--tinta);color:#bdb8ad;padding:3.5rem 0 1.5rem}
 <script src="assets/fx.js" defer></script>
 </head>
 <body>
+<a class="saltar" href="#contenido">Saltar al contenido</a>
 <div class="progreso" id="prog"></div>
-<div class="propuesta"><b>Propuesta de diseño</b> para Grupo Marcano SRL · Preparada por Montalvo · No es el sitio oficial</div>
 
 <header class="nav" id="hdr">
   <div class="wrap nav-in">
@@ -447,7 +463,8 @@ footer{background:var(--tinta);color:#bdb8ad;padding:3.5rem 0 1.5rem}
       <svg viewBox="0 0 60 50" aria-hidden="true"><path d="M2 48 18 6l12 22L42 6l16 42z" fill="#008037"/><path d="M8 48l10-20 10 20zm24 0 10-20 10 20z" fill="#DDB791"/><g fill="#DDB791"><circle cx="47" cy="14" r="1.6"/><circle cx="49.5" cy="19" r="1.6"/><circle cx="52" cy="24" r="1.6"/><circle cx="54" cy="29.5" r="1.6"/></g></svg>
       <div><span>Grupo Marcano</span><small>DESDE 1972</small></div>
     </a>
-    <nav class="menu" id="menu">
+    <button class="hamb" id="hamb" aria-label="Abrir menú" aria-controls="menu" aria-expanded="false"><span></span><span></span><span></span></button>
+    <nav class="menu" id="menu" aria-label="Principal">
       <a href="#marcas">Quiénes somos</a>
       <a href="#mina">La mina</a>
       <a href="#planta">Prefabricados Alpha</a>
@@ -455,14 +472,14 @@ footer{background:var(--tinta);color:#bdb8ad;padding:3.5rem 0 1.5rem}
       <a href="#contacto">Contacto</a>
       <a href="#cotiza" class="btn btn-verde">Cotiza ya</a>
     </nav>
-    <button class="hamb" id="hamb" aria-label="Abrir menú" aria-expanded="false"><span></span><span></span><span></span></button>
   </div>
 </header>
 
+<main id="contenido" tabindex="-1">
 <!-- HERO: la cámara sigue la grava hasta el montículo -->
 <section class="secuencia" id="inicio">
   <div class="sec-sticky">
-    <img class="sec-poster" src="assets/seq/inicio.jpg" alt="" aria-hidden="true">
+    <picture><source media="(max-width: 859px)" srcset="assets/seq/portada-movil.webp" type="image/webp"><img class="sec-poster" src="assets/seq/portada.webp" alt="" aria-hidden="true" fetchpriority="high" width="1280" height="720"></picture>
     <canvas id="secCanvas" aria-hidden="true"></canvas>
     <div class="sec-velo" id="secVelo"></div>
     <div class="sec-velo2" id="secVelo2"></div>
@@ -478,13 +495,13 @@ footer{background:var(--tinta);color:#bdb8ad;padding:3.5rem 0 1.5rem}
         <a href="#mina"><b>01</b><span><strong>Grupo Marcano · La mina</strong>Agregados y transporte</span></a>
         <a href="#planta"><b>02</b><span><strong>Prefabricados Alpha · La planta</strong>Blocks y pavimentos</span></a>
       </div>
-      <div class="desliza" aria-hidden="true">DESLIZA <i></i></div>
+      <div class="desliza" id="desliza" aria-hidden="true">DESLIZA <i></i></div>
     </div>
   </div>
     <div class="agg" id="agg">
       <div class="wrap agg-head">
         <div><span class="kicker">De la mina a tu obra</span><h2 class="h2">Nuestros <em>agregados</em></h2></div>
-        <p>Arenas, gravillas y gravas clasificadas en nuestra mina de Bajos de Haina.</p>
+        <p>Arenas, gravillas y gravas clasificadas por tamaño en nuestra mina de Bajos de Haina, listas para tu obra.</p>
       </div>
       <div class="wrap">
         <div class="agg-cards">
@@ -505,11 +522,11 @@ footer{background:var(--tinta);color:#bdb8ad;padding:3.5rem 0 1.5rem}
   <div class="wrap">
     <div class="dos-head">
       <div><span class="kicker">Quiénes somos</span><h2 data-fx="line" class="h2">Un origen, <em>dos especialidades</em></h2></div>
-      <p class="lead">Grupo Marcano nació en las minas y en los años 90 creó Prefabricados Alpha para fabricar blocks y prefabricados. Luego sumó el transporte. Hoy está presente en cada etapa de la construcción.</p>
+      <p class="lead">Nacimos en las minas en 1972. En los años 90 creamos Prefabricados Alpha para fabricar blocks y prefabricados, y luego sumamos el transporte. Hoy acompañamos tu obra en cada etapa.</p>
     </div>
     <div class="marcas">
       <article class="panel-m mina">
-        <img src="assets/b/acantilado.jpg" alt="Frente de la cantera de Grupo Marcano" loading="lazy">
+        <img src="assets/b/acantilado.webp" alt="Frente de la cantera de Grupo Marcano" loading="lazy">
         <span class="num">01</span>
         <small>Grupo Marcano · desde 1972</small>
         <h3>La mina</h3>
@@ -518,7 +535,7 @@ footer{background:var(--tinta);color:#bdb8ad;padding:3.5rem 0 1.5rem}
         <a href="#mina" class="btn btn-blanco">Explorar la mina <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
       </article>
       <article class="panel-m planta">
-        <img src="assets/b/blocks-patio.jpg" alt="Patio de blocks de Prefabricados Alpha" loading="lazy">
+        <img src="assets/b/blocks-patio.webp" alt="Patio de blocks de Prefabricados Alpha" loading="lazy">
         <span class="num">02</span>
         <img class="alpha-logo" src="assets/alpha-logo.jpg" alt="Logo de Prefabricados Alpha" width="271" height="84" loading="lazy">
         <small>Prefabricados Alpha · desde los 90</small>
@@ -547,17 +564,17 @@ footer{background:var(--tinta);color:#bdb8ad;padding:3.5rem 0 1.5rem}
     <h2 data-fx="line" class="h2" style="max-width:820px">Construyendo el futuro, <em>un bloque a la vez</em></h2>
     <div class="hist-grid" style="margin-top:3rem">
       <div class="hist-foto" id="histFoto">
-        <img src="assets/b/acantilado.jpg" alt="Frente de la cantera" class="on" loading="lazy">
-        <img src="assets/b/maquina-blocks.jpg" alt="Máquina fabricando blocks en Prefabricados Alpha" loading="lazy">
-        <img src="assets/b/cinta.jpg" alt="Cintas transportadoras y camión en la mina" loading="lazy">
-        <img src="assets/b/mina-aerea.jpg" alt="Vista aérea de la mina de Grupo Marcano" loading="lazy">
+        <img src="assets/b/acantilado.webp" alt="Frente de la cantera" class="on" loading="lazy">
+        <img src="assets/b/maquina-blocks.webp" alt="Máquina fabricando blocks en Prefabricados Alpha" loading="lazy">
+        <img src="assets/b/cinta.webp" alt="Cintas transportadoras y camión en la mina" loading="lazy">
+        <img src="assets/b/mina-aerea.webp" alt="Vista aérea de la mina de Grupo Marcano" loading="lazy">
         <div class="anio" id="histAnio">1972</div>
       </div>
       <div class="hitos" id="hitos">
-        <article class="hito on" data-anio="1972"><span class="cuando">1972 · La fundación</span><h3>Nace en las minas</h3><p>El visionario Carlos Manuel Marcano Martich funda Grupo Marcano. Desde las minas, la empresa comienza su legado especializándose en agregados para construcciones.</p></article>
-        <article class="hito" data-anio="90s"><span class="cuando">Años 90 · La industria</span><h3>Nace Prefabricados Alpha</h3><p>Un nuevo capítulo: el grupo amplía su horizonte hacia la industria e inaugura una planta de blocks y otros prefabricados bajo el nombre de Prefabricados Alpha.</p></article>
-        <article class="hito" data-anio="+"><span class="cuando">Expansión · El transporte</span><h3>En cada esquina del sector</h3><p>El crecimiento abre las puertas al segmento del transporte. Su integración culmina una expansión bien orquestada dentro de la construcción.</p></article>
-        <article class="hito" data-anio="Hoy"><span class="cuando">Hoy · La familia Marcano</span><h3>Un legado que perdura</h3><p>Una figura importante de la industria, con un enfoque inquebrantable en la calidad, la innovación y la excelencia, llevado adelante por la familia del fundador.</p></article>
+        <article class="hito on" data-anio="1972"><span class="cuando">1972 · La fundación</span><h3>Nacemos en las minas</h3><p>Nuestro fundador, Carlos Manuel Marcano Martich, crea Grupo Marcano. Desde las minas comenzamos un legado: producir agregados para las construcciones del país.</p></article>
+        <article class="hito" data-anio="90s"><span class="cuando">Años 90 · La industria</span><h3>Nace Prefabricados Alpha</h3><p>Ampliamos el horizonte hacia la industria e inauguramos nuestra planta de blocks y otros prefabricados: Prefabricados Alpha.</p></article>
+        <article class="hito" data-anio="+"><span class="cuando">Expansión · El transporte</span><h3>En cada esquina del sector</h3><p>El crecimiento nos abrió las puertas del transporte. Con él completamos el servicio: del material a la obra.</p></article>
+        <article class="hito" data-anio="Hoy"><span class="cuando">Hoy · La familia Marcano</span><h3>Un legado que perdura</h3><p>La familia Marcano sigue al frente, con el mismo enfoque en la calidad, la innovación y la excelencia que nos trajo hasta aquí.</p></article>
       </div>
     </div>
   </div>
@@ -565,7 +582,8 @@ footer{background:var(--tinta);color:#bdb8ad;padding:3.5rem 0 1.5rem}
 
 <!-- CAPÍTULO 01: LA MINA -->
 <section class="capitulo mina" id="mina">
-  <div class="fondo" data-par="0.12"><video class="vid" muted loop playsinline preload="none" poster="assets/b/grava-cayendo.jpg" aria-hidden="true"><source src="assets/b/mina.mp4" type="video/mp4"></video></div>
+  <div class="fondo" data-par="0.12"><img class="cap-poster" src="assets/b/grava-cayendo.webp" alt="" loading="lazy"><video class="vid" muted loop playsinline preload="none" aria-hidden="true" data-src="assets/b/mina.mp4"></video></div>
+  <button type="button" class="pausa vid-ctrl" hidden aria-pressed="false"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 3h3v10H4zM9 3h3v10H9z"/></svg><span>Pausar video</span></button>
   <div class="wrap cap-in">
     <div class="cap-num" aria-hidden="true">01</div>
     <div class="cap-txt">
@@ -581,13 +599,13 @@ footer{background:var(--tinta);color:#bdb8ad;padding:3.5rem 0 1.5rem}
   <div class="wrap">
     <span class="kicker" style="color:var(--arena)">Explora la cantera</span>
     <h2 data-fx="line" class="h2">Conoce cada <em>agregado</em></h2>
-    <p class="lead" style="margin-top:1rem">Toca cada capa del corte para ver el material, su tamaño de grano y sus usos.</p>
+    <p class="lead" style="margin-top:1rem">Toca cada capa del corte para ver el material, su tamaño de grano y para qué se usa.</p>
     <div class="corte-grid">
-      <div data-fx="stagger" data-fx-step="110" class="estratos" id="estratos" role="tablist" aria-label="Agregados">
+      <div data-fx="stagger" data-fx-step="110" class="estratos" id="estratos" role="group" aria-label="Agregados de la mina">
         <div class="superficie"><span>CORTE ILUSTRATIVO</span></div>
       </div>
       <div data-fx="wipe-l" class="ficha">
-        <div class="ficha-img"><img id="fImg" src="assets/arena-seca.jpg" alt=""></div>
+        <div class="ficha-img"><img id="fImg" src="assets/arena-seca.jpg" alt="Arena Itabo Seca" loading="lazy"></div>
         <div class="ficha-body">
           <span class="tag" id="fTag"></span>
           <h3 id="fNom"></h3>
@@ -603,7 +621,7 @@ footer{background:var(--tinta);color:#bdb8ad;padding:3.5rem 0 1.5rem}
       </div>
     </div>
     <div data-fx="rise" class="guia-box">
-      <div><h3>¿Qué material necesito?</h3><p>Elige tu tipo de trabajo y te señalamos los agregados indicados en el corte. Guía orientativa basada en las propiedades del catálogo; confírmala con tu ingeniero.</p></div>
+      <div><h3>¿Qué material necesito?</h3><p>Elige tu tipo de trabajo y te señalamos en el corte los agregados que solemos recomendar. Es una guía orientativa: confirma la especificación con el ingeniero de tu obra.</p></div>
       <div class="obras" id="obras">
         <button type="button" class="obra" data-g="1,4,2"><i><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round"><path d="M4 20V8l8-4 8 4v12M8 20v-6h8v6"/></svg></i><span><b>Concreto armado</b><small>Columnas, losas, vigas</small></span></button>
         <button type="button" class="obra" data-g="0"><i><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round"><path d="M3 21h18M5 21V9h14v12M9 13h6"/></svg></i><span><b>Mortero y pañete</b><small>Pegar blocks, terminaciones</small></span></button>
@@ -620,40 +638,41 @@ footer{background:var(--tinta);color:#bdb8ad;padding:3.5rem 0 1.5rem}
     <div>
       <span class="kicker">Transporte</span>
       <h2 data-fx="line" class="h2">Del material <em>a tu obra</em></h2>
-      <p class="lead" style="margin-top:1rem;color:#4a3f30">El transporte completa al grupo: llevamos agregados, blocks y pavimentos hasta tu proyecto, para que coordines con un solo proveedor.</p>
+      <p class="lead" style="margin-top:1rem;color:#4a3f30">Llevamos agregados, blocks y pavimentos hasta tu proyecto. Coordinas material y entrega con un solo proveedor.</p>
       <div class="camion" id="camion" aria-hidden="true">
         <svg viewBox="0 0 170 96"><rect x="2" y="30" width="98" height="44" rx="4" fill="#008037"/><path d="M6 30 30 10h66l4 20z" fill="#C9A274"/><circle cx="20" cy="26" r="4" fill="#B98F62"/><circle cx="34" cy="20" r="5" fill="#DDB791"/><circle cx="52" cy="17" r="5" fill="#B98F62"/><circle cx="70" cy="18" r="4" fill="#DDB791"/><path d="M102 38h36l20 18v18h-56z" fill="#232323"/><path d="M110 44h24l12 12h-36z" fill="#9ecbe8"/><circle cx="30" cy="78" r="12" fill="#232323"/><circle cx="30" cy="78" r="5" fill="#EFEEEB"/><circle cx="128" cy="78" r="12" fill="#232323"/><circle cx="128" cy="78" r="5" fill="#EFEEEB"/></svg>
       </div>
     </div>
-    <div data-fx="wipe" class="trans-foto"><img src="assets/b/cinta.jpg" alt="Camión y cintas transportadoras en la mina" loading="lazy" data-par="0.08"></div>
+    <div data-fx="wipe" class="trans-foto"><img src="assets/b/cinta.webp" alt="Camión y cintas transportadoras en la mina" loading="lazy" data-par="0.08"></div>
   </div>
 </section>
 
 <!-- CAPÍTULO 02: LA PLANTA -->
 <section class="capitulo planta" id="planta">
-  <div class="fondo" data-par="0.12"><video class="vid" muted loop playsinline preload="none" poster="assets/b/maquina-blocks.jpg" aria-hidden="true"><source src="assets/b/planta.mp4" type="video/mp4"></video></div>
+  <div class="fondo" data-par="0.12"><img class="cap-poster" src="assets/b/maquina-blocks.webp" alt="" loading="lazy"><video class="vid" muted loop playsinline preload="none" aria-hidden="true" data-src="assets/b/planta.mp4"></video></div>
+  <button type="button" class="pausa vid-ctrl" hidden aria-pressed="false"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 3h3v10H4zM9 3h3v10H9z"/></svg><span>Pausar video</span></button>
   <div class="wrap cap-in">
     <div class="cap-num" aria-hidden="true">02</div>
     <div class="cap-txt">
       <img class="alpha-logo" src="assets/alpha-logo.jpg" alt="Prefabricados Alpha" width="271" height="84" loading="lazy">
       <small>Prefabricados Alpha · Una empresa de Grupo Marcano</small>
       <h2 data-fx="line">La planta, <em>bloque a bloque</em></h2>
-      <p>Desde los años 90, Prefabricados Alpha fabrica los blocks de concreto y pavimentos del grupo, con medidas, rendimiento y peso documentados en ficha técnica.</p>
-      <div class="cap-datos"><div><b>5</b><span>Medidas de block</span></div><div><b>5</b><span>Pavimentos y adoquines</span></div><div><b>&lt;70 kg/cm²</b><span>Resistencia en ficha</span></div></div>
+      <p>Desde los años 90, en Prefabricados Alpha fabricamos blocks de concreto y pavimentos con medidas, rendimiento y peso documentados en nuestra ficha técnica.</p>
+      <div class="cap-datos"><div><b>5</b><span>Medidas de block</span></div><div><b>5</b><span>Pavimentos y adoquines</span></div><div><b>Años 90</b><span>Fabricando blocks</span></div></div>
     </div>
   </div>
 </section>
 
 <section class="planta-sec" id="blocks">
   <div class="wrap">
-    <span class="alpha-tag"><img class="alpha-logo" src="assets/alpha-logo.jpg" alt="Prefabricados Alpha" width="271" height="84"></span>
+    <span class="alpha-tag"><img class="alpha-logo" src="assets/alpha-logo.jpg" alt="Prefabricados Alpha" width="271" height="84" loading="lazy"></span>
     <h2 data-fx="line" class="h2">Elige tu <em>block</em></h2>
     <p class="lead" style="margin-top:1rem">Compara las cinco medidas: cuántas unidades entran por metro cuadrado, cuánto pesan y cuál es su grosor.</p>
     <div class="blk">
       <div data-fx="wipe" class="blk-escena">
         <div class="blk-nombre" id="bBig" aria-hidden="true">6"</div>
-        <div class="stage" id="bStage"><img src="assets/block-6.jpg" alt="Block 6 pulgadas"></div>
-        <div class="tallas" id="tallas" role="tablist" aria-label="Medidas de block"></div>
+        <div class="stage" id="bStage"><img src="assets/block-6.webp" alt="Block 6 pulgadas" loading="lazy"></div>
+        <div class="tallas" id="tallas" role="group" aria-label="Medidas de block"></div>
       </div>
       <div class="blk-info" data-fx="rise">
         <div><h3 id="bNom">Block 6"</h3><div class="dim" id="bDim"></div></div>
@@ -679,10 +698,11 @@ footer{background:var(--tinta);color:#bdb8ad;padding:3.5rem 0 1.5rem}
     <div>
       <span class="kicker">Calculadora</span>
       <h2 data-fx="line" class="h2">¿Cuántos blocks <em>necesitas?</em></h2>
-      <p class="lead" style="margin-top:1rem">Introduce las medidas de tu muro. El dibujo se arma con los blocks a escala.</p>
+      <p class="lead" style="margin-top:1rem">Escribe el largo y el alto de tu muro, elige el block y te decimos cuántas unidades necesitas.</p>
       <div class="muro" data-fx="rise">
         <svg id="muroSvg" viewBox="0 0 400 200" role="img" aria-label="Muro dibujado con blocks"></svg>
         <small id="muroTxt"></small>
+        <p class="muro-exp">El dibujo representa la cara de tu muro, hilada por hilada, con los blocks a escala y trabados. Es una guía visual: la cantidad se calcula con las unidades por metro cuadrado de nuestra ficha técnica.</p>
       </div>
     </div>
     <div data-fx="rise" class="calc-box">
@@ -694,13 +714,15 @@ footer{background:var(--tinta);color:#bdb8ad;padding:3.5rem 0 1.5rem}
       </div>
       <label for="cDesp">Desperdicio estimado</label>
       <select id="cDesp"><option value="0">Sin desperdicio</option><option value="5" selected>5 %</option><option value="10">10 %</option></select>
-      <div class="resultado" aria-live="polite">
+      <div class="resultado">
         <div><b id="rM2">0</b><small>m² de muro</small></div>
         <div><b id="rUni">0</b><small>Blocks</small></div>
         <div><b id="rPeso">0</b><small>Toneladas aprox.</small></div>
       </div>
-      <a href="#cotiza" class="btn btn-verde" id="cPedir">Cotizar esta cantidad <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
-      <p class="calc-nota">Cálculo referencial con unidades por m² y peso por unidad del catálogo. No descuenta huecos de puertas y ventanas.</p>
+      <p class="desp-nota" id="cDespNota"></p>
+      <p class="sr" id="calcSr" aria-live="polite"></p>
+      <a href="#pedido" class="btn btn-verde" id="cPedir">Cotizar esta cantidad <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+      <p class="calc-nota">Estimación referencial con las unidades por m² y el peso por unidad de nuestra ficha técnica. No descuenta los huecos de puertas y ventanas: si tu muro los tiene, réstalos del largo o indícalo en tu cotización.</p>
     </div>
   </div>
 </section>
@@ -709,30 +731,31 @@ footer{background:var(--tinta);color:#bdb8ad;padding:3.5rem 0 1.5rem}
   <div class="wrap">
     <span class="alpha-tag"><img class="alpha-logo" src="assets/alpha-logo.jpg" alt="Prefabricados Alpha" width="271" height="84" loading="lazy"></span>
     <h2 data-fx="line" class="h2">Pavimentos <em>que se notan</em></h2>
-    <p class="lead" style="margin-top:1rem">Cinco formatos para patios, aceras, parqueos y áreas verdes. Se presentan solos, o elige uno.</p>
+    <p class="lead" style="margin-top:1rem">Cinco formatos para patios, aceras, parqueos y áreas verdes. Recórrelos o elige uno.</p>
     <div class="pav-grid">
-      <div class="pav-lista auto" id="pavLista" role="tablist" aria-label="Pavimentos"></div>
+      <div><div class="pav-lista auto" id="pavLista" role="group" aria-label="Pavimentos"></div>
+        <div class="pav-ctrl"><span id="pavEstado">Cambia cada 5 segundos</span><button type="button" class="pausa" id="pavPausa" aria-pressed="false"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 3h3v10H4zM9 3h3v10H9z"/></svg><span>Pausar</span></button></div></div>
       <div data-fx="wipe-l" class="pav-vista">
-        <div class="stage" id="pStage"><img src="assets/adoquin-unidecor.jpg" alt="Adoquín Uni-Decor"></div>
+        <div class="stage" id="pStage"><img src="assets/adoquin-unidecor.jpg" alt="Adoquín Uni-Decor" loading="lazy"></div>
         <div class="txt"><h3 id="pNomV"></h3><p id="pDesc"></p><a href="#cotiza" class="btn btn-verde" id="pCot">Cotizar este pavimento</a></div>
       </div>
     </div>
-    <div data-fx="wipe" class="pav-foto"><img src="assets/b/adoquines-rojos.jpg" alt="Paletas de adoquines rojos en el patio de la planta" loading="lazy" data-par="0.1"><span>Adoquines listos para despacho</span></div>
+    <div data-fx="wipe" class="pav-foto"><img src="assets/b/adoquines-rojos.webp" alt="Paletas de adoquines rojos en el patio de la planta" loading="lazy" data-par="0.1"><span>Adoquines listos para despacho</span></div>
   </div>
 </section>
 
 <section class="operacion" id="operacion">
   <div class="wrap op-head">
     <h2 data-fx="line" class="h2">Así <em>trabajamos</em></h2>
-    <p class="lead">Fotografías reales de la mina y la planta de Grupo Marcano.</p>
+    <p class="lead">Un recorrido por nuestra mina en Bajos de Haina y nuestra planta de Prefabricados Alpha.</p>
   </div>
   <div class="tira" id="tira">
-    <figure><img src="assets/b/excavadora.jpg" alt="Excavadora entre pilas de arena" loading="lazy"><figcaption><b>Mina</b>Extracción</figcaption></figure>
-    <figure><img src="assets/b/grava-cayendo.jpg" alt="Grava saliendo de la clasificadora" loading="lazy"><figcaption><b>Mina</b>Clasificación</figcaption></figure>
-    <figure><img src="assets/b/cinta.jpg" alt="Cinta transportadora de arena" loading="lazy"><figcaption><b>Mina</b>Procesamiento</figcaption></figure>
-    <figure><img src="assets/b/maquina-blocks.jpg" alt="Máquina de blocks en producción" loading="lazy"><figcaption><b>Alpha</b>Fabricación</figcaption></figure>
-    <figure><img src="assets/b/blocks-patio.jpg" alt="Patio de blocks paletizados" loading="lazy"><figcaption><b>Alpha</b>Patio de despacho</figcaption></figure>
-    <figure><img src="assets/b/adoquines-rojos.jpg" alt="Paletas de adoquines rojos" loading="lazy"><figcaption><b>Alpha</b>Pavimentos</figcaption></figure>
+    <figure><img src="assets/b/excavadora.webp" alt="Excavadora entre pilas de arena" loading="lazy"><figcaption><b>Mina</b>Extracción</figcaption></figure>
+    <figure><img src="assets/b/grava-cayendo.webp" alt="Grava saliendo de la clasificadora" loading="lazy"><figcaption><b>Mina</b>Clasificación</figcaption></figure>
+    <figure><img src="assets/b/cinta.webp" alt="Cinta transportadora de arena" loading="lazy"><figcaption><b>Mina</b>Procesamiento</figcaption></figure>
+    <figure><img src="assets/b/maquina-blocks.webp" alt="Máquina de blocks en producción" loading="lazy"><figcaption><b>Alpha</b>Fabricación</figcaption></figure>
+    <figure><img src="assets/b/blocks-patio.webp" alt="Patio de blocks paletizados" loading="lazy"><figcaption><b>Alpha</b>Patio de despacho</figcaption></figure>
+    <figure><img src="assets/b/adoquines-rojos.webp" alt="Paletas de adoquines rojos" loading="lazy"><figcaption><b>Alpha</b>Pavimentos</figcaption></figure>
   </div>
 </section>
 
@@ -757,7 +780,7 @@ footer{background:var(--tinta);color:#bdb8ad;padding:3.5rem 0 1.5rem}
     <div id="contacto">
       <span class="kicker">Contacto</span>
       <h2 data-fx="line" class="h2">¡Cotiza <em>ya!</em></h2>
-      <p class="lead" style="margin-top:1rem">Agregados, blocks o pavimentos: te cotizamos sin compromiso.</p>
+      <p class="lead" style="margin-top:1rem">Agregados, blocks o pavimentos: dinos qué necesitas y te cotizamos sin compromiso.</p>
       <div data-fx="stagger" class="contacto-lista">
         <div class="dato"><i><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 1.9.7 2.8a2 2 0 0 1-.5 2.1L8 9.9a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.8.7a2 2 0 0 1 1.7 2z"/></svg></i><div><small>Teléfono</small><b><a href="tel:+18296592223">(829) 659-2223</a></b></div></div>
         <div class="dato"><i><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/></svg></i><div><small>Correo</small><b><a href="mailto:grupomarcanosrl@gmail.com">grupomarcanosrl@gmail.com</a></b></div></div>
@@ -769,6 +792,7 @@ footer{background:var(--tinta);color:#bdb8ad;padding:3.5rem 0 1.5rem}
     </div>
     <form data-fx="rise" class="pedido" id="pedido">
       <h3>Arma tu pedido</h3>
+      <p class="resumen" id="pResumen" hidden></p>
       <div id="chk"></div>
       <div class="campos">
         <div><label for="pNom">Nombre</label><input id="pNom" required placeholder="Tu nombre o empresa"></div>
@@ -777,12 +801,12 @@ footer{background:var(--tinta);color:#bdb8ad;padding:3.5rem 0 1.5rem}
         <div><label for="pZona">Zona de entrega</label><input id="pZona" placeholder="Ej.: Santo Domingo Oeste"></div>
         <div class="full"><label for="pDet">Cantidades / detalles</label><textarea id="pDet" rows="3" placeholder="Ej.: 2,000 blocks de 6&quot; y 3 camiones de arena lavada"></textarea></div>
       </div>
-      <button class="btn btn-verde" type="submit">Enviar pedido por correo <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
-      <p class="form-nota">Se abrirá tu correo con el pedido listo para enviar a Grupo Marcano.</p>
+      <button class="btn btn-verde" type="submit">Preparar cotización por correo <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
+      <p class="form-nota">Se abrirá un borrador en tu aplicación de correo con los datos de tu pedido. Revísalo y envíalo cuando esté listo. Si no se abre, escríbenos a grupomarcanosrl@gmail.com o llámanos al (829) 659-2223.</p>
     </form>
   </div>
   <div class="wrap">
-    <div data-fx="wipe" class="mapa"><iframe title="Oficinas de Grupo Marcano, Parque Industrial Duarte" loading="lazy" referrerpolicy="no-referrer-when-downgrade" src="https://www.google.com/maps?q=Parque+Industrial+Duarte,+Autopista+Duarte+Km+22,+Santo+Domingo&output=embed"></iframe></div>
+    <div data-fx="wipe" class="mapa" id="mapa"><div class="mapa-fachada"><div><h3 class="h2" style="color:#fff;font-size:clamp(1.6rem,3vw,2.2rem)">Nuestras oficinas</h3><p>Km 22, Autopista Juan Pablo Duarte, Parque Industrial Duarte, Santo Domingo</p><div class="acciones"><button type="button" class="btn btn-blanco" id="mapaBtn">Ver el mapa aquí</button><a class="btn btn-linea" href="https://www.google.com/maps/search/?api=1&amp;query=Parque+Industrial+Duarte+Km+22+Autopista+Duarte+Santo+Domingo" target="_blank" rel="noopener">Abrir en Google Maps</a></div></div></div></div>
   </div>
 </section>
 
@@ -793,19 +817,7 @@ footer{background:var(--tinta);color:#bdb8ad;padding:3.5rem 0 1.5rem}
   </div>
 </section>
 
-<section class="logos" id="identidad">
-  <div class="wrap">
-    <span class="kicker">Propuesta de Montalvo</span>
-    <h2 data-fx="line" class="h2">Propuesta de <em>identidad</em></h2>
-    <p class="lead" style="margin-top:1rem">Cuatro direcciones de logo creadas con los colores del catálogo oficial. El sitio usa provisionalmente la opción 2.</p>
-    <div data-fx="stagger" data-fx-step="110" class="logos-grid">
-      <figure><img src="assets/logos/opcion-1.jpg" alt="Opción 1 de logo: M formada por estratos de cantera" loading="lazy"><figcaption><b>01 · Estratos</b>La M como las terrazas de la cantera.</figcaption></figure>
-      <figure><img src="assets/logos/opcion-2.jpg" alt="Opción 2 de logo: M de montañas con arena cayendo" loading="lazy"><figcaption><b>02 · Montaña y arena</b>Dos pilas de material y la arena que fluye.</figcaption></figure>
-      <figure><img src="assets/logos/opcion-3.jpg" alt="Opción 3 de logo: M formada por blocks de concreto" loading="lazy"><figcaption><b>03 · Block</b>La M construida con blocks, evolución del logo actual.</figcaption></figure>
-      <figure><img src="assets/logos/opcion-4.jpg" alt="Opción 4 de logo: sello circular desde 1972" loading="lazy"><figcaption><b>04 · Sello 1972</b>Un emblema de herencia familiar.</figcaption></figure>
-    </div>
-  </div>
-</section>
+</main>
 
 <footer>
   <div class="wrap">
@@ -816,7 +828,7 @@ footer{background:var(--tinta);color:#bdb8ad;padding:3.5rem 0 1.5rem}
       </a>
       <nav><a href="#mina">La mina</a><a href="#planta">Prefabricados Alpha</a><a href="#calculadora">Calculadora</a><a href="#cotiza">Cotiza ya</a><a href="https://www.instagram.com/grupomarcanord/" target="_blank" rel="noopener">Instagram</a></nav>
     </div>
-    <div class="legal"><span>© <span id="anio"></span> Grupo Marcano SRL · Prefabricados Alpha. Todos los derechos reservados.</span><span>Propuesta de diseño preparada por Montalvo · Contenido y fotos del catálogo oficial; videos y fotos de producto mejorados con IA</span></div>
+    <div class="legal"><span>© <span id="anio"></span> Grupo Marcano SRL · Prefabricados Alpha. Todos los derechos reservados.</span><span>Lunes a viernes, 8:00 a. m. – 5:00 p. m. · (829) 659-2223</span></div>
   </div>
 </footer>
 
@@ -824,6 +836,9 @@ footer{background:var(--tinta);color:#bdb8ad;padding:3.5rem 0 1.5rem}
 
 <script>
 const quieto=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const ahorro=!!(navigator.connection&&navigator.connection.saveData);
+const grande=matchMedia('(min-width: 860px)').matches;
+const heroEstatico=quieto||ahorro||!grande, sinVideo=quieto||ahorro||!grande;
 const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
 const clamp=(v,a,b)=>Math.min(b,Math.max(a,v));
 const esc=s=>s.replace(/"/g,'&quot;');
@@ -867,8 +882,8 @@ function cambia(stage,src,alt){const vieja=stage.querySelector('img:last-child')
 
 // ---- Cantera ----
 const est=$('#estratos');
-AGREGADOS.forEach((a,i)=>{const b=document.createElement('button');b.type='button';b.className='estrato '+a.cls;b.setAttribute('role','tab');b.innerHTML=`<span>${a.n}</span><span class="p">${a.prof}</span>`;b.onclick=()=>ficha(i);est.appendChild(b)});
-function ficha(i){const a=AGREGADOS[i];est.querySelectorAll('.estrato').forEach((e,j)=>{e.classList.toggle('on',j===i);e.setAttribute('aria-selected',j===i)});
+AGREGADOS.forEach((a,i)=>{const b=document.createElement('button');b.type='button';b.className='estrato '+a.cls;b.setAttribute('aria-pressed','false');b.innerHTML=`<span>${a.n}</span><span class="p">${a.prof}</span>`;b.onclick=()=>ficha(i);est.appendChild(b)});
+function ficha(i){const a=AGREGADOS[i];est.querySelectorAll('.estrato').forEach((e,j)=>{e.classList.toggle('on',j===i);e.setAttribute('aria-pressed',j===i)});
  const im=$('#fImg');im.classList.add('sale');setTimeout(()=>{im.src=`assets/${a.img}.jpg`;im.alt=a.n;im.classList.remove('sale')},quieto?0:250);
  $('#fNom').textContent=a.n;$('#fTag').textContent=a.prof;$('#fDesc').textContent=a.d;
  const pt=$('#ePt'),rg=$('#eRango');
@@ -878,24 +893,24 @@ function ficha(i){const a=AGREGADOS[i];est.querySelectorAll('.estrato').forEach(
  $('#fUsos').innerHTML=a.u.map(x=>`<span>${x}</span>`).join('');$('#fCot').dataset.prod=a.n;}
 ficha(0);
 $('#obras').addEventListener('click',e=>{const b=e.target.closest('.obra');if(!b)return;
- $$('.obra').forEach(o=>o.classList.toggle('on',o===b));const ids=b.dataset.g.split(',').map(Number);
+ $$('.obra').forEach(o=>{o.classList.toggle('on',o===b);o.setAttribute('aria-pressed',o===b)});const ids=b.dataset.g.split(',').map(Number);
  est.querySelectorAll('.estrato').forEach((s,j)=>s.classList.toggle('guia',ids.includes(j)));ficha(ids[0]);
  $('#guiaRes').innerHTML='Recomendado: '+ids.map(i=>`<b>${AGREGADOS[i].n}</b>`).join(', ')+'. Quedan marcados en verde en el corte.';});
 
 // ---- Explorador de blocks ----
 const maxW=Math.max(...BLOCKS.map(b=>b.w));
-$('#tallas').innerHTML=BLOCKS.map(b=>`<button type="button" role="tab" data-id="${b.id}">${b.t}<small>${b.lbs} lb</small></button>`).join('');
+$('#tallas').innerHTML=BLOCKS.map(b=>`<button type="button" aria-pressed="false" data-id="${b.id}" aria-label="${esc(b.n)}, ${b.lbs} libras">${b.t}<small>${b.lbs} lb</small></button>`).join('');
 $('#grosor').innerHTML=BLOCKS.map(b=>`<span data-id="${b.id}" style="height:${Math.round(b.w/maxW*100)}%"><i>${b.t}</i></span>`).join('');
 function block(id){const b=BLOCKS.find(x=>x.id===id);
- $$('#tallas button').forEach(x=>{x.classList.toggle('on',x.dataset.id===id);x.setAttribute('aria-selected',x.dataset.id===id)});
+ $$('#tallas button').forEach(x=>{x.classList.toggle('on',x.dataset.id===id);x.setAttribute('aria-pressed',x.dataset.id===id)});
  $$('#grosor span').forEach(x=>x.classList.toggle('on',x.dataset.id===id));
- cambia($('#bStage'),`assets/${b.img}.jpg`,b.n);$('#bBig').textContent=b.t;$('#bNom').textContent=b.n;$('#bDim').textContent=b.dim;
+ cambia($('#bStage'),`assets/${b.img}.webp`,b.n);$('#bBig').textContent=b.t;$('#bNom').textContent=b.n;$('#bDim').textContent=b.dim;
  cuenta($('#sM2'),b.m2,1);cuenta($('#sML'),b.ml,1);cuenta($('#sLb'),b.lbs,2);$('#bCalc').dataset.blk=id;}
 $('#tallas').addEventListener('click',e=>{const b=e.target.closest('button');if(b)block(b.dataset.id)});
 
 // ---- Calculadora con muro a escala ----
-const cT=$('#cTipo');cT.innerHTML=BLOCKS.map(b=>`<option value="${b.id}">${esc(b.n)} — ${b.m2} unid/m²</option>`).join('');cT.value='b6';
-let ultimoCalc='',tMuro;
+let ultimoCalc=null;const cT=$('#cTipo');cT.innerHTML=BLOCKS.map(b=>`<option value="${b.id}">${esc(b.n)} — ${b.m2} unid/m²</option>`).join('');cT.value='b6';
+let tMuro;
 function muro(L,H,b){const svg=$('#muroSvg');if(!L||!H){svg.innerHTML='';$('#muroTxt').textContent='';return}
  const bl=b.largo?0.6:0.4,bh=0.2,cR=Math.ceil(L/bl),fR=Math.ceil(H/bh),cols=Math.min(cR,60),filas=Math.min(fR,30);
  const W=400,k=Math.min(W/(cols*bl),240/(filas*bh)),w=bl*k,h=bh*k,ox=(W-cols*w)/2,base=filas*h;svg.setAttribute('viewBox',`0 0 ${W} ${base.toFixed(1)}`);
@@ -905,46 +920,65 @@ function muro(L,H,b){const svg=$('#muroSvg');if(!L||!H){svg.innerHTML='';$('#mur
 function calc(){const b=BLOCKS.find(x=>x.id===cT.value),L=+cLargo.value||0,H=+cAlto.value||0,d=+cDesp.value;
  const m2=L*H,u=Math.ceil(m2*b.m2*(1+d/100)),t=u*b.lbs*0.000453592;
  cuenta(rM2,m2,1);cuenta(rUni,u);cuenta(rPeso,t,1);
- ultimoCalc=`${u.toLocaleString('es-DO')} unidades de ${b.n} (muro de ${L} m × ${H} m)`;
+ const base=Math.ceil(m2*b.m2),extra=u-base,fmt=v=>v.toLocaleString('es-DO',{maximumFractionDigits:2});
+ ultimoCalc={b,u,L,H,m2,d,texto:`${b.n}: ${u.toLocaleString('es-DO')} unidades para un muro de ${fmt(L)} m × ${fmt(H)} m (${fmt(m2)} m², ${d} % de desperdicio)`};
+ $('#cDespNota').innerHTML=!m2?'Escribe el largo y el alto de tu muro.':d?`El muro ocupa <b>${base.toLocaleString('es-DO')}</b> blocks. Con ${d} % de desperdicio sumamos <b>${extra.toLocaleString('es-DO')}</b> más para cubrir roturas y cortes.`:`El muro ocupa <b>${base.toLocaleString('es-DO')}</b> blocks. Sin desperdicio no sumamos unidades extra para roturas ni cortes.`;
+ $('#calcSr').textContent=m2?`Necesitas ${u.toLocaleString('es-DO')} blocks para ${fmt(m2)} metros cuadrados, unas ${fmt(+t.toFixed(1))} toneladas.`:'';
  clearTimeout(tMuro);tMuro=setTimeout(()=>muro(L,H,b),150);}
 ['cTipo','cLargo','cAlto','cDesp'].forEach(id=>document.getElementById(id).addEventListener('input',calc));
-$('#bCalc').addEventListener('click',()=>{cT.value=$('#bCalc').dataset.blk;calc()});
+$('#bCalc').addEventListener('click',()=>{cT.value=$('#bCalc').dataset.blk;calc();setTimeout(()=>cT.focus({preventScroll:true}),600)});
 block('b6');calc();
 
 // ---- Pavimentos con avance automático ----
-const pl=$('#pavLista');pl.innerHTML=PAVIMENTOS.map((p,i)=>`<button type="button" role="tab" data-i="${i}"><b>${p.n}</b><small>${p.s}</small><i></i></button>`).join('');
-let pAct=0,pTimer,pVisible=false,pManual=quieto;
+const pl=$('#pavLista');pl.innerHTML=PAVIMENTOS.map((p,i)=>`<button type="button" aria-pressed="false" data-i="${i}"><b>${p.n}</b><small>${p.s}</small><i></i></button>`).join('');
+let pAct=0,pTimer,pVisible=false,pManual=quieto,pPausa=false;const pBtn=$('#pavPausa'),pEst=$('#pavEstado');
+const pCorre=()=>!pManual&&!pPausa&&pVisible;
 function pav(i){pAct=i;const p=PAVIMENTOS[i];
- pl.querySelectorAll('button').forEach((b,j)=>{b.classList.remove('on');b.setAttribute('aria-selected',j===i)});
+ pl.querySelectorAll('button').forEach((b,j)=>{b.classList.remove('on');b.setAttribute('aria-pressed',j===i)});
  const on=pl.children[i];void on.offsetWidth;on.classList.add('on');
  cambia($('#pStage'),`assets/${p.img}.jpg`,p.n);$('#pNomV').textContent=p.n;$('#pDesc').textContent=p.d;$('#pCot').dataset.prod=p.n;
- clearTimeout(pTimer);if(!pManual&&pVisible)pTimer=setTimeout(()=>pav((pAct+1)%PAVIMENTOS.length),5000);}
-pl.addEventListener('click',e=>{const b=e.target.closest('button');if(b){pManual=true;pl.classList.remove('auto');pav(+b.dataset.i)}});
+ clearTimeout(pTimer);pl.classList.toggle('auto',pCorre());if(pCorre())pTimer=setTimeout(()=>pav((pAct+1)%PAVIMENTOS.length),5000);}
+function pEstado(){const corre=!pManual;pBtn.setAttribute('aria-pressed',!corre);pBtn.querySelector('span').textContent=corre?'Pausar':'Reanudar';
+ pBtn.querySelector('svg').innerHTML=corre?'<path d="M4 3h3v10H4zM9 3h3v10H9z"/>':'<path d="M4 2.5v11l9-5.5z"/>';pEst.textContent=corre?'Cambia cada 5 segundos':'En pausa';}
+pl.addEventListener('click',e=>{const b=e.target.closest('button');if(b){pManual=true;pEstado();pav(+b.dataset.i)}});
+pBtn.addEventListener('click',()=>{pManual=!pManual;pEstado();pav(pManual?pAct:(pAct+1)%PAVIMENTOS.length)});
+const pBox=$('#pavimentos .pav-grid');['mouseenter','focusin'].forEach(t=>pBox.addEventListener(t,()=>{pPausa=true;clearTimeout(pTimer);pl.classList.remove('auto')}));
+['mouseleave','focusout'].forEach(t=>pBox.addEventListener(t,e=>{if(e.type==='focusout'&&pBox.contains(e.relatedTarget))return;pPausa=false;pav(pAct)}));
+pEstado();
 new IntersectionObserver(es=>{pVisible=es[0].isIntersecting;if(pVisible&&!pManual)pav(pAct);else clearTimeout(pTimer)},{threshold:.3}).observe($('#pavimentos'));
-if(quieto)pl.classList.remove('auto');
 pav(0);
 
 // ---- Pedido ----
 const grupos=[['Agregados · La mina',AGREGADOS.map(a=>a.n)],['Blocks · Prefabricados Alpha',BLOCKS.map(b=>b.n)],['Pavimentos · Prefabricados Alpha',PAVIMENTOS.map(p=>p.n)]];
 $('#chk').innerHTML=grupos.map(([t,l])=>`<p class="chk-t">${t}</p><div class="chk">${l.map(n=>`<label><input type="checkbox" value="${esc(n)}"><span>${n}</span></label>`).join('')}</div>`).join('');
 const marca=n=>{const c=$$('#chk input').find(x=>x.value===n);if(c)c.checked=true};
+const nombresBlocks=BLOCKS.map(b=>b.n);let lineaCalc='';
 document.addEventListener('click',e=>{const a=e.target.closest('[data-prod]');if(a)marca(a.dataset.prod)});
-$('#cPedir').addEventListener('click',()=>{marca(BLOCKS.find(x=>x.id===cT.value).n);const d=$('#pDet');if(!d.value)d.value=ultimoCalc});
+$('#cPedir').addEventListener('click',e=>{calc();const c=ultimoCalc;if(!c||!c.u){e.preventDefault();$('#cLargo').focus();return}
+ $$('#chk input').forEach(x=>{if(nombresBlocks.includes(x.value))x.checked=x.value===c.b.n});
+ const d=$('#pDet');let v=d.value;if(lineaCalc&&v.includes(lineaCalc))v=v.replace(lineaCalc,c.texto);else v=v?v.trim()+'\n'+c.texto:c.texto;d.value=v;lineaCalc=c.texto;
+ const r=$('#pResumen');r.hidden=false;r.innerHTML=`<b>De tu cálculo:</b> ${c.texto}. Lo agregamos a los detalles de tu pedido; puedes editarlo.`;
+ setTimeout(()=>$('#pNom').focus({preventScroll:true}),700);});
 $('#pedido').addEventListener('submit',e=>{e.preventDefault();
  const sel=$$('#chk input:checked').map(x=>x.value);
- const t=`Hola, soy ${pNom.value}. Quisiera cotizar:\n${sel.length?sel.map(x=>'• '+x).join('\n'):'(ver detalles)'}\n\nProyecto: ${pTipo.value}\nZona de entrega: ${pZona.value||'-'}\nDetalles: ${pDet.value||'-'}\nTeléfono: ${pTel.value||'-'}`;
+ const t=`Hola, Grupo Marcano. Soy ${pNom.value} y quisiera cotizar:\n${sel.length?sel.map(x=>'• '+x).join('\n'):'(ver detalles)'}\n\nProyecto: ${pTipo.value}\nZona de entrega: ${pZona.value||'-'}\nDetalles: ${pDet.value||'-'}\nTeléfono: ${pTel.value||'-'}`;
  location.href=`mailto:${CORREO}?subject=${encodeURIComponent('Solicitud de cotización · '+pNom.value)}&body=${encodeURIComponent(t)}`;});
 
 // ---- Menú y detalles ----
 const hdr=$('#hdr'),menu=$('#menu'),hamb=$('#hamb');
 hamb.onclick=()=>{const o=menu.classList.toggle('open');hamb.setAttribute('aria-expanded',o)};
 menu.querySelectorAll('a').forEach(a=>a.onclick=()=>{menu.classList.remove('open');hamb.setAttribute('aria-expanded',false)});
+addEventListener('keydown',e=>{if(e.key==='Escape'&&menu.classList.contains('open')){menu.classList.remove('open');hamb.setAttribute('aria-expanded',false);hamb.focus()}});
+$('#mapaBtn').addEventListener('click',()=>{$('#mapa').innerHTML='<iframe title="Mapa de las oficinas de Grupo Marcano, Parque Industrial Duarte" src="https://www.google.com/maps?q=Parque+Industrial+Duarte,+Autopista+Duarte+Km+22,+Santo+Domingo&output=embed" style="width:100%;height:100%;border:0" referrerpolicy="no-referrer-when-downgrade"></iframe>';$('#mapa iframe').focus()});
 $('#anio').textContent=new Date().getFullYear();
-$('#cintaIn').innerHTML+=$('#cintaIn').innerHTML;
+const cintaIn=$('#cintaIn');cintaIn.innerHTML+=cintaIn.innerHTML;
 
 // ---- Videos: solo se reproducen a la vista ----
-$$('video.vid').forEach(v=>{if(quieto)return;
- new IntersectionObserver(es=>{if(es[0].isIntersecting){if(v.preload!=='auto')v.preload='auto';const p=v.play();if(p)p.catch(()=>{})}else v.pause()},{threshold:.1}).observe(v)});
+$$('video.vid').forEach(v=>{if(sinVideo)return;v.src=v.dataset.src;const btn=v.closest('section').querySelector('.vid-ctrl');let pausado=false;
+ const ver=()=>{const p=v.play();if(p)p.catch(()=>{})};
+ if(btn){btn.hidden=false;btn.onclick=()=>{pausado=!pausado;btn.setAttribute('aria-pressed',pausado);btn.querySelector('span').textContent=pausado?'Reanudar video':'Pausar video';
+  btn.querySelector('svg').innerHTML=pausado?'<path d="M4 2.5v11l9-5.5z"/>':'<path d="M4 3h3v10H4zM9 3h3v10H9z"/>';pausado?v.pause():ver()}}
+ new IntersectionObserver(es=>{if(es[0].isIntersecting){if(v.preload!=='auto')v.preload='auto';if(!pausado)ver()}else v.pause()},{threshold:.1}).observe(v)});
 
 // ---- Hero: secuencia de cuadros controlada por el scroll ----
 const SEQ_N=121,sec=$('#inicio'),cv=$('#secCanvas'),ctx=cv.getContext('2d'),heroIn=sec.querySelector('.hero-in'),velo=$('#secVelo'),velo2=$('#secVelo2'),agg=$('#agg'),aggCards=$$('.agg-card');
@@ -954,16 +988,19 @@ function dibuja(i){let k=i;while(k>0&&!cuadros[k]?.complete)k--;const im=cuadros
  const w=cv.clientWidth,h=cv.clientHeight,dpr=Math.min(devicePixelRatio||1,2);if(cv.width!==Math.round(w*dpr)){cv.width=Math.round(w*dpr);cv.height=Math.round(h*dpr)}
  const s=Math.max(cv.width/im.naturalWidth,cv.height/im.naturalHeight),dw=im.naturalWidth*s,dh=im.naturalHeight*s,fx=innerWidth<860?.72:.62;
  ctx.drawImage(im,(cv.width-dw)*fx,(cv.height-dh)/2,dw,dh);}
-if(quieto){sec.classList.add('quieto')}else{
+if(heroEstatico){sec.classList.add('quieto')}else{
  const carga=i=>new Promise(r=>{const im=new Image();im.decoding='async';im.onload=im.onerror=()=>{r();if(i===Math.round(fAct))dibujado=-1};im.src=`assets/seq/f${String(i+1).padStart(3,'0')}.webp`;cuadros[i]=im});
- (async()=>{await carga(0);dibujado=-1;dibuja(0);const orden=[];for(let st=8;st>=1;st=st>>1)for(let i=0;i<SEQ_N;i+=st)if(!cuadros[i])orden.push(i);
-  for(let i=0;i<orden.length;i+=6)await Promise.all(orden.slice(i,i+6).map(carga));})();
- (function bucle(){fAct+=(fObj-fAct)*.18;if(Math.abs(fObj-fAct)<.05)fAct=fObj;const r=Math.round(fAct);if(r!==dibujado||dibujado<0)dibuja(r);requestAnimationFrame(bucle)})();
- addEventListener('resize',()=>{dibujado=-1});}
-function secScroll(){if(quieto)return;const r=sec.getBoundingClientRect(),alto=sec.offsetHeight-(innerHeight-74);seqP=clamp(-r.top/alto,0,1);
- fObj=clamp(seqP/.8,0,1)*(SEQ_N-1);
+ let iniciada=false;const inicia=async()=>{if(iniciada)return;iniciada=true;removeEventListener('scroll',alScroll);await carga(0);dibujado=-1;dibuja(0);cv.classList.add('listo');anima();const orden=[];for(let st=8;st>=1;st=st>>1)for(let i=0;i<SEQ_N;i+=st)if(!cuadros[i])orden.push(i);
+  for(let i=0;i<orden.length;i+=6)await Promise.all(orden.slice(i,i+6).map(carga));};
+ const alScroll=()=>{if(scrollY>8)inicia()};addEventListener('scroll',alScroll,{passive:true});
+ let rafS=0;var anima=()=>{if(!rafS&&iniciada)rafS=requestAnimationFrame(bucle)};
+ function bucle(){rafS=0;fAct+=(fObj-fAct)*.18;if(Math.abs(fObj-fAct)<.05)fAct=fObj;const r=Math.round(fAct);if(r!==dibujado||dibujado<0)dibuja(r);if(fAct!==fObj||dibujado!==r)anima()}
+ addEventListener('resize',()=>{dibujado=-1;anima()});
+ agg.addEventListener('focusin',()=>{if(seqP<.95)scrollTo({top:sec.offsetTop+sec.offsetHeight-innerHeight,behavior:'instant'})});}
+function secScroll(){if(heroEstatico)return;const r=sec.getBoundingClientRect(),alto=sec.offsetHeight-(innerHeight-74);seqP=clamp(-r.top/alto,0,1);
+ fObj=clamp(seqP/.8,0,1)*(SEQ_N-1);if(typeof anima==='function')anima();
  const a=clamp(seqP/.22,0,1);heroIn.style.opacity=1-a;heroIn.style.transform=`translate3d(0,${-a*90}px,0)`;heroIn.style.visibility=a>=1?'hidden':'visible';velo.style.opacity=1-a*.85;
- const k=clamp((seqP-.76)/.16,0,1);agg.style.opacity=k;agg.classList.toggle('on',k>.02);velo2.style.opacity=k;
+ const k=clamp((seqP-.76)/.16,0,1);agg.style.opacity=k;agg.classList.toggle('on',k>.02||agg.contains(document.activeElement));velo2.style.opacity=k;
  agg.querySelector('.agg-head').style.transform=`translate3d(0,${(1-k)*-30}px,0)`;
  aggCards.forEach((c,i)=>{const ki=clamp((seqP-.78-i*.035)/.12,0,1);c.style.opacity=ki;c.style.transform=`translate3d(0,${(1-ki)*70}px,0)`});}
 
@@ -974,6 +1011,7 @@ const pars=$$('[data-par]'),secs=['marcas','mina','planta','calculadora','contac
 function onScroll(){secScroll();const vh=innerHeight,sy=scrollY,max=document.documentElement.scrollHeight-vh;
   $('#prog').style.transform=`scaleX(${max>0?sy/max:0})`;
   hdr.classList.toggle('solid',sy>30);
+  if(!quieto){const w=cintaIn.scrollWidth/2;cintaIn.style.transform=`translate3d(${-((sy*.35)%w)}px,0,0)`}
   let act=0;hitos.forEach((h,i)=>{if(h.getBoundingClientRect().top<vh*.55)act=i});
   if(act!==hAct){hAct=act;hitos.forEach((h,i)=>h.classList.toggle('on',i===act));hImgs.forEach((im,i)=>im.classList.toggle('on',i===act));hAnio.textContent=hitos[act].dataset.anio}
   const rc=cad.getBoundingClientRect(),kc=quieto?1:clamp((vh*.9-rc.top)/(vh*.45),0,1);
