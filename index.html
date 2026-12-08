@@ -1,10 +1,49 @@
 <!DOCTYPE html>
-<html lang="es"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="robots" content="noindex, nofollow"><title>Montalvo · Propuestas web</title>
-<style>body{font-family:system-ui,sans-serif;max-width:720px;margin:4rem auto;padding:0 1.5rem;color:#1f2a37}h1{font-size:1.6rem}a{display:block;padding:1rem 1.2rem;border:1px solid #e3e8ef;border-radius:12px;margin:.7rem 0;color:#0d2b55;text-decoration:none;font-weight:600}a:hover{background:#f6f8fb}small{color:#5b6675;font-weight:400;display:block}</style></head>
-<body><h1>Propuestas de sitios web · Montalvo</h1>
-<a href="pena-izquierdo/">Peña Izquierdo — Corredores de Seguros<small>pena-izquierdo/</small></a>
-<a href="grupo-marcano/">Grupo Marcano — Agregados, Blocks y Pavimentos<small>grupo-marcano/</small></a>
-<a href="rancho-arroyo-naranjo/">Rancho Arroyo Naranjo — Lotes en Jarabacoa<small>rancho-arroyo-naranjo/</small></a>
-<a href="excom-hispaniola/">Excom Hispaniola — Distribución de Combustibles<small>excom-hispaniola/</small></a>
-</body></html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Montalvo · Propuestas de sitios web</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@500;700&family=DM+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{--tinta:#14181F;--gris:#555E6B;--linea:#E2E6EB;--fondo:#F4F6F8}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:"DM Sans",system-ui,sans-serif;color:var(--tinta);background:var(--fondo);line-height:1.6;-webkit-font-smoothing:antialiased}
+::selection{background:var(--tinta);color:#fff}
+:focus-visible{outline:3px solid #2F6FEB;outline-offset:3px;border-radius:6px}
+.w{width:min(1120px,100% - 2.5rem);margin-inline:auto}
+header{padding:clamp(3.5rem,8vw,6rem) 0 2.5rem}
+h1{font-family:Unbounded,sans-serif;font-weight:700;font-size:clamp(1.9rem,4.5vw,3.2rem);line-height:1.1;letter-spacing:-.02em;max-width:18ch}
+header p{color:var(--gris);font-size:1.1rem;max-width:58ch;margin-top:1rem}
+.grid{display:grid;grid-template-columns:repeat(2,1fr);gap:1.5rem;padding-bottom:4rem}
+a.p{display:block;text-decoration:none;color:inherit;background:#fff;border:1px solid var(--linea);border-radius:16px;overflow:hidden}
+a.p figure{aspect-ratio:1366/800;overflow:hidden;border-bottom:1px solid var(--linea)}
+a.p img{width:100%;height:100%;object-fit:cover;object-position:top;display:block;transition:transform .8s cubic-bezier(.16,1,.3,1)}
+a.p:hover img{transform:scale(1.03)}
+a.p div{padding:1.2rem 1.4rem 1.4rem;display:flex;justify-content:space-between;gap:1rem;align-items:center}
+a.p h2{font-family:Unbounded,sans-serif;font-weight:500;font-size:1.05rem}
+a.p span{color:var(--gris);font-size:.93rem}
+a.p i{font-style:normal;flex:none;transition:transform .3s cubic-bezier(.16,1,.3,1)}
+a.p:hover i{transform:translateX(4px)}
+footer{border-top:1px solid var(--linea);padding:1.5rem 0 2.5rem;color:var(--gris);font-size:.88rem}
+@media (max-width:760px){.grid{grid-template-columns:1fr}}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<header class="w">
+  <h1>Propuestas de sitios web</h1>
+  <p>Vistas previas preparadas por Montalvo. Cada propuesta es una página de demostración y no reemplaza el sitio oficial de la empresa.</p>
+</header>
+<main class="w grid">
+  <a class="p" href="pena-izquierdo/"><figure><img src="_portada/pena-izquierdo.jpg" alt="Vista previa del sitio de Peña Izquierdo"></figure><div><div style="padding:0;display:block"><h2>Peña Izquierdo</h2><span>Corredores de seguros</span></div><i aria-hidden="true">→</i></div></a>
+  <a class="p" href="grupo-marcano/"><figure><img src="_portada/grupo-marcano.jpg" alt="Vista previa del sitio de Grupo Marcano"></figure><div><div style="padding:0;display:block"><h2>Grupo Marcano</h2><span>Agregados, blocks y pavimentos</span></div><i aria-hidden="true">→</i></div></a>
+  <a class="p" href="rancho-arroyo-naranjo/"><figure><img src="_portada/rancho-arroyo-naranjo.jpg" alt="Vista previa del sitio de Rancho Arroyo Naranjo"></figure><div><div style="padding:0;display:block"><h2>Rancho Arroyo Naranjo</h2><span>Lotes en Jarabacoa</span></div><i aria-hidden="true">→</i></div></a>
+  <a class="p" href="excom-hispaniola/"><figure><img src="_portada/excom-hispaniola.jpg" alt="Vista previa del sitio de Excom Hispaniola"></figure><div><div style="padding:0;display:block"><h2>Excom Hispaniola</h2><span>Distribución de combustibles</span></div><i aria-hidden="true">→</i></div></a>
+</main>
+<footer class="w">Montalvo · Diseño y desarrollo web</footer>
+</body>
+</html>

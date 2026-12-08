@@ -179,8 +179,9 @@ input[type=range]{width:100%;accent-color:var(--naranja)}
 /* Desarrollador */
 .dev{background:#fff}
 .dev-grid{display:grid;grid-template-columns:.8fr 1.2fr;gap:4rem;align-items:center}
-.dev-logo{background:var(--crema);border-radius:24px;padding:3rem;display:grid;place-items:center}
-.dev-logo img{max-width:320px}
+.dev-logo{background:var(--crema);border-radius:24px;padding:clamp(1.5rem,5vw,3rem);display:grid;place-items:center}
+.dev-logo img{max-width:min(320px,100%)}
+.dev-grid>*,.hist-grid>*,.ubi-grid>*,.cont-grid>*{min-width:0}
 .valores{display:grid;grid-template-columns:1fr 1fr;gap:1.2rem;margin-top:2rem}
 .valores div{border-top:3px solid var(--lima);padding-top:1rem}
 .valores h3{font-size:1rem;margin-bottom:.3rem}
