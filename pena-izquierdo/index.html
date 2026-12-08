@@ -6,279 +6,351 @@
 <title>Peña Izquierdo · Corredores de Seguros — Propuesta de sitio web</title>
 <meta name="robots" content="noindex, nofollow">
 <meta name="description" content="Propuesta de nuevo sitio web para Peña Izquierdo, Corredores de Seguros. Preparada por Montalvo.">
-<meta name="theme-color" content="#0D2B55">
+<meta name="theme-color" content="#0A2244">
 <link rel="icon" type="image/png" href="assets/favicon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Sen:wght@400;600;700;800&family=Albert+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
 :root{
-  --verde:#449F2B; --verde-osc:#2F7A1C; --verde-2:#699E3B; --verde-claro:#EAF5E4;
-  --azul:#0057A3; --azul-claro:#E6F0FA; --marino:#0D2B55; --marino-2:#0A2244;
-  --texto:#1F2A37; --gris:#5B6675; --linea:#E3E8EF; --fondo:#F6F8FB;
-  --radio:18px; --sombra:0 18px 50px -20px rgba(13,43,85,.28);
+  --verde:#449F2B; --verde-osc:#2F7A1C; --verde-luz:#8DDB6E; --verde-claro:#EAF5E4;
+  --azul:#0057A3; --azul-claro:#E6F0FA; --marino:#0D2B55; --marino-2:#0A2244; --noche:#071a36;
+  --texto:#1F2A37; --gris:#566273; --linea:#E1E7EF; --fondo:#F4F7FA;
+  --e:cubic-bezier(.16,1,.3,1);
 }
 *{box-sizing:border-box;margin:0;padding:0}
-html{scroll-behavior:smooth;scroll-padding-top:90px}
-body{font-family:"Albert Sans",system-ui,sans-serif;color:var(--texto);background:#fff;line-height:1.65;-webkit-font-smoothing:antialiased}
-h1,h2,h3{font-family:Sen,"Albert Sans",sans-serif;line-height:1.15;color:var(--marino)}
+html{scroll-behavior:smooth;scroll-padding-top:84px;scrollbar-color:var(--azul) var(--fondo)}
+body{font-family:"Albert Sans",system-ui,sans-serif;color:var(--texto);background:#fff;line-height:1.65;-webkit-font-smoothing:antialiased;overflow-x:clip}
+h1,h2,h3{font-family:Sen,"Albert Sans",sans-serif;line-height:1.08;color:var(--marino);letter-spacing:-.02em;text-wrap:balance}
 img{max-width:100%;display:block}
-::selection{background:var(--verde);color:#fff}
-:focus-visible{outline:3px solid var(--azul);outline-offset:3px;border-radius:4px}
-html{scrollbar-color:var(--azul) var(--fondo)}
 a{color:inherit;text-decoration:none}
-.wrap{width:min(1180px,92%);margin-inline:auto}
-.titulo{font-size:clamp(1.9rem,3.6vw,2.9rem);margin:0 0 1rem}
-.lead{color:var(--gris);font-size:1.08rem;max-width:640px}
-section{padding:clamp(4rem,8vw,6.5rem) 0}
-.btn{display:inline-flex;align-items:center;gap:.6rem;padding:.95rem 1.6rem;border-radius:999px;font:700 .95rem Sen,sans-serif;cursor:pointer;border:2px solid transparent;transition:background .25s,color .25s,border-color .25s}
+::selection{background:var(--verde);color:#fff}
+:focus-visible{outline:3px solid var(--verde-luz);outline-offset:3px;border-radius:6px}
+.wrap{width:min(1220px,92%);margin-inline:auto}
+section{padding:clamp(4.5rem,9vw,8rem) 0}
+.h2{font-size:clamp(2.1rem,4.6vw,3.6rem);font-weight:800}
+.lead{color:var(--gris);font-size:1.1rem;max-width:600px}
+.btn{display:inline-flex;align-items:center;gap:.7rem;padding:1rem 1.65rem;border-radius:999px;font:700 .95rem Sen,sans-serif;cursor:pointer;border:2px solid transparent;transition:background .3s,color .3s,border-color .3s}
+.btn svg{width:18px;height:18px;transition:transform .35s var(--e)}
+.btn:hover svg{transform:translateX(5px)}
 .btn-verde{background:var(--verde-osc);color:#fff}
 .btn-verde:hover{background:#25621A}
-.btn svg{transition:transform .3s cubic-bezier(.16,1,.3,1)}.btn:hover svg{transform:translateX(4px)}
-.btn-borde{border-color:rgba(255,255,255,.5);color:#fff}
+.btn-borde{border-color:rgba(255,255,255,.4);color:#fff}
 .btn-borde:hover{background:#fff;color:var(--marino)}
-.btn svg{width:18px;height:18px}
+.btn-marino{background:var(--marino);color:#fff}
+.btn-marino:hover{background:var(--azul)}
 
 /* Franja de propuesta */
-.propuesta{background:var(--marino-2);color:#cfe0f5;font-size:.8rem;text-align:center;padding:.5rem 1rem}
+.propuesta{background:var(--noche);color:#c7d7ec;font-size:.8rem;text-align:center;padding:.5rem 1rem}
 .propuesta b{color:#fff}
 
 /* Navegación */
-header.nav{position:sticky;top:0;z-index:50;background:rgba(255,255,255,.92);backdrop-filter:blur(12px);border-bottom:1px solid transparent;transition:.3s}
-header.nav.scrolled{border-color:var(--linea);box-shadow:0 8px 30px -18px rgba(13,43,85,.35)}
-.nav-in{display:flex;align-items:center;justify-content:space-between;height:78px}
-.nav-in .logo img{height:46px;width:auto}
-.menu{display:flex;gap:1.8rem;align-items:center;font:600 .93rem Sen,sans-serif;color:var(--marino)}
+header.nav{position:sticky;top:0;z-index:50;background:rgba(255,255,255,.9);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);transition:box-shadow .3s}
+header.nav.scrolled{box-shadow:0 10px 30px -20px rgba(13,43,85,.45)}
+.nav-in{display:flex;align-items:center;justify-content:space-between;height:76px}
+.nav-in .logo img{height:44px;width:auto}
+.menu{display:flex;gap:1.9rem;align-items:center;font:600 .93rem Sen,sans-serif;color:var(--marino)}
 .menu a:not(.btn){position:relative;padding:.3rem 0}
-.menu a:not(.btn)::after{content:"";position:absolute;left:0;bottom:-2px;height:2px;width:0;background:var(--verde);transition:.25s}
-.menu a:not(.btn):hover::after{width:100%}
+.menu a:not(.btn)::after{content:"";position:absolute;left:0;right:0;bottom:-2px;height:2px;background:var(--verde);transform:scaleX(0);transform-origin:right;transition:transform .45s var(--e)}
+.menu a:not(.btn):hover::after{transform:scaleX(1);transform-origin:left}
 .menu .btn{padding:.7rem 1.3rem}
 .hamb{display:none;background:none;border:0;cursor:pointer;padding:.4rem}
-.hamb span{display:block;width:26px;height:2.5px;background:var(--marino);margin:5px 0;border-radius:2px;transition:.3s}
+.hamb span{display:block;width:26px;height:2.5px;background:var(--marino);margin:5px 0;border-radius:2px}
+.prog{position:absolute;left:0;bottom:0;height:2px;width:100%;background:linear-gradient(90deg,var(--verde),var(--azul));transform:scaleX(0);transform-origin:left}
 
-/* Hero */
-.hero{position:relative;background:radial-gradient(1200px 600px at 85% 10%,rgba(0,87,163,.55),transparent 60%),linear-gradient(135deg,var(--marino) 0%,#0B3A72 60%,var(--azul) 100%);color:#fff;overflow:hidden;padding:clamp(4rem,9vw,7rem) 0 clamp(5rem,10vw,8rem)}
-.hero::after{content:"";position:absolute;inset:auto -10% -1px -10%;height:90px;background:#fff;border-radius:50% 50% 0 0/100% 100% 0 0}
-.hero-grid{display:grid;grid-template-columns:1.1fr .9fr;gap:3rem;align-items:center;position:relative;z-index:1}
-.hero h1{color:#fff;font-size:clamp(2.3rem,5.2vw,4rem);font-weight:800;letter-spacing:-.02em}
-.hero h1 em{font-style:normal;color:#8DDB6E}
-.hero p.sub{font-size:1.15rem;color:#D5E3F4;margin:1.3rem 0 2rem;max-width:540px}
+/* HERO */
+.hero{position:relative;background:var(--marino-2);color:#fff;overflow:hidden;display:flex;align-items:center;padding:clamp(3.5rem,6vw,4.5rem) 0 clamp(7rem,10vw,8.5rem)}
+.hero-bg{position:absolute;inset:0;background:radial-gradient(900px 520px at 80% 30%,rgba(0,87,163,.7),transparent 65%),radial-gradient(700px 420px at 5% 100%,rgba(68,159,43,.28),transparent 60%),linear-gradient(160deg,var(--marino) 0%,var(--noche) 100%)}
+.hero-bg svg{position:absolute;right:-6%;top:50%;width:min(760px,70vw);translate:0 -50%;opacity:.09}
+.hero-grid{position:relative;display:grid;grid-template-columns:1.05fr .95fr;gap:3rem;align-items:center}
+.hero h1{color:#fff;font-size:clamp(2.4rem,5vw,4.4rem);font-weight:800;letter-spacing:-.035em;line-height:1}
+.hero h1 .l{display:block;overflow:hidden;padding-bottom:.08em}
+.hero h1 .l>span{display:inline-block;animation:linea 1.2s var(--e) both}
+.hero h1 .l:nth-child(2)>span{animation-delay:.1s}.hero h1 .l:nth-child(3)>span{animation-delay:.2s}
+.hero h1 em{font-style:normal;color:var(--verde-luz)}
+@keyframes linea{from{transform:translateY(105%) rotate(4deg)}}
+.hero p.sub{font-size:1.12rem;color:#cfdcee;margin:1.4rem 0 2rem;max-width:520px}
 .hero-ctas{display:flex;gap:1rem;flex-wrap:wrap}
-.hero-stats{display:flex;gap:2rem;margin-top:2.8rem;flex-wrap:wrap}
-.hero-stats div b{display:block;font:800 2.3rem Sen,sans-serif;color:#fff}
-.hero-stats div span{font-size:.88rem;color:#B9CDE6;display:block;max-width:150px}
-.hero-visual{position:relative;aspect-ratio:1/1;max-width:500px;margin-left:auto;width:100%}
-.hv-card{position:absolute;border-radius:22px;overflow:hidden;box-shadow:0 30px 60px -25px rgba(0,0,0,.6);border:4px solid rgba(255,255,255,.9)}
-.hv-card img{width:100%;height:100%;object-fit:cover}
-.hv-1 img{position:absolute;inset:0;clip-path:inset(0 0 0 100%);transform:scale(1.08);transition:clip-path 1.1s cubic-bezier(.16,1,.3,1),transform 1.6s cubic-bezier(.16,1,.3,1)}
-.hv-1 img.on{clip-path:inset(0 0 0 0);transform:none;z-index:1}
-.hv-1 img.sale{clip-path:inset(0 0 0 0);transform:none}
-.hero h1,.hero p.sub,.hero-ctas,.hero-stats{animation:sube .9s cubic-bezier(.16,1,.3,1) both}.hero p.sub{animation-delay:.08s}.hero-ctas{animation-delay:.16s}.hero-stats{animation-delay:.24s}
-@keyframes sube{from{opacity:0;transform:translateY(18px)}}
-.hv-1{width:68%;height:52%;top:0;right:0}
-.hv-2{width:58%;height:44%;bottom:6%;left:0}
-.hv-badge{position:absolute;right:2%;bottom:0;background:#fff;color:var(--marino);border-radius:18px;padding:1rem 1.2rem;display:flex;gap:.8rem;align-items:center;box-shadow:var(--sombra)}
-.hv-badge img{height:46px;width:auto}
-.hv-badge b{font:800 1.05rem Sen,sans-serif;display:block}
-.hv-badge small{color:var(--gris);font-size:.8rem}
+.hero .entra{animation:sube 1s var(--e) both}
+.hero p.sub.entra{animation-delay:.35s}.hero-ctas.entra{animation-delay:.45s}.hero-meta.entra{animation-delay:.55s}
+@keyframes sube{from{opacity:0;transform:translateY(22px)}}
+.hero-meta{display:flex;gap:2.4rem;margin-top:2.4rem;flex-wrap:wrap}
+.hero-meta b{display:block;font:800 2.4rem Sen,sans-serif;line-height:1;color:#fff}
+.hero-meta span{font-size:.86rem;color:#a9c0dc}
 
-/* Aseguradoras */
-.aliados{padding:2.5rem 0 1rem}
-.aliados p{text-align:center;font:700 .78rem Sen,sans-serif;letter-spacing:.14em;text-transform:uppercase;color:var(--gris);margin-bottom:1.4rem}
-.cinta{display:flex;justify-content:center}
-.cinta-in{display:flex;flex-wrap:wrap;justify-content:center;gap:.9rem 2.6rem;max-width:1000px}
-.cinta-in span{font:800 1.15rem Sen,sans-serif;color:#66758A;white-space:nowrap;letter-spacing:.02em}
+/* Baraja de fotos del hero */
+.baraja{position:relative;aspect-ratio:4/4.5;width:min(88%,400px);margin-left:auto;perspective:1400px}
+.baraja-in{position:absolute;inset:0;transform:rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg));transform-style:preserve-3d;transition:transform .6s var(--e)}
+.carta{position:absolute;inset:0;border-radius:26px;overflow:hidden;box-shadow:0 40px 80px -30px rgba(0,0,0,.7);transition:transform 1s var(--e),filter 1s var(--e),opacity 1s var(--e);background:var(--marino)}
+.carta img{width:100%;height:100%;object-fit:cover}
+.carta figcaption{position:absolute;inset:auto 0 0 0;padding:4rem 1.5rem 1.4rem;background:linear-gradient(transparent,rgba(7,26,54,.88));font:700 1.25rem Sen,sans-serif;color:#fff;display:flex;justify-content:space-between;align-items:end}
+.carta figcaption small{font:500 .8rem "Albert Sans",sans-serif;color:#cfdcee}
+.carta[data-p="0"]{transform:translate3d(0,0,0);z-index:4}
+.carta[data-p="1"]{transform:translate3d(9%,-7%,-60px) rotate(5deg);z-index:3;filter:brightness(.6)}
+.carta[data-p="2"]{transform:translate3d(17%,-13%,-120px) rotate(10deg);z-index:2;filter:brightness(.42)}
+.carta[data-p="3"]{transform:translate3d(24%,-18%,-180px) rotate(14deg);z-index:1;filter:brightness(.3)}
+.carta.vuela{animation:vuela 1.1s var(--e)}
+@keyframes vuela{0%{transform:translate3d(0,0,0);z-index:5;filter:none}45%{transform:translate3d(-72%,12%,40px) rotate(-14deg);z-index:5;filter:none}55%{z-index:0}100%{transform:translate3d(24%,-18%,-180px) rotate(14deg);z-index:0;filter:brightness(.3)}}
+.sello{position:absolute;left:-2.4rem;top:2rem;z-index:6;background:#fff;color:var(--marino);border-radius:20px;padding:.95rem 1.2rem;display:flex;gap:.8rem;align-items:center;box-shadow:0 24px 50px -22px rgba(0,0,0,.6)}
+.sello img{height:44px;width:auto}
+.sello b{font:800 1rem Sen,sans-serif;display:block}
+.sello small{color:var(--gris);font-size:.8rem}
+.puntos{position:absolute;right:0;bottom:-2.2rem;display:flex;gap:.5rem}
+.puntos i{width:26px;height:3px;border-radius:3px;background:rgba(255,255,255,.25);overflow:hidden;position:relative}
+.puntos i.on::after{content:"";position:absolute;inset:0;background:var(--verde-luz);animation:llena 3.6s linear both}
+@keyframes llena{from{transform:scaleX(0);transform-origin:left}}
 
-/* Servicios */
-.serv-head{display:flex;justify-content:space-between;align-items:end;gap:2rem;flex-wrap:wrap;margin-bottom:3rem}
-.serv-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:1.6rem}
-.serv{background:#fff;border:1px solid var(--linea);border-radius:var(--radio);overflow:hidden;display:flex;flex-direction:column;transition:.35s}
-.serv:hover{box-shadow:var(--sombra);border-color:transparent}
-.serv-img{aspect-ratio:16/8;overflow:hidden;position:relative}
-.serv-img img{width:100%;height:100%;object-fit:cover;transition:.6s}
-.serv:hover .serv-img img{transform:scale(1.06)}
-.serv-tag{position:absolute;left:1rem;top:1rem;background:var(--verde-osc);color:#fff;font:700 .72rem Sen,sans-serif;letter-spacing:.08em;text-transform:uppercase;padding:.35rem .75rem;border-radius:999px}
-.serv-body{padding:1.6rem 1.7rem 1.8rem;display:flex;flex-direction:column;flex:1}
-.serv-body h3{font-size:1.35rem;margin-bottom:.6rem}
-.serv-body p{color:var(--gris);font-size:.97rem;flex:1}
-.chips{display:flex;flex-wrap:wrap;gap:.45rem;margin:1rem 0 1.3rem}
-.chips span{background:var(--azul-claro);color:var(--azul);font-size:.78rem;font-weight:500;padding:.3rem .7rem;border-radius:999px}
-.serv-link{font:700 .92rem Sen,sans-serif;color:var(--verde-osc);display:inline-flex;gap:.4rem;align-items:center}
-.serv-link:hover{gap:.7rem}
-.lineas{display:grid;grid-template-columns:repeat(3,1fr);gap:1.2rem;margin-top:1.6rem}
-.linea{display:flex;gap:1rem;align-items:center;background:var(--fondo);border-radius:14px;padding:1.2rem 1.3rem}
-.linea i{flex:none;width:46px;height:46px;border-radius:12px;background:var(--marino);display:grid;place-items:center}
-.linea i svg{width:22px;height:22px;stroke:#8DDB6E}
-.linea b{font-family:Sen,sans-serif;color:var(--marino);display:block}
-.linea small{color:var(--gris)}
+/* Cinta de aseguradoras */
+.aliados{position:relative;z-index:2;margin-top:-4.5rem;padding:0 0 1rem}
+.aliados-card{background:#fff;border-radius:28px;box-shadow:0 30px 70px -35px rgba(13,43,85,.45);padding:2.2rem 0 2rem;overflow:hidden}
+.aliados-top{display:flex;justify-content:space-between;align-items:end;gap:1.5rem;flex-wrap:wrap;padding:0 2.4rem 1.6rem}
+.aliados-top h2{font-size:clamp(1.25rem,2.2vw,1.6rem)}
+.aliados-top p{color:var(--gris);font-size:.95rem;max-width:420px}
+.marq{overflow:hidden;-webkit-mask-image:linear-gradient(90deg,transparent,#000 9%,#000 91%,transparent);mask-image:linear-gradient(90deg,transparent,#000 9%,#000 91%,transparent)}
+.marq+.marq{margin-top:.9rem}
+.marq-track{display:flex;gap:.9rem;width:max-content;animation:marq 46s linear infinite}
+.marq.rev .marq-track{animation-direction:reverse;animation-duration:52s}
+.marq:hover .marq-track{animation-play-state:paused}
+@keyframes marq{to{transform:translateX(calc(-50% - .45rem))}}
+.logo-chip{flex:none;width:210px;height:92px;border:1px solid var(--linea);border-radius:18px;display:grid;place-items:center;background:#fff;transition:border-color .3s,transform .4s var(--e)}
+.logo-chip img{max-width:164px;max-height:var(--h,34px);width:auto;height:auto;transition:transform .5s var(--e)}
+.logo-chip:hover{border-color:var(--verde)}
+.logo-chip:hover img{transform:scale(1.08)}
 
-/* Departamento de riesgos */
-.riesgos{background:var(--fondo)}
-.pasos{display:grid;grid-template-columns:repeat(4,1fr);gap:1.4rem;margin-top:3rem;counter-reset:p}
-.paso{background:#fff;border-radius:var(--radio);padding:2rem 1.6rem;position:relative;box-shadow:0 10px 30px -22px rgba(13,43,85,.4)}
-.paso::before{counter-increment:p;content:"0" counter(p);font:800 2.6rem Sen,sans-serif;color:#C9D3E0;position:absolute;right:1.2rem;top:.8rem}
-.paso h3{font-size:1.15rem;margin-bottom:.5rem;padding-right:3.2rem}
-.paso p{color:var(--gris);font-size:.94rem}
+/* Manifiesto */
+.manif{padding-bottom:clamp(3rem,6vw,5rem)}
+.manif-grid{display:grid;grid-template-columns:.32fr 1fr;gap:3rem;align-items:start}
+.manif-lado{font:700 .95rem Sen,sans-serif;color:var(--verde-osc);display:flex;flex-direction:column;gap:.4rem;position:sticky;top:110px}
+.manif-lado b{font:800 clamp(3.5rem,7vw,6rem) Sen,sans-serif;color:var(--marino);line-height:.9;letter-spacing:-.04em}
+.palabras{font:700 clamp(1.6rem,3.3vw,2.75rem) Sen,sans-serif;line-height:1.3;letter-spacing:-.02em;color:var(--marino)}
+html.js .palabras .w{color:rgba(13,43,85,.16);transition:color .35s}
+html.js .palabras .w.on{color:var(--marino)}
+html.js .palabras .w.v.on{color:var(--verde-osc)}
+.valores{display:grid;grid-template-columns:repeat(5,1fr);gap:0;margin-top:clamp(3rem,6vw,5rem);border-top:1px solid var(--linea)}
+.valor{padding:1.6rem 1.4rem 0 0;border-right:1px solid var(--linea);margin-right:1.4rem}
+.valor:last-child{border-right:0;margin-right:0}
+.valor span{font:800 .85rem Sen,sans-serif;color:var(--verde-osc)}
+.valor h3{font-size:1.12rem;margin:.6rem 0 .5rem}
+.valor p{font-size:.9rem;color:var(--gris)}
 
-/* Nosotros */
-.nos-grid{display:grid;grid-template-columns:1fr 1fr;gap:4rem;align-items:center}
-.nos-visual{position:relative}
-.nos-visual .marco{border-radius:24px;overflow:hidden;box-shadow:var(--sombra);aspect-ratio:4/3.3}
-.nos-visual .marco img{width:100%;height:100%;object-fit:cover}
-.nos-anio{position:absolute;right:-1.5rem;bottom:-1.5rem;background:var(--verde-osc);color:#fff;border-radius:20px;padding:1.4rem 1.6rem;box-shadow:var(--sombra);text-align:center}
-.nos-anio b{font:800 2.8rem Sen,sans-serif;display:block;line-height:1}
-.nos-anio small{font-size:.85rem;opacity:.9}
-.mv{display:grid;grid-template-columns:1fr 1fr;gap:1.2rem;margin-top:2rem}
-.mv div{border:1px solid var(--linea);border-radius:16px;padding:1.3rem}
-.mv h3{font-size:1rem;margin-bottom:.4rem;display:flex;gap:.5rem;align-items:center}
-.mv h3::before{content:"";width:10px;height:10px;border-radius:50%;background:var(--verde)}
-.mv div:last-child h3::before{background:var(--azul)}
-.mv p{font-size:.92rem;color:var(--gris)}
-.cita{margin-top:1.6rem;font:600 1.15rem Sen,sans-serif;color:var(--azul)}
+/* Servicios: scroll horizontal fijado */
+.hs{background:var(--marino-2);color:#fff;padding:0;position:relative}
+.hs-sticky{position:sticky;top:76px;height:calc(100vh - 76px);overflow:hidden;display:flex;flex-direction:column;justify-content:center}
+.hs-head{display:flex;justify-content:space-between;align-items:end;gap:2rem;margin-bottom:1.8rem}
+.hs-head .h2{font-size:clamp(2rem,3.6vw,3rem)}
+.hs-head h2{color:#fff}
+.hs-head p{color:#b9cbe2;max-width:380px}
+.hs-cont{font:800 1rem Sen,sans-serif;color:#b9cbe2;white-space:nowrap}
+.hs-cont b{color:#fff;font-size:1.6rem}
+.hs-track{display:flex;gap:2rem;padding-left:4vw;width:max-content;will-change:transform}
+.panel{width:min(76vw,980px);height:min(56vh,500px);display:grid;grid-template-columns:1.1fr 1fr;border-radius:30px;overflow:hidden;background:#fff;color:var(--texto);flex:none}
+.panel-img{position:relative;overflow:hidden}
+.panel-img img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transform:scale(1.15) translateX(var(--px,0));transition:transform .2s linear}
+.panel-body{padding:clamp(1.6rem,3vw,2.8rem);display:flex;flex-direction:column}
+.panel-body .num{font:800 .9rem Sen,sans-serif;color:var(--verde-osc)}
+.panel-body h3{font-size:clamp(1.6rem,2.6vw,2.3rem);margin:.5rem 0 .9rem}
+.panel-body p{color:var(--gris);font-size:.98rem}
+.chips{display:flex;flex-wrap:wrap;gap:.45rem;margin:1.1rem 0 auto}
+.chips span{background:var(--azul-claro);color:var(--azul);font-size:.78rem;font-weight:600;padding:.32rem .75rem;border-radius:999px}
+.panel-link{margin-top:1.4rem;font:700 .95rem Sen,sans-serif;color:var(--verde-osc);display:inline-flex;gap:.5rem;align-items:center}
+.panel-link svg{width:18px;height:18px;transition:transform .35s var(--e)}
+.panel-link:hover svg{transform:translateX(5px)}
+.hs-barra{margin-top:1.8rem;height:2px;background:rgba(255,255,255,.15);border-radius:2px;overflow:hidden}
+.hs-barra i{display:block;height:100%;background:var(--verde-luz);transform:scaleX(0);transform-origin:left}
+.lineas{display:flex;gap:2.2rem;flex-wrap:wrap;margin-top:1.6rem;color:#b9cbe2;font-size:.92rem}
+.lineas b{color:#fff;font-family:Sen,sans-serif}
 
-/* Valores */
-.valores{background:linear-gradient(160deg,var(--marino),#0B3A72);color:#fff}
-.valores .titulo{color:#fff}.valores .lead{color:#C4D5EA}
-.val-grid{display:grid;grid-template-columns:repeat(5,1fr);gap:1.2rem;margin-top:3rem}
-.val{background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.12);border-radius:var(--radio);padding:1.8rem 1.4rem;transition:.3s}
-.val:hover{background:rgba(255,255,255,.12)}
-.val i{transition:transform .4s cubic-bezier(.16,1,.3,1)}.val:hover i{transform:translateY(-4px)}
-.val i{width:52px;height:52px;border-radius:50%;display:grid;place-items:center;background:var(--verde);margin-bottom:1.1rem}
-.val:nth-child(even) i{background:var(--azul)}
-.val i svg{width:24px;height:24px;stroke:#fff}
-.val h3{color:#fff;font-size:1.05rem;margin-bottom:.5rem}
-.val p{font-size:.88rem;color:#C4D5EA}
+/* Cómo trabajamos */
+.proceso-grid{display:grid;grid-template-columns:.85fr 1.15fr;gap:4rem}
+.proceso-lado{position:sticky;top:120px;align-self:start}
+.proceso-lado .h2{font-size:clamp(2rem,3.8vw,3.1rem)}
+.proceso-lado .btn{margin-top:2rem}
+.pasos{position:relative;padding-left:3.4rem}
+.pasos::before,.pasos .fill{content:"";position:absolute;left:19px;top:8px;bottom:8px;width:2px;background:var(--linea)}
+.pasos .fill{background:linear-gradient(var(--verde),var(--azul));transform:scaleY(var(--k,0));transform-origin:top}
+.paso{position:relative;padding:0 0 3.2rem}
+.paso:last-child{padding-bottom:0}
+.paso::before{content:attr(data-n);position:absolute;left:-3.4rem;top:0;width:40px;height:40px;border-radius:50%;background:#fff;border:2px solid var(--linea);display:grid;place-items:center;font:800 .85rem Sen,sans-serif;color:var(--gris);transition:background .4s,border-color .4s,color .4s}
+.paso.on::before{background:var(--verde-osc);border-color:var(--verde-osc);color:#fff}
+.paso h3{font-size:1.45rem;margin-bottom:.5rem}
+.paso p{color:var(--gris);max-width:520px}
+
+/* Liderazgo */
+.lider{background:var(--fondo)}
+.lider-head{display:flex;justify-content:space-between;align-items:end;gap:2rem;flex-wrap:wrap;margin-bottom:3rem}
+.lid-grid{display:grid;grid-template-columns:1fr 1fr;gap:clamp(1.5rem,3vw,2.5rem)}
+.lid{background:#fff;border-radius:30px;overflow:hidden;display:grid;grid-template-rows:auto 1fr}
+.lid:nth-child(2){margin-top:4rem}
+.lid-foto{position:relative;aspect-ratio:4/4.3;overflow:hidden;background:var(--azul-claro)}
+.lid-foto img{width:100%;height:115%;object-fit:cover;object-position:50% 12%}
+.lid-foto figcaption{position:absolute;right:.8rem;bottom:.7rem;font-size:.7rem;color:#fff;background:rgba(7,26,54,.8);padding:.15rem .5rem;border-radius:6px}
+.lid-body{padding:1.8rem 2rem 2.2rem}
+.lid-body h3{font-size:clamp(1.5rem,2.4vw,2rem)}
+.lid-body .rol{font:700 .95rem Sen,sans-serif;color:var(--verde-osc);margin:.35rem 0 1rem}
+.lid-body p{color:var(--gris);font-size:.97rem}
+.lid-body ul{list-style:none;margin-top:1rem;display:grid;gap:.55rem}
+.lid-body li{display:flex;gap:.6rem;font-size:.92rem;color:var(--texto)}
+.lid-body li::before{content:"";flex:none;width:8px;height:8px;border-radius:50%;background:var(--verde);margin-top:.55rem}
 
 /* Logros */
 .logros-top{display:flex;justify-content:space-between;align-items:end;flex-wrap:wrap;gap:1.5rem}
 .filtros{display:flex;flex-wrap:wrap;gap:.5rem}
-.filtros button{border:1px solid var(--linea);background:#fff;padding:.5rem 1rem;border-radius:999px;font:600 .85rem Sen,sans-serif;color:var(--marino);cursor:pointer;transition:.2s}
+.filtros button{border:1px solid var(--linea);background:#fff;padding:.55rem 1.05rem;border-radius:999px;font:600 .85rem Sen,sans-serif;color:var(--marino);cursor:pointer;transition:background .25s,color .25s,border-color .25s}
 .filtros button.on,.filtros button:hover{background:var(--marino);color:#fff;border-color:var(--marino)}
-.log-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1rem;margin-top:2.2rem}
-.logro{display:flex;gap:1rem;padding:1.2rem 1.3rem;border:1px solid var(--linea);border-radius:14px;background:#fff;animation:aparece .4s ease}
-.logro .anio{flex:none;font:800 1rem Sen,sans-serif;color:#fff;background:var(--verde-osc);border-radius:10px;width:58px;height:58px;display:grid;place-items:center}
-.logro b{font-size:.93rem;color:var(--texto);font-weight:500;display:block;line-height:1.4}
-.logro small{font:700 .75rem Sen,sans-serif;letter-spacing:.06em;color:var(--azul);text-transform:uppercase}
-@keyframes aparece{from{opacity:0;transform:translateY(8px)}}
-.ver-mas{text-align:center;margin-top:2rem}
+.log-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1rem;margin-top:2.4rem}
+.logro{display:flex;flex-direction:column;gap:1rem;padding:1.5rem;border:1px solid var(--linea);border-radius:20px;background:#fff;animation:aparece .7s var(--e) both;transition:border-color .3s}
+.logro:hover{border-color:var(--verde)}
+.logro .top{display:flex;justify-content:space-between;align-items:center;gap:1rem;min-height:40px}
+.logro .anio{font:800 1.6rem Sen,sans-serif;color:var(--marino);letter-spacing:-.03em}
+.logro .top img{max-height:30px;max-width:110px;width:auto}
+.logro .top em{font:700 .72rem Sen,sans-serif;font-style:normal;letter-spacing:.04em;color:var(--azul);text-align:right}
+.logro b{font-size:.98rem;color:var(--texto);font-weight:600;line-height:1.4}
+@keyframes aparece{from{opacity:0;transform:translateY(16px) scale(.98)}}
+.ver-mas{text-align:center;margin-top:2.2rem}
 .ver-mas button{background:none;border:2px solid var(--marino);color:var(--marino)}
 .ver-mas button:hover{background:var(--marino);color:#fff}
 
-/* Liderazgo + Novedades */
-.lider{background:var(--fondo)}
-.lid-grid{display:grid;grid-template-columns:1fr 1fr;gap:1.6rem;margin-top:2.6rem}
-.lid{background:#fff;border-radius:var(--radio);padding:2rem;display:flex;gap:1.4rem;align-items:center;box-shadow:0 10px 30px -22px rgba(13,43,85,.4)}
-.lid .ini{flex:none;width:84px;height:84px;border-radius:50%;background:linear-gradient(135deg,var(--verde),var(--verde-2));display:grid;place-items:center;font:800 1.6rem Sen,sans-serif;color:#fff}
-.lid:nth-child(2) .ini{background:linear-gradient(135deg,var(--azul),var(--marino))}
-.lid h3{font-size:1.25rem}
-.lid small{display:block;font:600 .92rem "Albert Sans",sans-serif;color:var(--verde-osc);margin-top:.15rem}
-.lid p{color:var(--gris);font-size:.93rem;margin-top:.4rem}
-.nov-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1.6rem;margin-top:3.5rem}
-.nov{background:#fff;border-radius:var(--radio);overflow:hidden;border:1px solid var(--linea);transition:.3s}
-.nov:hover{box-shadow:var(--sombra)}
-.nov .img img{transition:transform .8s cubic-bezier(.16,1,.3,1)}.nov:hover .img img{transform:scale(1.05)}
-.nov .img{aspect-ratio:16/9;overflow:hidden}
-.nov .img img{width:100%;height:100%;object-fit:cover}
-.nov div.t{padding:1.4rem}
+/* Medios */
+.medios{background:var(--fondo)}
+.nov-grid{display:grid;grid-template-columns:1.3fr 1fr 1fr;gap:1.4rem;margin-top:2.6rem}
+.nov{background:#fff;border-radius:24px;overflow:hidden;display:flex;flex-direction:column}
+.nov .img{aspect-ratio:16/10;overflow:hidden}
+.nov .img img{width:100%;height:100%;object-fit:cover;transition:transform .9s var(--e)}
+.nov:hover .img img{transform:scale(1.06)}
+.nov .t{padding:1.5rem}
 .nov time{font-size:.8rem;color:var(--verde-osc);font-weight:700}
-.nov h3{font-size:1.05rem;margin:.4rem 0 .5rem}
+.nov h3{font-size:1.1rem;margin:.45rem 0 .5rem;line-height:1.25}
 .nov p{font-size:.9rem;color:var(--gris)}
 
 /* Cotizar */
-.cotizar-grid{display:grid;grid-template-columns:.9fr 1.1fr;gap:3rem;align-items:start}
-.beneficios{list-style:none;margin-top:1.6rem;display:grid;gap:.9rem}
-.beneficios li{display:flex;gap:.8rem;align-items:flex-start;color:var(--texto)}
-.beneficios li::before{content:"";flex:none;width:26px;height:26px;border-radius:50%;background:var(--verde-claro) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%232F7A1C' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6 12l4 4 8-8'/%3E%3C/svg%3E") center/14px no-repeat;display:grid;place-items:center;font-size:.85rem}
-form.card{background:#fff;border-radius:24px;padding:2.2rem;box-shadow:var(--sombra);border:1px solid var(--linea)}
-.tipos{display:grid;grid-template-columns:repeat(4,1fr);gap:.6rem;margin-bottom:1.3rem}
+.cotizar{background:var(--marino-2);color:#fff;position:relative;overflow:hidden}
+.cotizar::before{content:"";position:absolute;width:700px;height:700px;right:-250px;top:-250px;border-radius:50%;background:radial-gradient(circle,rgba(0,87,163,.55),transparent 70%)}
+.cotizar-grid{position:relative;display:grid;grid-template-columns:.9fr 1.1fr;gap:3.5rem;align-items:start}
+.cotizar h2{color:#fff}
+.cotizar .lead{color:#c3d3e8}
+.beneficios{list-style:none;margin-top:1.8rem;display:grid;gap:1rem}
+.beneficios li{display:flex;gap:.8rem;align-items:flex-start;color:#e3ecf7}
+.beneficios li::before{content:"";flex:none;width:24px;height:24px;border-radius:50%;background:var(--verde-osc) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23fff' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6 12l4 4 8-8'/%3E%3C/svg%3E") center/13px no-repeat}
+form.card{background:#fff;color:var(--texto);border-radius:28px;padding:2.3rem;box-shadow:0 40px 80px -40px rgba(0,0,0,.6)}
+.tipos{display:grid;grid-template-columns:repeat(4,1fr);gap:.6rem;margin-bottom:1.3rem;border:0}
+.tipos legend{font:700 .85rem Sen,sans-serif;color:var(--marino);margin-bottom:.6rem}
 .tipos label{cursor:pointer}
 .tipos input{position:absolute;opacity:0}
-.tipos span{display:flex;flex-direction:column;align-items:center;gap:.4rem;border:1.5px solid var(--linea);border-radius:14px;padding:.9rem .4rem;font:600 .8rem Sen,sans-serif;color:var(--marino);text-align:center;transition:.2s}
-.tipos span svg{width:24px;height:24px;stroke:var(--azul)}
+.tipos span{display:flex;flex-direction:column;align-items:center;gap:.4rem;border:1.5px solid var(--linea);border-radius:14px;padding:.9rem .4rem;font:600 .8rem Sen,sans-serif;color:var(--marino);text-align:center;transition:border-color .2s,background .2s}
+.tipos span svg{width:24px;height:24px;stroke:var(--azul);transition:transform .4s var(--e)}
 .tipos input:checked+span{border-color:var(--verde);background:var(--verde-claro)}
-.tipos input:checked+span svg{stroke:var(--verde)}
+.tipos input:checked+span svg{stroke:var(--verde-osc);transform:translateY(-2px)}
+.tipos input:focus-visible+span{outline:3px solid var(--azul);outline-offset:2px}
 .campos{display:grid;grid-template-columns:1fr 1fr;gap:1rem}
 .campos .full{grid-column:1/-1}
 .campos label{font:600 .82rem Sen,sans-serif;color:var(--marino);display:block;margin-bottom:.35rem}
-.campos input,.campos select,.campos textarea{width:100%;border:1.5px solid var(--linea);border-radius:12px;padding:.85rem 1rem;font:400 .95rem "Albert Sans",sans-serif;color:var(--texto);background:var(--fondo);transition:.2s}
+.campos input,.campos select,.campos textarea{width:100%;border:1.5px solid var(--linea);border-radius:12px;padding:.85rem 1rem;font:400 .95rem "Albert Sans",sans-serif;color:var(--texto);background:var(--fondo);transition:border-color .2s,background .2s}
 .campos input:focus,.campos select:focus,.campos textarea:focus{outline:0;border-color:var(--azul);background:#fff}
 form.card .btn{width:100%;justify-content:center;margin-top:1.3rem}
-.ok{display:none;margin-top:1rem;background:var(--verde-claro);color:#2e6e1c;border-radius:12px;padding:1rem;font-size:.92rem}
+.ok{display:none;margin-top:1rem;background:var(--verde-claro);color:#2a641a;border-radius:12px;padding:1rem;font-size:.92rem}
 
 /* FAQ */
-.faq{background:var(--fondo)}
-.faq-list{max-width:820px;margin:2.5rem auto 0}
-details{background:#fff;border-radius:14px;margin-bottom:.8rem;border:1px solid var(--linea);overflow:hidden}
-summary{list-style:none;cursor:pointer;padding:1.2rem 1.4rem;font:700 1.02rem Sen,sans-serif;color:var(--marino);display:flex;justify-content:space-between;gap:1rem}
+.faq-grid{display:grid;grid-template-columns:.7fr 1.3fr;gap:4rem;align-items:start}
+details{border-bottom:1px solid var(--linea)}
+summary{list-style:none;cursor:pointer;padding:1.4rem 0;font:700 1.1rem Sen,sans-serif;color:var(--marino);display:flex;justify-content:space-between;gap:1rem;align-items:center}
 summary::-webkit-details-marker{display:none}
-summary::after{content:"+";font-size:1.5rem;line-height:1;color:var(--verde);transition:.25s}
-details[open] summary::after{transform:rotate(45deg)}
-details p{padding:0 1.4rem 1.3rem;color:var(--gris)}
+summary i{flex:none;width:34px;height:34px;border-radius:50%;border:1.5px solid var(--linea);position:relative;transition:background .3s,border-color .3s}
+summary i::before,summary i::after{content:"";position:absolute;left:50%;top:50%;width:12px;height:2px;background:var(--marino);translate:-50% -50%;transition:transform .4s var(--e),background .3s}
+summary i::after{transform:rotate(90deg)}
+details[open] summary i{background:var(--verde-osc);border-color:var(--verde-osc)}
+details[open] summary i::before,details[open] summary i::after{background:#fff}
+details[open] summary i::after{transform:rotate(0)}
+details p{padding:0 3rem 1.5rem 0;color:var(--gris)}
 
 /* Contacto */
-.contacto-grid{display:grid;grid-template-columns:1fr 1.2fr;gap:2rem;align-items:stretch}
-.datos{background:var(--marino);color:#fff;border-radius:24px;padding:2.4rem;display:flex;flex-direction:column;gap:1.5rem}
-.datos h3{color:#fff;font-size:1.6rem}
+.contacto{background:var(--fondo)}
+.contacto-grid{display:grid;grid-template-columns:1fr 1.2fr;gap:1.6rem;align-items:stretch;margin-top:2.6rem}
+.datos{background:#fff;border-radius:28px;padding:2.4rem;display:flex;flex-direction:column;gap:1.5rem}
 .dato{display:flex;gap:1rem}
-.dato i{flex:none;width:44px;height:44px;border-radius:12px;background:rgba(255,255,255,.1);display:grid;place-items:center}
-.dato i svg{width:20px;height:20px;stroke:#8DDB6E}
-.dato small{color:#9FB6D3;font-size:.8rem;display:block}
-.dato b{font-weight:500}
+.dato i{flex:none;width:46px;height:46px;border-radius:14px;background:var(--verde-claro);display:grid;place-items:center}
+.dato i svg{width:20px;height:20px;stroke:var(--verde-osc)}
+.dato small{color:var(--gris);font-size:.8rem;display:block}
+.dato b{font-weight:600;color:var(--marino)}
 .redes{display:flex;gap:.7rem;margin-top:auto}
-.redes a{width:42px;height:42px;border-radius:50%;background:rgba(255,255,255,.1);display:grid;place-items:center;transition:.2s}
-.redes a:hover{background:var(--verde)}
-.redes svg{width:18px;height:18px;fill:#fff}
-.mapa{border-radius:24px;overflow:hidden;min-height:380px;box-shadow:var(--sombra)}
-.mapa iframe{width:100%;height:100%;min-height:380px;border:0;filter:saturate(.85)}
+.redes a{width:44px;height:44px;border-radius:50%;background:var(--marino);display:grid;place-items:center;transition:background .25s}
+.redes a:hover{background:var(--verde-osc)}
+.redes a:hover svg{transform:scale(1.12)}
+.redes svg{width:18px;height:18px;fill:#fff;transition:transform .3s var(--e)}
+.mapa{border-radius:28px;overflow:hidden;min-height:400px}
+.mapa iframe{width:100%;height:100%;min-height:400px;border:0}
 
-/* CTA final + footer */
-.cta-final{background:linear-gradient(120deg,var(--verde-osc),#22601A);color:#fff;border-radius:28px;padding:clamp(2.2rem,5vw,3.5rem);display:flex;justify-content:space-between;align-items:center;gap:2rem;flex-wrap:wrap;margin-top:-1rem}
-.cta-final h3{color:#fff;font-size:clamp(1.5rem,3vw,2.1rem);max-width:560px}
-.cta-final .btn{background:#fff;color:var(--verde-osc)}
-.cta-final .btn:hover{background:var(--marino);color:#fff}
-footer{background:var(--marino-2);color:#9FB6D3;padding:4rem 0 1.5rem;margin-top:5rem}
+/* Cierre + footer */
+.cierre{background:var(--verde-osc);color:#fff;text-align:center;padding:clamp(4.5rem,9vw,7rem) 0;position:relative;overflow:hidden}
+.cierre h2{color:#fff;font-size:clamp(2.2rem,5.4vw,4.4rem);max-width:900px;margin:0 auto 2.2rem}
+.cierre .btn{background:#fff;color:var(--verde-osc)}
+.cierre .btn:hover{background:var(--marino);color:#fff}
+.cierre img.iso{position:absolute;width:420px;right:-90px;bottom:-120px;opacity:.22;filter:brightness(0) invert(1)}
+footer{background:var(--noche);color:#a7bcd6;padding:4rem 0 1.5rem}
 .foot{display:grid;grid-template-columns:1.4fr 1fr 1fr 1fr;gap:2rem}
 .foot img{height:44px;width:auto;margin-bottom:1rem}
-.foot h5{font:700 .9rem Sen,sans-serif;color:#fff;margin-bottom:1rem}
-.foot a{display:block;font-size:.9rem;margin-bottom:.5rem}
-.foot a:hover{color:#8DDB6E}
+.foot h3{font:700 .95rem Sen,sans-serif;color:#fff;margin-bottom:1rem;letter-spacing:0}
+.foot a{display:block;font-size:.9rem;margin-bottom:.5rem;transition:color .2s}
+.foot a:hover{color:var(--verde-luz)}
 .foot p{font-size:.9rem}
 .legal{border-top:1px solid rgba(255,255,255,.1);margin-top:3rem;padding-top:1.5rem;display:flex;justify-content:space-between;flex-wrap:wrap;gap:1rem;font-size:.82rem}
-.montalvo{text-align:center;font-size:.78rem;color:#9FB6D3;margin-top:1.2rem}
+.montalvo{text-align:center;font-size:.78rem;margin-top:1.2rem}
 
-/* Botón flotante */
-.flota{position:fixed;right:1.3rem;bottom:1.3rem;z-index:60;width:60px;height:60px;border-radius:50%;background:var(--verde-osc);display:grid;place-items:center;box-shadow:0 10px 24px -8px rgba(13,43,85,.45)}
-.flota:hover svg{transform:scale(1.12)}
-.flota svg{width:26px;height:26px;stroke:#fff;transition:transform .3s cubic-bezier(.16,1,.3,1)}
+.flota{position:fixed;right:1.3rem;bottom:1.3rem;z-index:60;width:60px;height:60px;border-radius:50%;background:var(--verde-osc);display:grid;place-items:center;box-shadow:0 12px 26px -8px rgba(13,43,85,.5)}
+.flota svg{width:26px;height:26px;stroke:#fff;transition:transform .3s var(--e)}
+.flota:hover svg{transform:scale(1.12) rotate(-8deg)}
 
-/* Animaciones */
-@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.hv-1 img{clip-path:none!important}}
+/* Movimiento reducido: todo estático y legible */
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation:none!important;transition:none!important}
+  .marq{-webkit-mask-image:none;mask-image:none}
+  .marq-track{width:auto;flex-wrap:wrap;justify-content:center;padding:0 1.5rem}
+  .marq-track [aria-hidden]{display:none}
+  .marq.rev{display:none}
+}
 
 /* Responsive */
 @media (max-width:1020px){
-  .val-grid{grid-template-columns:repeat(3,1fr)}
-  .pasos{grid-template-columns:repeat(2,1fr)}
+  .valores{grid-template-columns:repeat(3,1fr);row-gap:2rem}
+  .valor:nth-child(3){border-right:0}
   .log-grid{grid-template-columns:repeat(2,1fr)}
   .foot{grid-template-columns:1fr 1fr}
+  .nov-grid{grid-template-columns:1fr 1fr}.nov:first-child{grid-column:1/-1}
 }
 @media (max-width:860px){
-  .menu{position:fixed;inset:78px 0 auto 0;background:#fff;flex-direction:column;align-items:flex-start;padding:1.5rem 6%;gap:1.1rem;border-bottom:1px solid var(--linea);transform:translateY(-12px);opacity:0;visibility:hidden;transition:.3s;box-shadow:0 20px 30px -20px rgba(0,0,0,.3)}
+  .menu{position:fixed;inset:76px 0 auto 0;background:#fff;flex-direction:column;align-items:flex-start;padding:1.5rem 6%;gap:1.1rem;border-bottom:1px solid var(--linea);transform:translateY(-12px);opacity:0;visibility:hidden;transition:transform .3s,opacity .3s,visibility .3s;box-shadow:0 20px 30px -20px rgba(0,0,0,.3)}
   .menu.open{transform:none;opacity:1;visibility:visible}
   .hamb{display:block}
-  .hero-grid,.nos-grid,.cotizar-grid,.contacto-grid{grid-template-columns:1fr}
-  .hero-visual{max-width:420px;margin:1rem auto 0}
-  .serv-grid,.lid-grid,.nov-grid,.lineas{grid-template-columns:1fr}
-  .nos-anio{right:1rem}
+  .hero{min-height:0}
+  .hero-grid,.manif-grid,.proceso-grid,.cotizar-grid,.faq-grid,.contacto-grid,.lid-grid{grid-template-columns:1fr}
+  .baraja{margin:1rem auto 2rem;width:min(86%,400px)}
+  .sello{left:-1rem}
+  .manif-lado,.proceso-lado{position:static}
+  .lid:nth-child(2){margin-top:0}
+  /* Servicios en vertical */
+  .hs{padding:clamp(4.5rem,9vw,8rem) 0}
+  .hs-sticky{position:static;height:auto;overflow:visible}
+  .hs-cont,.hs-barra,.solo-desk{display:none}
+  .hs-head{flex-direction:column;align-items:flex-start;gap:1rem}
+  .hs-track{flex-direction:column;width:auto;padding:0 4%;transform:none!important}
+  .panel{width:100%;height:auto;grid-template-columns:1fr}
+  .panel-img{aspect-ratio:16/10}
+  .lineas{padding:0 4%}
   .tipos{grid-template-columns:repeat(2,1fr)}
 }
 @media (max-width:560px){
-  .val-grid,.pasos,.log-grid,.mv,.campos{grid-template-columns:1fr}
+  .valores,.log-grid,.campos,.nov-grid{grid-template-columns:1fr}
+  .valor{border-right:0;margin-right:0}
   .foot{grid-template-columns:1fr}
-  .hero-stats{gap:1.6rem}
-  .hero-stats div b{font-size:1.9rem}
+  .hero-meta{gap:1.6rem}
+  .hero-meta b{font-size:1.9rem}
   form.card{padding:1.5rem}
+  .aliados-top{padding:0 1.4rem 1.4rem}
+  .logo-chip{width:170px;height:80px}
+  .logo-chip img{max-width:124px}
+  details p{padding-right:0}
 }
 </style>
+<script>document.documentElement.classList.add('js')</script>
 <script src="assets/fx.js" defer></script>
 </head>
 <body>
@@ -289,154 +361,169 @@ footer{background:var(--marino-2);color:#9FB6D3;padding:4rem 0 1.5rem;margin-top
   <div class="wrap nav-in">
     <a href="#inicio" class="logo"><img src="assets/logo.png" alt="Peña Izquierdo, corredores de seguros"></a>
     <nav class="menu" id="menu">
-      <a href="#servicios">Seguros</a>
-      <a href="#nosotros">Nosotros</a>
+      <a href="#seguros">Seguros</a>
+      <a href="#proceso">Cómo trabajamos</a>
+      <a href="#liderazgo">Nosotros</a>
       <a href="#logros">Logros</a>
-      <a href="#novedades">Novedades</a>
       <a href="#contacto">Contacto</a>
       <a href="#cotizar" class="btn btn-verde">Cotizar gratis</a>
     </nav>
-    <button class="hamb" id="hamb" aria-label="Abrir menú"><span></span><span></span><span></span></button>
+    <button class="hamb" id="hamb" aria-label="Abrir menú" aria-expanded="false"><span></span><span></span><span></span></button>
   </div>
+  <i class="prog" id="prog"></i>
 </header>
 
 <!-- HERO -->
 <section class="hero" id="inicio">
+  <div class="hero-bg" aria-hidden="true">
+    <svg viewBox="0 0 200 230" fill="none" stroke="#fff" stroke-width="1.2"><path d="M100 4 188 38v74c0 58-38 96-88 114C50 208 12 170 12 112V38z"/><path d="M100 30 164 55v57c0 44-28 73-64 87-36-14-64-43-64-87V55z"/><path d="M100 56 140 72v40c0 30-18 50-40 60-22-10-40-30-40-60V72z"/></svg>
+  </div>
   <div class="wrap hero-grid">
-    <div class="rev">
-      <h1>Velamos porque tengas el mejor plan de <em>vida</em>.</h1>
-      <p class="sub">Asesoría y corretaje de seguros personales, de propiedad y empresariales en todo el territorio nacional. Somos tu departamento de administración de riesgos.</p>
-      <div class="hero-ctas">
+    <div>
+      <h1><span class="l"><span>Velamos porque</span></span><span class="l"><span>tengas el mejor</span></span><span class="l"><span>plan de <em>vida</em>.</span></span></h1>
+      <p class="sub entra">Más de 40 años como el departamento de administración de riesgos de familias y empresas dominicanas. Comparamos el mercado, diseñamos tu plan y te acompañamos en cada reclamación.</p>
+      <div class="hero-ctas entra">
         <a href="#cotizar" class="btn btn-verde">Solicitar cotización
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
-        <a href="tel:+18095621494" class="btn btn-borde">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 1.9.7 2.8a2 2 0 0 1-.5 2.1L8 9.9a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.8.7a2 2 0 0 1 1.7 2z"/></svg>
-          (809) 562-1494</a>
+        <a href="tel:+18095621494" class="btn btn-borde">(809) 562-1494</a>
       </div>
-      <div class="hero-stats">
-        <div><b data-count="44">0</b><span>Años de experiencia</span></div>
-        <div><b data-count="75" data-prefix="+">0</b><span>Reconocimientos empresariales</span></div>
-        <div><b>360°</b><span>Personas, propiedades y empresas</span></div>
+      <div class="hero-meta entra">
+        <div><b data-fx-count>44</b><span>años de experiencia</span></div>
+        <div><b data-fx-count>+75</b><span>reconocimientos</span></div>
+        <div><b>360°</b><span>personas, bienes y empresas</span></div>
       </div>
     </div>
-    <div class="hero-visual rev">
-      <div class="hv-card hv-1" id="hvSlides"><img src="assets/personas.jpg" alt="Equipo de trabajo asegurado" class="on"><img src="assets/propiedades.jpg" alt="Hogar protegido con seguro de propiedad"><img src="assets/personal.jpg" alt="Seguro de salud y vida"></div>
-      <div class="hv-card hv-2"><img src="assets/vehiculos.jpg" alt="Conductora con seguro de vehículo"></div>
-            <div class="hv-badge"><img src="assets/isotipo.png" alt=""><div><b>Consulta gratuita</b><small>Te asesoramos sin compromiso</small></div></div>
+    <div class="baraja" id="baraja">
+      <div class="baraja-in" id="barajaIn">
+        <figure class="carta" data-p="0"><img src="assets/personas.jpg" alt="Familia protegida con seguro de vida y salud"><figcaption>Personas<small>Vida y salud</small></figcaption></figure>
+        <figure class="carta" data-p="1"><img src="assets/propiedades.jpg" alt="Entrega de llaves de una vivienda asegurada"><figcaption>Propiedades<small>Hogares y empresas</small></figcaption></figure>
+        <figure class="carta" data-p="2"><img src="assets/vehiculos.jpg" alt="Conductora con seguro de vehículo"><figcaption>Vehículos<small>Ley 63-17 y full</small></figcaption></figure>
+        <figure class="carta" data-p="3"><img src="assets/personal.jpg" alt="Equipo de trabajo con seguro colectivo"><figcaption>Personal<small>Planes colectivos</small></figcaption></figure>
+      </div>
+      <div class="sello"><img src="assets/isotipo.png" alt=""><div><b>Consulta gratuita</b><small>Asesoría sin compromiso</small></div></div>
+      <div class="puntos" id="puntos" aria-hidden="true"><i class="on"></i><i></i><i></i><i></i></div>
     </div>
   </div>
 </section>
 
 <!-- ASEGURADORAS -->
 <div class="aliados">
-  <p>Reconocidos por las principales aseguradoras del país</p>
-  <div class="cinta"><div data-fx="stagger" data-fx-step="50" class="cinta-in" id="cinta"></div></div>
+  <div class="wrap">
+    <div data-fx="rise" class="aliados-card">
+      <div class="aliados-top">
+        <h2>Trabajamos con las principales aseguradoras del país</h2>
+        <p>Compañías que han reconocido nuestra producción, crecimiento y servicio durante más de dos décadas.</p>
+      </div>
+      <div class="marq" id="marq1"><div class="marq-track"></div></div>
+      <div class="marq rev" id="marq2" aria-hidden="true"><div class="marq-track"></div></div>
+    </div>
+  </div>
 </div>
 
-<!-- SERVICIOS -->
-<section id="servicios">
+<!-- MANIFIESTO + VALORES -->
+<section class="manif" id="nosotros">
   <div class="wrap">
-    <div class="serv-head rev">
+    <div class="manif-grid">
+      <div class="manif-lado"><b data-fx-count>44</b>años asesorando</div>
+      <p class="palabras" id="palabras">Somos un referente en seguros de personas, propiedades y empresas. Asesoramos con seriedad e integridad, comparamos el mercado por ti y respondemos con *sentido de urgencia* cuando más nos necesitas, para que puedas *dormir tranquilo.*</p>
+    </div>
+    <div data-fx="stagger" data-fx-step="110" class="valores">
+      <div class="valor"><span>01</span><h3>Trabajo en equipo</h3><p>Con clientes, suplidores e internamente, para asegurar calidad y rapidez.</p></div>
+      <div class="valor"><span>02</span><h3>Vocación de servicio</h3><p>El mejor y más rápido servicio para que nuestros clientes duerman tranquilos.</p></div>
+      <div class="valor"><span>03</span><h3>Sentido de urgencia</h3><p>Cada reclamación, inquietud y pregunta se atiende con prontitud.</p></div>
+      <div class="valor"><span>04</span><h3>Excelencia</h3><p>Comprometidos con la excelencia en todos nuestros procesos.</p></div>
+      <div class="valor"><span>05</span><h3>Ética profesional</h3><p>Hacia nuestros clientes y hacia el mercado asegurador.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- SEGUROS (scroll horizontal) -->
+<section class="hs" id="seguros">
+  <div class="hs-sticky">
+    <div class="wrap hs-head">
       <div>
-        <h2 data-fx="line" class="titulo">Protección para lo que más valoras</h2>
-        <p class="lead">Asesoría y corretaje de seguros que se manejan de manera individual, colectiva y empresarial.</p>
+        <h2 data-fx="line" class="h2">Protección para lo que más valoras</h2>
       </div>
-      <a href="#cotizar" class="btn btn-verde">Cotizar ahora</a>
+      <p>Individual, colectiva y empresarial.<span class="solo-desk"> Desliza para conocer cada línea.</span></p>
+      <div class="hs-cont" aria-hidden="true"><b id="hsN">01</b> / 04</div>
     </div>
-    <div data-fx="stagger" data-fx-v="wipe" data-fx-step="130" class="serv-grid">
-      <article class="serv rev">
-        <div class="serv-img"><img src="assets/propiedades.jpg" alt="Entrega de llaves de una propiedad" loading="lazy"><span class="serv-tag">Empresas y hogares</span></div>
-        <div class="serv-body">
-          <h3>Seguros de Propiedades</h3>
-          <p>Protegen empresas y viviendas. El más común es el de Incendio y Líneas Aliadas, y para completar un programa de seguros se suman Responsabilidad Civil, Fidelidad, Equipo Electrónico y Avería de Maquinaria, entre otros.</p>
-          <div class="chips"><span>Incendio y líneas aliadas</span><span>Responsabilidad civil</span><span>Fidelidad</span><span>Equipo electrónico</span><span>Avería de maquinaria</span></div>
-          <a href="#cotizar" class="serv-link" data-tipo="propiedades">Cotizar este seguro →</a>
-        </div>
-      </article>
-      <article class="serv rev">
-        <div class="serv-img"><img src="assets/vehiculos.jpg" alt="Conductora sonriendo en su vehículo" loading="lazy"><span class="serv-tag">Ley 63-17</span></div>
-        <div class="serv-body">
-          <h3>Seguros para Vehículos</h3>
-          <p>Desde el seguro de ley obligatorio hasta el plan full o comprensivo: colisión y vuelco, incendio, robo, rotura de cristales, alquiler de vehículo, Casa del Conductor, aero-ambulancia y asistencia en caso de accidentes.</p>
-          <div class="chips"><span>Seguro de ley</span><span>Full / comprensivo</span><span>Asistencia vial</span><span>Aero-ambulancia</span></div>
-          <a href="#cotizar" class="serv-link" data-tipo="vehiculos">Cotizar este seguro →</a>
-        </div>
-      </article>
-      <article class="serv rev">
-        <div class="serv-img"><img src="assets/personal.jpg" alt="Gestión de personal de una empresa" loading="lazy"><span class="serv-tag">Recursos Humanos</span></div>
-        <div class="serv-body">
-          <h3>Seguros para el Personal</h3>
-          <p>Soluciones para departamentos de Recursos Humanos que quieren cubrir las necesidades de su equipo, con cada vez más opciones para proteger al personal de la empresa.</p>
-          <div class="chips"><span>Planes colectivos</span><span>Salud para empleados</span><span>Vida colectivo</span></div>
-          <a href="#cotizar" class="serv-link" data-tipo="personal">Cotizar este seguro →</a>
-        </div>
-      </article>
-      <article class="serv rev">
-        <div class="serv-img"><img src="assets/personas.jpg" alt="Grupo de personas protegidas" loading="lazy"><span class="serv-tag">Vida y salud</span></div>
-        <div class="serv-body">
-          <h3>Seguros de Personas</h3>
-          <p>Seguros de vida y seguros médicos, tanto locales como internacionales. Porque la vida y la salud no tienen precio, te ayudamos a elegir la cobertura adecuada para ti y tu familia.</p>
+    <div class="hs-track" id="hsTrack">
+      <article class="panel">
+        <div class="panel-img"><img src="assets/personas.jpg" alt="Grupo de personas protegidas" loading="lazy"></div>
+        <div class="panel-body"><span class="num">01 · Vida y salud</span><h3>Seguros de Personas</h3><p>Seguros de vida y seguros médicos, locales e internacionales. Porque la vida y la salud no tienen precio, te ayudamos a elegir la cobertura adecuada para ti y tu familia.</p>
           <div class="chips"><span>Seguro de vida</span><span>Salud local</span><span>Salud internacional</span></div>
-          <a href="#cotizar" class="serv-link" data-tipo="personas">Cotizar este seguro →</a>
-        </div>
+          <a href="#cotizar" class="panel-link" data-tipo="personas">Cotizar este seguro <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></div>
+      </article>
+      <article class="panel">
+        <div class="panel-img"><img src="assets/propiedades.jpg" alt="Entrega de llaves de una propiedad" loading="lazy"></div>
+        <div class="panel-body"><span class="num">02 · Empresas y hogares</span><h3>Seguros de Propiedades</h3><p>Incendio y Líneas Aliadas como base, y para completar el programa: Responsabilidad Civil, Fidelidad, Equipo Electrónico y Avería de Maquinaria, entre otros.</p>
+          <div class="chips"><span>Incendio y líneas aliadas</span><span>Responsabilidad civil</span><span>Fidelidad</span><span>Avería de maquinaria</span></div>
+          <a href="#cotizar" class="panel-link" data-tipo="propiedades">Cotizar este seguro <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></div>
+      </article>
+      <article class="panel">
+        <div class="panel-img"><img src="assets/vehiculos.jpg" alt="Conductora sonriendo en su vehículo" loading="lazy"></div>
+        <div class="panel-body"><span class="num">03 · Ley 63-17</span><h3>Seguros para Vehículos</h3><p>Desde el seguro de ley hasta el plan full: colisión y vuelco, incendio, robo, rotura de cristales, alquiler de vehículo, Casa del Conductor, aero-ambulancia y asistencia en accidentes.</p>
+          <div class="chips"><span>Seguro de ley</span><span>Full / comprensivo</span><span>Asistencia vial</span><span>Aero-ambulancia</span></div>
+          <a href="#cotizar" class="panel-link" data-tipo="vehiculos">Cotizar este seguro <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></div>
+      </article>
+      <article class="panel">
+        <div class="panel-img"><img src="assets/personal.jpg" alt="Equipo de una empresa" loading="lazy"></div>
+        <div class="panel-body"><span class="num">04 · Recursos Humanos</span><h3>Seguros para el Personal</h3><p>Soluciones para departamentos de Recursos Humanos que quieren cubrir las necesidades de su equipo, con cada vez más opciones para proteger al personal de la empresa.</p>
+          <div class="chips"><span>Planes colectivos</span><span>Salud para empleados</span><span>Vida colectivo</span></div>
+          <a href="#cotizar" class="panel-link" data-tipo="personal">Cotizar este seguro <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></div>
       </article>
     </div>
-    <div data-fx="stagger" class="lineas rev">
-      <div class="linea"><i><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.7l-1-1.1a5.5 5.5 0 0 0-7.8 7.8l1 1.1L12 21l7.8-7.6 1-1a5.5 5.5 0 0 0 0-7.8z"/></svg></i><div><b>Salud</b><small>Planes de salud local</small></div></div>
-      <div class="linea"><i><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M2 12h20M12 2a15 15 0 0 1 0 20M12 2a15 15 0 0 0 0 20"/></svg></i><div><b>Salud Internacional</b><small>Cobertura médica en el exterior</small></div></div>
-      <div class="linea"><i><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg></i><div><b>Riesgos Generales</b><small>Programas para empresas</small></div></div>
+    <div class="wrap">
+      <div class="hs-barra" aria-hidden="true"><i id="hsBar"></i></div>
+      <div class="lineas"><span><b>Salud</b> · planes locales</span><span><b>Salud Internacional</b> · cobertura en el exterior</span><span><b>Riesgos Generales</b> · programas para empresas</span></div>
     </div>
   </div>
 </section>
 
-<!-- DEPARTAMENTO DE RIESGOS -->
-<section class="riesgos">
+<!-- CÓMO TRABAJAMOS -->
+<section id="proceso">
+  <div class="wrap proceso-grid">
+    <div class="proceso-lado">
+      <h2 data-fx="line" class="h2">Tu departamento de administración de riesgos</h2>
+      <p class="lead" style="margin-top:1.2rem">Te acompañamos desde la primera cotización hasta el momento en que más nos necesitas.</p>
+      <a href="#cotizar" class="btn btn-marino">Agenda tu consulta gratuita <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+    </div>
+    <div class="pasos" id="pasos">
+      <i class="fill" aria-hidden="true"></i>
+      <div class="paso" data-n="01"><h3>Asesoría técnica</h3><p>Analizamos tus necesidades y riesgos con asesoramiento profesional en una consulta gratuita.</p></div>
+      <div class="paso" data-n="02"><h3>Diseño del plan</h3><p>Creamos tu plan de seguros a la medida, comparando las opciones de las principales aseguradoras.</p></div>
+      <div class="paso" data-n="03"><h3>Gestión de reclamaciones</h3><p>Tramitamos tus reclamaciones con el mayor sentido de urgencia y te acompañamos hasta el final.</p></div>
+      <div class="paso" data-n="04"><h3>Pólizas al día</h3><p>Revisamos y actualizamos tus pólizas según los cambios de tu vida, tu empresa y el mercado.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- LIDERAZGO -->
+<section class="lider" id="liderazgo">
   <div class="wrap">
-    <div class="rev" style="text-align:center">
-      <h2 data-fx="line" class="titulo">Tu Departamento de Administración de Riesgos</h2>
-      <p class="lead" style="margin-inline:auto">Te acompañamos en cada paso: desde la primera cotización hasta el momento en que más nos necesitas.</p>
+    <div class="lider-head">
+      <h2 data-fx="line" class="h2">Una empresa familiar<br>con trayectoria</h2>
+      <p class="lead">Dos generaciones al frente de una firma que ha hecho del servicio personalizado su sello.</p>
     </div>
-    <div data-fx="stagger" data-fx-step="140" class="pasos">
-      <div class="paso rev"><h3>Asesoría técnica</h3><p>Analizamos tus necesidades y riesgos con asesoramiento profesional y una consulta gratuita.</p></div>
-      <div class="paso rev"><h3>Diseño del plan</h3><p>Creamos tu plan de seguros a la medida, comparando opciones del mercado asegurador.</p></div>
-      <div class="paso rev"><h3>Gestión de reclamaciones</h3><p>Tramitamos tus reclamaciones con el mayor sentido de urgencia para que puedas dormir tranquilo.</p></div>
-      <div class="paso rev"><h3>Pólizas al día</h3><p>Mantenemos tus pólizas actualizadas de acuerdo con los cambios que surjan en el mercado.</p></div>
-    </div>
-  </div>
-</section>
-
-<!-- NOSOTROS -->
-<section id="nosotros">
-  <div class="wrap nos-grid">
-    <div class="nos-visual rev">
-      <div data-fx="wipe" class="marco"><img src="assets/mercado.jpg" alt="Entrevista de Revista Mercado a Peña Izquierdo" loading="lazy"></div>
-      <div data-fx="pop" style="--fd:500ms" class="nos-anio"><b>+40</b><small>años en el mercado</small></div>
-    </div>
-    <div class="rev">
-      <h2 data-fx="line" class="titulo">Un referente en seguros de personas, propiedades y empresas</h2>
-      <p class="lead">Peña Izquierdo, corredores de seguros, cuenta con más de 40 años en el mercado ofreciendo asesoría y corretaje de seguros personales y de propiedad, de manera individual, colectiva y empresarial. Somos un referente por nuestra experiencia, especialización y servicio oportuno.</p>
-      <div data-fx="stagger" data-fx-step="150" class="mv">
-        <div><h3>Misión</h3><p>Servir con calidad y profesionalidad en el corretaje de seguros personales, laborales y generales, asesorando con seriedad e integridad en todo el territorio nacional.</p></div>
-        <div><h3>Visión</h3><p>Ser líder en el mercado asegurador, fidelizando a nuestros clientes mediante un servicio integral, personalizado y de fácil acceso.</p></div>
-      </div>
-      <p class="cita">“Velamos por brindarte la mejor experiencia y calidad de servicio.”</p>
-    </div>
-  </div>
-</section>
-
-<!-- VALORES -->
-<section class="valores">
-  <div class="wrap">
-    <div class="rev">
-      <h2 data-fx="line" class="titulo">Nuestros valores</h2>
-      <p class="lead">Lo que guía cada póliza, cada reclamación y cada conversación con nuestros clientes.</p>
-    </div>
-    <div data-fx="stagger" class="val-grid">
-      <div class="val rev"><i><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.9M16 3.1a4 4 0 0 1 0 7.8"/></svg></i><h3>Trabajo en equipo</h3><p>Con clientes, suplidores e internamente para asegurar calidad, rapidez y servicio.</p></div>
-      <div class="val rev"><i><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.5a8.4 8.4 0 0 1-9 8.4 8.5 8.5 0 0 1-3.8-.9L3 21l1.9-5.7A8.4 8.4 0 0 1 12.5 3 8.4 8.4 0 0 1 21 11.5z"/></svg></i><h3>Vocación de servicio</h3><p>El mejor y más rápido servicio para que nuestros clientes puedan dormir tranquilos.</p></div>
-      <div class="val rev"><i><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg></i><h3>Sentido de urgencia</h3><p>Atendemos cada reclamación, inquietud y pregunta con la mayor prontitud posible.</p></div>
-      <div class="val rev"><i><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2l3.1 6.3 6.9 1-5 4.9 1.2 6.8L12 17.8 5.8 21l1.2-6.8-5-4.9 6.9-1z"/></svg></i><h3>Excelencia</h3><p>Comprometidos con la excelencia en todos nuestros procesos y proyectos.</p></div>
-      <div class="val rev"><i><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="M9 12l2 2 4-4"/></svg></i><h3>Ética profesional</h3><p>Una alta ética profesional hacia nuestros clientes y el mercado asegurador.</p></div>
+    <div class="lid-grid">
+      <article class="lid">
+        <figure data-fx="wipe" class="lid-foto"><img src="assets/alexandra.jpg" alt="Alexandra Izquierdo, fundadora de Peña Izquierdo" data-par="0.06" loading="lazy"><figcaption>Foto: El Día</figcaption></figure>
+        <div class="lid-body">
+          <h3>Alexandra Izquierdo</h3>
+          <div class="rol">Fundadora y Vicepresidenta</div>
+          <p>Fundó la firma hace más de cuatro décadas con una idea sencilla: asesorar con seriedad y estar presentes cuando el cliente más lo necesita.</p>
+          <ul><li>Homenajeada por FEMUPERP como “Mujer Gestora Pública Ejemplar” (2022).</li></ul>
+        </div>
+      </article>
+      <article class="lid">
+        <figure data-fx="wipe" style="--fd:150ms" class="lid-foto"><img src="assets/laura.jpg" alt="Laura Peña Izquierdo, vicepresidenta y gerente general" data-par="0.06" loading="lazy"><figcaption>Foto: Revista Mercado</figcaption></figure>
+        <div class="lid-body">
+          <h3>Laura Peña Izquierdo</h3>
+          <div class="rol">VP – Gerente General</div>
+          <p>Lidera la operación con un enfoque claro: diseñar los seguros de acuerdo a las necesidades de cada cliente y acompañarlo en todo el proceso.</p>
+          <ul><li>Entrevistada por Revista Mercado en Mercado Seguros 2022 y Mercado Women.</li><li>Maestría en Ciencias de Seguros, University of Hartford.</li></ul>
+        </div>
+      </article>
     </div>
   </div>
 </section>
@@ -444,10 +531,10 @@ footer{background:var(--marino-2);color:#9FB6D3;padding:4rem 0 1.5rem;margin-top
 <!-- LOGROS -->
 <section id="logros">
   <div class="wrap">
-    <div class="logros-top rev">
+    <div class="logros-top">
       <div>
-        <h2 data-fx="line" class="titulo">Más de dos décadas de reconocimientos</h2>
-        <p class="lead">Las principales aseguradoras del país han reconocido nuestra producción, crecimiento y servicio.</p>
+        <h2 data-fx="line" class="h2">Dos décadas de reconocimientos</h2>
+        <p class="lead" style="margin-top:1rem">Premios otorgados por las aseguradoras a nuestra producción, crecimiento y servicio.</p>
       </div>
       <div class="filtros" id="filtros"></div>
     </div>
@@ -456,34 +543,24 @@ footer{background:var(--marino-2);color:#9FB6D3;padding:4rem 0 1.5rem;margin-top
   </div>
 </section>
 
-<!-- LIDERAZGO + NOVEDADES -->
-<section class="lider" id="novedades">
+<!-- MEDIOS -->
+<section class="medios" id="novedades">
   <div class="wrap">
-    <div class="rev">
-      <h2 data-fx="line" class="titulo">Una empresa familiar con trayectoria</h2>
-    </div>
-    <div data-fx="stagger" data-fx-step="150" class="lid-grid">
-      <div class="lid rev"><div class="ini">AI</div><div><h3>Alexandra Izquierdo</h3><small>Fundadora y VP</small><p>Homenajeada por FEMUPERP como “Mujer Gestora Pública Ejemplar”.</p></div></div>
-      <div class="lid rev"><div class="ini">LP</div><div><h3>Laura Peña</h3><small>VP – Gerente General</small><p>Entrevistada por Revista Mercado sobre el acompañamiento al cliente en el sector seguros.</p></div></div>
-    </div>
-
-    <div class="rev" style="margin-top:4.5rem">
-      <h2 data-fx="line" class="titulo">En los medios</h2>
-    </div>
+    <h2 data-fx="line" class="h2">En los medios</h2>
     <div data-fx="stagger" data-fx-v="zoom" data-fx-step="120" class="nov-grid">
-      <article class="nov rev"><div class="img"><img src="assets/mercado.jpg" alt="Entrevista Revista Mercado" loading="lazy"></div><div class="t"><time>30 de julio de 2022</time><h3>Entrevista de Revista Mercado a la VP-Gerente General Laura Peña</h3><p>Acompañar al cliente en cada paso del proceso, desde la primera cotización hasta la materialización del producto.</p></div></article>
-      <article class="nov rev"><div class="img"><img src="assets/lo-seguro.jpg" alt="Segmento Lo Seguro" loading="lazy"></div><div class="t"><time>1 de julio de 2022</time><h3>Lo Seguro: cobertura de asistencia vial</h3><p>Remolque, cambio de neumáticos, batería descargada o combustible: apoyo inmediato cuando tu vehículo lo necesita.</p></div></article>
-      <article class="nov rev"><div class="img"><img src="assets/femuperp.jpg" alt="Homenaje FEMUPERP" loading="lazy"></div><div class="t"><time>6 de junio de 2022</time><h3>Nuestra fundadora es homenajeada por FEMUPERP</h3><p>Alexandra Izquierdo es reconocida como “Mujer Gestora Pública Ejemplar”.</p></div></article>
+      <article class="nov"><div class="img"><img src="assets/mercado.jpg" alt="Entrevista de Revista Mercado" loading="lazy"></div><div class="t"><time>30 de julio de 2022</time><h3>Revista Mercado entrevista a la VP-Gerente General Laura Peña</h3><p>Acompañar al cliente en cada paso, desde la primera cotización hasta la materialización del producto.</p></div></article>
+      <article class="nov"><div class="img"><img src="assets/lo-seguro.jpg" alt="Segmento Lo Seguro" loading="lazy"></div><div class="t"><time>1 de julio de 2022</time><h3>Lo Seguro: cobertura de asistencia vial</h3><p>Remolque, neumáticos, batería o combustible: apoyo inmediato cuando tu vehículo lo necesita.</p></div></article>
+      <article class="nov"><div class="img"><img src="assets/femuperp.jpg" alt="Homenaje FEMUPERP" loading="lazy"></div><div class="t"><time>6 de junio de 2022</time><h3>FEMUPERP homenajea a nuestra fundadora</h3><p>Alexandra Izquierdo, reconocida como “Mujer Gestora Pública Ejemplar”.</p></div></article>
     </div>
   </div>
 </section>
 
 <!-- COTIZAR -->
-<section id="cotizar">
+<section class="cotizar" id="cotizar">
   <div class="wrap cotizar-grid">
-    <div class="rev">
-      <h2 data-fx="line" class="titulo">Cotiza tu seguro en minutos</h2>
-      <p class="lead">Déjanos tus datos y un asesor se pondrá en contacto contigo para encontrar la mejor cobertura al mejor precio.</p>
+    <div>
+      <h2 data-fx="line" class="h2">Cotiza tu seguro en minutos</h2>
+      <p class="lead" style="margin-top:1.2rem">Déjanos tus datos y un asesor te contactará para encontrar la mejor cobertura al mejor precio.</p>
       <ul data-fx="stagger" class="beneficios">
         <li>Comparamos opciones entre las principales aseguradoras del país.</li>
         <li>Asesoría técnica profesional sin costo para ti.</li>
@@ -491,51 +568,50 @@ footer{background:var(--marino-2);color:#9FB6D3;padding:4rem 0 1.5rem;margin-top
         <li>Más de 40 años de experiencia respaldan nuestra recomendación.</li>
       </ul>
     </div>
-    <form data-fx="rise" class="card rev" id="form">
-      <div class="tipos">
+    <form data-fx="rise" class="card" id="form">
+      <fieldset class="tipos">
+        <legend>¿Qué quieres asegurar?</legend>
         <label><input type="radio" name="tipo" value="Vehículos" id="t-vehiculos" checked><span><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 17h14M5 17a2 2 0 1 0 4 0M15 17a2 2 0 1 0 4 0M3 17v-5l2-5h14l2 5v5"/></svg>Vehículo</span></label>
         <label><input type="radio" name="tipo" value="Personas" id="t-personas"><span><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.7l-1-1.1a5.5 5.5 0 0 0-7.8 7.8l1 1.1L12 21l7.8-7.6 1-1a5.5 5.5 0 0 0 0-7.8z"/></svg>Vida / Salud</span></label>
         <label><input type="radio" name="tipo" value="Propiedades" id="t-propiedades"><span><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 10l9-7 9 7v10a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><path d="M9 22V12h6v10"/></svg>Propiedad</span></label>
         <label><input type="radio" name="tipo" value="Personal" id="t-personal"><span><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="7" width="20" height="14" rx="2"/><path d="M16 7V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v2"/></svg>Empresa</span></label>
-      </div>
+      </fieldset>
       <div class="campos">
         <div><label for="nombre">Nombre completo</label><input id="nombre" required placeholder="Tu nombre"></div>
         <div><label for="tel">Teléfono</label><input id="tel" type="tel" required placeholder="(809) 000-0000"></div>
         <div class="full"><label for="email">Correo electrónico</label><input id="email" type="email" placeholder="tucorreo@ejemplo.com"></div>
-        <div class="full"><label for="contacto">¿Cómo prefieres que te contactemos?</label><select id="contacto"><option>Llamada</option><option>WhatsApp</option><option>Correo electrónico</option></select></div>
+        <div class="full"><label for="contacto-pref">¿Cómo prefieres que te contactemos?</label><select id="contacto-pref"><option>Llamada</option><option>WhatsApp</option><option>Correo electrónico</option></select></div>
         <div class="full"><label for="msg">Cuéntanos qué necesitas</label><textarea id="msg" rows="3" placeholder="Ej.: Quiero asegurar mi vehículo 2022 con plan full."></textarea></div>
       </div>
-      <button class="btn btn-verde" type="submit">Enviar solicitud</button>
-      <div class="ok" id="ok">¡Gracias! En el sitio final, esta solicitud llegaría directamente al correo o WhatsApp del equipo de Peña Izquierdo.</div>
+      <button class="btn btn-verde" type="submit">Enviar solicitud <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
+      <div class="ok" id="ok" role="status">¡Gracias! En el sitio final, esta solicitud llegaría directamente al correo o WhatsApp del equipo de Peña Izquierdo.</div>
     </form>
   </div>
 </section>
 
 <!-- FAQ -->
-<section class="faq">
-  <div class="wrap">
-    <div class="rev" style="text-align:center">
-      <h2 data-fx="line" class="titulo">Resolvemos tus dudas</h2>
+<section>
+  <div class="wrap faq-grid">
+    <div>
+      <h2 data-fx="line" class="h2">Resolvemos tus dudas</h2>
+      <p class="lead" style="margin-top:1.2rem">¿No encuentras tu respuesta? Llámanos al <a href="tel:+18095621494" style="color:var(--verde-osc);font-weight:700">(809) 562-1494</a>.</p>
     </div>
-    <div class="faq-list rev">
-      <details><summary>¿Qué hace un corredor de seguros?</summary><p>Un corredor te asesora de forma técnica e independiente, compara las opciones del mercado asegurador y diseña un plan de seguros de acuerdo a tus necesidades. Además, tramita tus reclamaciones y mantiene tus pólizas actualizadas.</p></details>
-      <details><summary>¿La consulta tiene algún costo?</summary><p>No. La consulta inicial es gratuita: déjanos una nota y nos pondremos en contacto contigo.</p></details>
-      <details><summary>¿Es obligatorio asegurar mi vehículo?</summary><p>Sí. El seguro de ley o de responsabilidad civil es obligatorio según la Ley 63-17 de Tránsito Terrestre. Adicionalmente puedes contratar un plan full o comprensivo para cubrir daños a tu propio vehículo.</p></details>
-      <details><summary>¿Me ayudan cuando tengo que hacer una reclamación?</summary><p>Sí. Tramitamos tus reclamaciones con el mayor sentido de urgencia posible y te acompañamos durante todo el proceso.</p></details>
-      <details><summary>¿Ofrecen seguros para los empleados de mi empresa?</summary><p>Sí. Trabajamos con departamentos de Recursos Humanos para diseñar planes colectivos de salud, vida y otros beneficios para el personal.</p></details>
+    <div data-fx="stagger" data-fx-step="80">
+      <details><summary>¿Qué hace un corredor de seguros?<i aria-hidden="true"></i></summary><p>Un corredor te asesora de forma técnica e independiente, compara las opciones del mercado asegurador y diseña un plan de acuerdo a tus necesidades. Además, tramita tus reclamaciones y mantiene tus pólizas actualizadas.</p></details>
+      <details><summary>¿La consulta tiene algún costo?<i aria-hidden="true"></i></summary><p>No. La consulta inicial es gratuita: déjanos una nota y nos pondremos en contacto contigo.</p></details>
+      <details><summary>¿Es obligatorio asegurar mi vehículo?<i aria-hidden="true"></i></summary><p>Sí. El seguro de ley o de responsabilidad civil es obligatorio según la Ley 63-17 de Tránsito Terrestre. Además puedes contratar un plan full para cubrir daños a tu propio vehículo.</p></details>
+      <details><summary>¿Me ayudan cuando tengo que hacer una reclamación?<i aria-hidden="true"></i></summary><p>Sí. Tramitamos tus reclamaciones con el mayor sentido de urgencia y te acompañamos durante todo el proceso.</p></details>
+      <details><summary>¿Ofrecen seguros para los empleados de mi empresa?<i aria-hidden="true"></i></summary><p>Sí. Trabajamos con departamentos de Recursos Humanos para diseñar planes colectivos de salud, vida y otros beneficios para el personal.</p></details>
     </div>
   </div>
 </section>
 
 <!-- CONTACTO -->
-<section id="contacto">
+<section class="contacto" id="contacto">
   <div class="wrap">
-    <div class="rev" style="margin-bottom:2.5rem">
-      <h2 data-fx="line" class="titulo">Visítanos o llámanos</h2>
-    </div>
+    <h2 data-fx="line" class="h2">Visítanos o llámanos</h2>
     <div class="contacto-grid">
-      <div data-fx="wipe-x" class="datos rev">
-        <h3>Estamos para servirte</h3>
+      <div data-fx="wipe-x" class="datos">
         <div class="dato"><i><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 10c0 7-9 13-9 13S3 17 3 10a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg></i><div><small>Dirección</small><b>Torre Empresarial Novo-Centro, Av. Lope de Vega 29, Santo Domingo 10104</b></div></div>
         <div class="dato"><i><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 1.9.7 2.8a2 2 0 0 1-.5 2.1L8 9.9a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.8.7a2 2 0 0 1 1.7 2z"/></svg></i><div><small>Teléfono</small><b><a href="tel:+18095621494">(809) 562-1494</a></b></div></div>
         <div class="dato"><i><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg></i><div><small>Consulta</small><b>Gratuita y sin compromiso</b></div></div>
@@ -546,36 +622,58 @@ footer{background:var(--marino-2);color:#9FB6D3;padding:4rem 0 1.5rem;margin-top
           <a href="https://twitter.com/penaizquierdo" target="_blank" rel="noopener" aria-label="X / Twitter"><svg viewBox="0 0 24 24"><path d="M18.2 2h3.4l-7.4 8.5L23 22h-6.8l-5.3-7-6.1 7H1.4l7.9-9L1 2h7l4.8 6.4zm-1.2 18h1.9L7.1 4H5.1z"/></svg></a>
         </div>
       </div>
-      <div data-fx="wipe-l" class="mapa rev">
+      <div data-fx="wipe-l" class="mapa">
         <iframe title="Ubicación Peña Izquierdo" loading="lazy" referrerpolicy="no-referrer-when-downgrade" src="https://www.google.com/maps?q=Torre+Empresarial+Novo-Centro,+Av.+Lope+de+Vega+29,+Santo+Domingo&output=embed"></iframe>
       </div>
     </div>
   </div>
 </section>
 
-<div class="wrap">
-  <div data-fx="wipe-x" class="cta-final rev">
-    <h3>¿Listo para proteger lo que más te importa?</h3>
-    <a href="#cotizar" class="btn">Solicitar consulta gratuita →</a>
+<section class="cierre">
+  <img class="iso" src="assets/isotipo.png" alt="" aria-hidden="true" data-par="0.12">
+  <div class="wrap">
+    <h2 data-fx="line">¿Listo para proteger lo que más te importa?</h2>
+    <a href="#cotizar" class="btn">Solicitar consulta gratuita <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
   </div>
-</div>
+</section>
 
 <footer>
   <div class="wrap">
     <div class="foot">
       <div><img src="assets/logo-blanco.png" alt="Peña Izquierdo"><p>Asesoría y corretaje de seguros personales, de propiedad y empresariales con más de 40 años de experiencia.</p></div>
-      <div><h5>Seguros</h5><a href="#servicios">Propiedades</a><a href="#servicios">Vehículos</a><a href="#servicios">Personal</a><a href="#servicios">Vida y salud</a></div>
-      <div><h5>Empresa</h5><a href="#nosotros">Sobre nosotros</a><a href="#logros">Logros</a><a href="#novedades">Novedades</a><a href="#contacto">Contacto</a></div>
-      <div><h5>Contacto</h5><p>Torre Empresarial Novo-Centro, Av. Lope de Vega 29, Santo Domingo</p><a href="tel:+18095621494" style="margin-top:.5rem">(809) 562-1494</a></div>
+      <div><h3>Seguros</h3><a href="#seguros">Personas</a><a href="#seguros">Propiedades</a><a href="#seguros">Vehículos</a><a href="#seguros">Personal</a></div>
+      <div><h3>Empresa</h3><a href="#liderazgo">Nosotros</a><a href="#logros">Logros</a><a href="#novedades">En los medios</a><a href="#contacto">Contacto</a></div>
+      <div><h3>Contacto</h3><p>Torre Empresarial Novo-Centro, Av. Lope de Vega 29, Santo Domingo</p><a href="tel:+18095621494" style="margin-top:.5rem">(809) 562-1494</a></div>
     </div>
     <div class="legal"><span>© <span id="anio"></span> Peña-Izquierdo. Todos los derechos reservados.</span><span>Sujeto Obligado registrado ante la Unidad de Análisis Financiero.</span></div>
-    <p class="montalvo">Propuesta de diseño preparada por Montalvo · Contenido tomado del sitio actual de Peña Izquierdo</p>
+    <p class="montalvo">Propuesta de diseño preparada por Montalvo · Contenido tomado del sitio actual de Peña Izquierdo · Logos propiedad de cada aseguradora</p>
   </div>
 </footer>
 
 <a href="tel:+18095621494" class="flota" aria-label="Llamar a Peña Izquierdo"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 1.9.7 2.8a2 2 0 0 1-.5 2.1L8 9.9a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.8.7a2 2 0 0 1 1.7 2z"/></svg></a>
 
 <script>
+const quieto=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
+const clamp=(v,a,b)=>Math.min(b,Math.max(a,v));
+
+// Aseguradoras: logos oficiales tomados de los sitios web de cada compañía
+const ASEG=[
+  {n:'Humano',f:'humano.svg',h:30},
+  {n:'La Colonial',f:'la-colonial.svg',h:26},
+  {n:'Seguros Reservas',f:'reservas.png',h:58},
+  {n:'MAPFRE BHD Seguros',f:'mapfre-bhd.png',h:22},
+  {n:'Seguros Universal',f:'universal.svg',h:42},
+  {n:'SURA',f:'sura.svg',h:44},
+  {n:'Bupa',f:'bupa.svg',h:56},
+  {n:'AFP Popular',f:'afp-popular.png',h:60}
+];
+const chip=(a,oculto)=>`<div class="logo-chip"${oculto?' aria-hidden="true"':''}><img src="assets/aseguradoras/${a.f}" alt="${oculto?'':a.n}" style="--h:${a.h}px" loading="lazy"></div>`;
+const fila=(lista)=>lista.map(a=>chip(a,false)).join('')+lista.map(a=>chip(a,true)).join('');
+$('#marq1 .marq-track').innerHTML=fila(ASEG);
+const r2=[...ASEG.slice(4),...ASEG.slice(0,4)];
+$('#marq2 .marq-track').innerHTML=r2.map(a=>chip(a,true)).join('')+r2.map(a=>chip(a,true)).join('');
+
 // Reconocimientos (tomados de la página "Historia" del sitio actual)
 const LOGROS=[
 [2000,"Corredor del Año 2000","AFP Popular"],
@@ -625,48 +723,75 @@ const LOGROS=[
 [2021,"Mayor Productor en Convención Mapfre Salud 2021","Mapfre Salud"],
 [2021,"Mejores empresas para trabajar en Rep. Dom.","Revista Mercado"]
 ];
-const grid=document.getElementById('logGrid'),filtros=document.getElementById('filtros'),verMas=document.getElementById('verMas');
+const logoDe=n=>{const m=[[/humano/i,'humano.svg'],[/colonial/i,'la-colonial.svg'],[/universal/i,'universal.svg'],[/mapfre/i,'mapfre-bhd.png'],[/sura/i,'sura.svg'],[/bupa/i,'bupa.svg'],[/reservas/i,'reservas.png'],[/afp popular/i,'afp-popular.png']].find(x=>x[0].test(n));return m&&m[1]};
+const grid=$('#logGrid'),filtros=$('#filtros'),verMas=$('#verMas');
 const rangos=[["Recientes",2016,2099],["2010 – 2015",2010,2015],["2000 – 2009",2000,2009],["Todos",0,9999]];
 let actual=0,todos=false;
 function pinta(){
   const [,a,b]=rangos[actual];
-  let l=LOGROS.filter(x=>x[0]>=a&&x[0]<=b).sort((x,y)=>y[0]-x[0]);
+  const l=LOGROS.filter(x=>x[0]>=a&&x[0]<=b).sort((x,y)=>y[0]-x[0]);
   const lim=todos?l.length:9; verMas.parentElement.style.display=l.length>9&&!todos?'':'none';
-  grid.innerHTML=l.slice(0,lim).map(x=>`<div class="logro"><div class="anio">${x[0]}</div><div><b>${x[1]}</b>${x[2]?`<small>${x[2]}</small>`:''}</div></div>`).join('');
+  grid.innerHTML=l.slice(0,lim).map((x,i)=>{const f=logoDe(x[2]);
+    return `<div class="logro" style="animation-delay:${Math.min(i,11)*55}ms"><div class="top"><span class="anio">${x[0]}</span>${f?`<img src="assets/aseguradoras/${f}" alt="${x[2]}" loading="lazy">`:x[2]?`<em>${x[2]}</em>`:''}</div><b>${x[1]}</b></div>`}).join('');
 }
-filtros.innerHTML=rangos.map((r,i)=>`<button class="${i?'':'on'}" data-i="${i}">${r[0]}</button>`).join('');
-filtros.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;actual=+b.dataset.i;todos=false;filtros.querySelectorAll('button').forEach(x=>x.classList.toggle('on',x===b));pinta()});
+filtros.innerHTML=rangos.map((r,i)=>`<button type="button" class="${i?'':'on'}" aria-pressed="${!i}" data-i="${i}">${r[0]}</button>`).join('');
+filtros.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;actual=+b.dataset.i;todos=false;filtros.querySelectorAll('button').forEach(x=>{x.classList.toggle('on',x===b);x.setAttribute('aria-pressed',x===b)});pinta()});
 verMas.addEventListener('click',()=>{todos=true;pinta()});
 pinta();
 
-// Cinta de aseguradoras
-const aseg=[...new Set(LOGROS.map(x=>x[2]).filter(x=>x&&x!=='Revista Mercado'))];
-document.getElementById('cinta').innerHTML=aseg.map(n=>`<span>${n}</span>`).join('');
+// Manifiesto: las palabras se encienden con el scroll (*texto* = verde)
+(()=>{const p=$('#palabras');let verde=false;
+  p.innerHTML=p.textContent.split(/\s+/).map(w=>{let v=verde;if(w.startsWith('*')){verde=true;v=true;w=w.slice(1)}if(w.endsWith('*')||w.endsWith('*.')){const fin=w.endsWith('*.');w=w.replace(/\*\.?$/,fin?'.':'');verde=false}return `<span class="w${v?' v':''}">${w}</span>`}).join(' ');
+})();
 
-// Menú móvil y navegación
-const menu=document.getElementById('menu');
-document.getElementById('hamb').onclick=()=>menu.classList.toggle('open');
-menu.querySelectorAll('a').forEach(a=>a.onclick=()=>menu.classList.remove('open'));
-const nav=document.getElementById('nav');
-addEventListener('scroll',()=>nav.classList.toggle('scrolled',scrollY>10),{passive:true});
+// Menú móvil
+const menu=$('#menu'),hamb=$('#hamb');
+hamb.onclick=()=>{const o=menu.classList.toggle('open');hamb.setAttribute('aria-expanded',o)};
+menu.querySelectorAll('a').forEach(a=>a.onclick=()=>{menu.classList.remove('open');hamb.setAttribute('aria-expanded',false)});
 
-// Animaciones al hacer scroll
+// Baraja de fotos del hero
+(()=>{const cartas=$$('.carta'),puntos=$$('#puntos i');if(quieto)return;let frente=0;
+  setInterval(()=>{if(document.hidden)return;const sale=cartas[frente];
+    cartas.forEach(c=>c.dataset.p=(+c.dataset.p+3)%4);
+    sale.classList.remove('vuela');void sale.offsetWidth;sale.classList.add('vuela');
+    frente=(frente+1)%cartas.length;puntos.forEach((p,i)=>{p.classList.remove('on');if(i===frente){void p.offsetWidth;p.classList.add('on')}});
+  },3600);
+  const b=$('#baraja'),bi=$('#barajaIn');
+  b.addEventListener('pointermove',e=>{const r=b.getBoundingClientRect();bi.style.setProperty('--ry',((e.clientX-r.left)/r.width-.5)*14+'deg');bi.style.setProperty('--rx',(.5-(e.clientY-r.top)/r.height)*10+'deg')});
+  b.addEventListener('pointerleave',()=>{bi.style.setProperty('--ry','0deg');bi.style.setProperty('--rx','0deg')});
+})();
 
-// Contadores
-const co=new IntersectionObserver(es=>es.forEach(e=>{if(!e.isIntersecting)return;const el=e.target,n=+el.dataset.count,p=el.dataset.prefix||'';let t0=null;
-  const f=t=>{t0??=t;const k=Math.min((t-t0)/1400,1);el.textContent=p+Math.round(n*(1-Math.pow(1-k,3)));if(k<1)requestAnimationFrame(f)};requestAnimationFrame(f);co.unobserve(el)}),{threshold:.6});
-document.querySelectorAll('[data-count]').forEach(el=>co.observe(el));
+// Scroll: barra de progreso, servicios horizontales, manifiesto y línea de proceso
+const nav=$('#nav'),prog=$('#prog'),hs=$('#seguros'),track=$('#hsTrack'),hsBar=$('#hsBar'),hsN=$('#hsN');
+const palabras=$$('#palabras .w'),pasosEl=$('#pasos'),pasos=$$('.paso'),panelImgs=$$('.panel-img img');
+const ancho=()=>matchMedia('(min-width:861px)').matches&&!quieto;
+const NAV=76;
+function mide(){hs.style.height=ancho()?(track.scrollWidth-innerWidth+innerHeight-NAV+innerWidth*.08)+'px':''}
+function onScroll(){
+  const vh=innerHeight,h=document.documentElement;
+  nav.classList.toggle('scrolled',scrollY>10);
+  prog.style.transform=`scaleX(${scrollY/(h.scrollHeight-vh)})`;
+  if(ancho()){const r=hs.getBoundingClientRect(),tot=hs.offsetHeight-(vh-NAV),k=clamp((NAV-r.top)/tot,0,1),dx=(track.scrollWidth-innerWidth+innerWidth*.08)*k;
+    track.style.transform=`translate3d(${-dx}px,0,0)`;hsBar.style.transform=`scaleX(${k})`;
+    hsN.textContent='0'+(Math.min(3,Math.floor(k*3.999))+1);
+    panelImgs.forEach(im=>{const c=im.parentElement.getBoundingClientRect();im.style.setProperty('--px',((c.left+c.width/2-innerWidth/2)/innerWidth*-6)+'%')});}
+  if(!quieto){const pr=$('#palabras').getBoundingClientRect(),k=clamp((vh*.8-pr.top)/(pr.height+vh*.25),0,1),n=Math.round(k*palabras.length);
+    palabras.forEach((w,i)=>w.classList.toggle('on',i<n));}
+  else palabras.forEach(w=>w.classList.add('on'));
+  const pr2=pasosEl.getBoundingClientRect(),k2=clamp((vh*.6-pr2.top)/pr2.height,0,1);
+  pasosEl.style.setProperty('--k',k2);
+  pasos.forEach(p=>p.classList.toggle('on',p.getBoundingClientRect().top<vh*.6));
+}
+let pend=false;addEventListener('scroll',()=>{if(!pend){pend=true;requestAnimationFrame(()=>{pend=false;onScroll()})}},{passive:true});
+addEventListener('resize',()=>{mide();onScroll()});
+addEventListener('load',()=>{mide();onScroll()});
+mide();onScroll();
 
 // Enlaces "Cotizar este seguro" preseleccionan el tipo
-document.querySelectorAll('[data-tipo]').forEach(a=>a.addEventListener('click',()=>{const r=document.getElementById('t-'+a.dataset.tipo);if(r)r.checked=true}));
-
+$$('[data-tipo]').forEach(a=>a.addEventListener('click',()=>{const r=$('#t-'+a.dataset.tipo);if(r)r.checked=true}));
 // Formulario (demostración)
-document.getElementById('form').addEventListener('submit',e=>{e.preventDefault();document.getElementById('ok').style.display='block'});
-document.getElementById('anio').textContent=new Date().getFullYear();
-// Transición de imágenes en el hero
-(()=>{const imgs=[...document.querySelectorAll('#hvSlides img')];if(matchMedia('(prefers-reduced-motion: reduce)').matches||imgs.length<2)return;
-let i=0;setInterval(()=>{if(document.hidden)return;const a=imgs[i];i=(i+1)%imgs.length;const b=imgs[i];
-imgs.forEach(x=>x.classList.remove('sale'));a.classList.remove('on');a.classList.add('sale');b.classList.add('on');},4200);})();
+$('#form').addEventListener('submit',e=>{e.preventDefault();$('#ok').style.display='block'});
+$('#anio').textContent=new Date().getFullYear();
 </script>
 </body>
 </html>
