@@ -224,6 +224,7 @@ footer a{color:#fff}
   *,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}
 }
 </style>
+<script src="assets/fx.js" defer></script>
 </head>
 <body>
 
@@ -269,14 +270,14 @@ footer a{color:#fff}
 
 <section class="valor" aria-labelledby="t-valor">
   <div class="w grid">
-    <figure>
+    <figure data-fx="wipe">
       <img src="assets/flota-camion.jpg" alt="Camión cisterna blanco con el logo de Excom Hispaniola" loading="lazy" width="1200" height="900">
       <figcaption>Flota Excom Hispaniola</figcaption>
     </figure>
     <div>
-      <h2 id="t-valor">Un solo proveedor, de la refinería a tu tanque.</h2>
+      <h2 data-fx="line" id="t-valor">Un solo proveedor, de la refinería a tu tanque.</h2>
       <p class="intro">Cuando el combustible se retrasa, se detiene la planta, la obra o el generador. Por eso controlamos cada tramo de la cadena con equipo y personal propio.</p>
-      <div class="puntos">
+      <div data-fx="stagger" data-fx-step="130" class="puntos">
         <div><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M3 21h18M5 21V8l7-5 7 5v13M9 21v-6h6v6"/></svg><div><b>Capital dominicano</b><p>Somos parte de un grupo con más de 15 años en el sector de hidrocarburos en el país.</p></div></div>
         <div><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="1" y="7" width="14" height="10" rx="2"/><path d="M15 10h4l3 3v4h-7"/><circle cx="6" cy="18" r="2"/><circle cx="18" cy="18" r="2"/></svg><div><b>Flota y choferes propios</b><p>Camiones cisterna operados por conductores capacitados en ética, integridad y manejo de emergencias.</p></div></div>
         <div><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 2l8 4v6c0 5-3.5 8.5-8 10-4.5-1.5-8-5-8-10V6z"/><path d="M8.5 12l2.5 2.5 4.5-5"/></svg><div><b>Operación en regla</b><p>Trabajamos bajo las normativas del Ministerio de Industria, Comercio y Mipymes (MICM).</p></div></div>
@@ -289,12 +290,12 @@ footer a{color:#fff}
   <div class="w">
     <div class="serv-top">
       <div>
-        <h2 id="t-serv">Suministro al por mayor, a la medida de tu consumo.</h2>
+        <h2 data-fx="line" id="t-serv">Suministro al por mayor, a la medida de tu consumo.</h2>
         <p class="intro">Entregas programadas o por demanda para quienes no pueden quedarse sin combustible.</p>
       </div>
       <a class="btn btn-p" href="#cotizar">Pedir cotización <span class="fl" aria-hidden="true">→</span></a>
     </div>
-    <div class="servicios">
+    <div data-fx="stagger" data-fx-v="wipe" data-fx-step="130" class="servicios">
       <article class="sv sv-1">
         <img src="assets/generador.jpg" alt="Técnico supervisando el abastecimiento de un generador industrial" loading="lazy">
         <div class="tx"><h3>Generación eléctrica</h3><p>Abastecimiento continuo para plantas, generadores de respaldo y proyectos que dependen de energía firme.</p></div>
@@ -320,7 +321,7 @@ footer a{color:#fff}
 
 <section class="cadena" id="cadena" aria-labelledby="t-cad">
   <div class="w">
-    <h2 id="t-cad">Así llega el combustible a tu operación.</h2>
+    <h2 data-fx="line" id="t-cad">Así llega el combustible a tu operación.</h2>
     <p class="intro">Cuatro tramos, un mismo responsable. Desliza y sigue el recorrido.</p>
     <div class="ruta" id="ruta">
       <div class="linea" aria-hidden="true"><div class="viva"></div></div>
@@ -338,24 +339,24 @@ footer a{color:#fff}
 <section class="seg" id="seguridad" aria-labelledby="t-seg">
   <div class="w grid">
     <div>
-      <h2 id="t-seg">La seguridad no es un anexo del contrato.</h2>
+      <h2 data-fx="line" id="t-seg">La seguridad no es un anexo del contrato.</h2>
       <p class="intro">Mover combustible exige disciplina. Estos son los compromisos con los que trabajamos.</p>
-      <dl style="margin-top:2rem">
+      <dl data-fx="stagger" data-fx-step="110" style="margin-top:2rem">
         <div><dt>Conductores capacitados</dt><dd>Formación en ética, integridad y protocolos de emergencia para cada chofer de la flota.</dd></div>
         <div><dt>Equipos en buen estado</dt><dd>Camiones cisterna con mantenimiento programado e inspección antes de cada despacho.</dd></div>
         <div><dt>Cumplimiento regulatorio</dt><dd>Operación alineada con las normas del MICM para la distribución de combustibles.</dd></div>
         <div><dt>Trazabilidad</dt><dd>Cada entrega queda documentada: producto, volumen, hora y punto de descarga.</dd></div>
       </dl>
     </div>
-    <figure><img src="assets/terminal-noche.jpg" alt="Terminal de carga de combustible iluminada de noche" loading="lazy"></figure>
+    <figure data-fx="wipe-l"><img src="assets/terminal-noche.jpg" alt="Terminal de carga de combustible iluminada de noche" loading="lazy"></figure>
   </div>
 </section>
 
 <section class="est" id="cotizar" aria-labelledby="t-est">
   <div class="w">
-    <h2 id="t-est">Calcula tu pedido en un minuto.</h2>
+    <h2 data-fx="line" id="t-est">Calcula tu pedido en un minuto.</h2>
     <p class="intro">Indica tu consumo y te decimos cuántos despachos necesitas. Envía la solicitud y un asesor te contacta con precio y fecha de entrega.</p>
-    <div class="est-box">
+    <div data-fx="rise" class="est-box">
       <form id="calc" novalidate>
         <div class="campo">
           <label id="l-prod">Producto</label>
@@ -402,8 +403,8 @@ footer a{color:#fff}
 
 <section id="equipo" aria-labelledby="t-eq">
   <div class="w">
-    <h2 id="t-eq">Dirección con trayectoria en energía y finanzas.</h2>
-    <div class="lideres">
+    <h2 data-fx="line" id="t-eq">Dirección con trayectoria en energía y finanzas.</h2>
+    <div data-fx="stagger" data-fx-step="160" class="lideres">
       <article class="lider">
         <img src="assets/eduardo-asmar.jpg" alt="Eduardo Asmar" loading="lazy">
         <div><h3>Eduardo Asmar</h3><span>Cofundador</span><p>Ingeniero industrial egresado del INTEC, con más de 10 años en ExxonMobil / Esso. Cofundador de Morini Dominicana y Supernova.</p></div>
@@ -415,7 +416,7 @@ footer a{color:#fff}
     </div>
     <div class="grupo">
       <h3>Empresas vinculadas a sus fundadores</h3>
-      <ul>
+      <ul data-fx="stagger">
         <li><b>Global Storage</b><p>Fundada en 2012.</p></li>
         <li><b>Morini Dominicana</b><p>Cofundada por Eduardo Asmar.</p></li>
         <li><b>Supernova</b><p>Cofundada por Eduardo Asmar.</p></li>
@@ -427,7 +428,7 @@ footer a{color:#fff}
 <section class="estacion" aria-labelledby="t-estac">
   <div class="w">
     <div class="tx">
-      <h2 id="t-estac">Estación El Factor, Nagua.</h2>
+      <h2 data-fx="line" id="t-estac">Estación El Factor, Nagua.</h2>
       <p>Además del suministro al por mayor, operamos una estación de servicio en El Factor, provincia María Trinidad Sánchez, al servicio de conductores y transportistas del nordeste.</p>
       <a class="btn btn-s" style="margin-top:1.75rem" href="https://www.google.com/maps/search/?api=1&query=El+Factor+Nagua+Republica+Dominicana" target="_blank" rel="noopener">Cómo llegar <span class="fl" aria-hidden="true">→</span></a>
     </div>
@@ -437,7 +438,7 @@ footer a{color:#fff}
 
 <section class="faq" aria-labelledby="t-faq">
   <div class="w grid">
-    <div><h2 id="t-faq">Preguntas frecuentes</h2><p class="intro">¿No encuentras tu respuesta? Escríbenos a info@excom.com.do.</p></div>
+    <div><h2 data-fx="line" id="t-faq">Preguntas frecuentes</h2><p class="intro">¿No encuentras tu respuesta? Escríbenos a info@excom.com.do.</p></div>
     <div>
       <details><summary>¿A qué zonas del país entregan?</summary><p>Con nuestra flota propia atendemos clientes en distintas provincias del país. Indícanos tu punto de entrega y confirmamos la logística.</p></details>
       <details><summary>¿Hay un volumen mínimo de pedido?</summary><p>El suministro está pensado para consumo comercial e industrial. El mínimo depende del producto y la ubicación; un asesor te lo confirma al cotizar.</p></details>
@@ -451,9 +452,9 @@ footer a{color:#fff}
 <section class="contacto" id="contacto" aria-labelledby="t-con">
   <div class="w grid">
     <div>
-      <h2 id="t-con">Hablemos de tu consumo.</h2>
+      <h2 data-fx="line" id="t-con">Hablemos de tu consumo.</h2>
       <p class="intro">Oficina principal en Santo Domingo.</p>
-      <div class="datos">
+      <div data-fx="stagger" class="datos">
         <div><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 22s7-6.5 7-12a7 7 0 10-14 0c0 5.5 7 12 7 12z"/><circle cx="12" cy="10" r="2.5"/></svg><div><b>Dirección</b>Av. San Martín #279, casi esq. John F. Kennedy, Ensanche La Fe, Santo Domingo</div></div>
         <div><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 005 5L15 13l5 2v4a2 2 0 01-2 2A16 16 0 013 6a2 2 0 012-2"/></svg><div><b>Teléfono</b><a href="tel:+18096832593">+1 (809) 683-2593</a></div></div>
         <div><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/></svg><div><b>Correo</b><a href="mailto:info@excom.com.do">info@excom.com.do</a></div></div>

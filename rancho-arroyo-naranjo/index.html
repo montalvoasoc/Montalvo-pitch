@@ -255,6 +255,7 @@ footer{background:var(--bosque);color:#9fbfa8;padding:3rem 0 1.5rem;border-top:1
   .mapa{height:340px}
 }
 </style>
+<script src="assets/fx.js" defer></script>
 </head>
 <body>
 
@@ -309,14 +310,14 @@ footer{background:var(--bosque);color:#9fbfa8;padding:3rem 0 1.5rem;border-top:1
 <section id="proyecto">
   <div class="wrap hist-grid">
     <div class="collage rev">
-      <img class="c1" src="assets/aerea-lotes.jpg" alt="Vista aérea del proyecto" loading="lazy">
-      <img class="c2" src="assets/casa-montana.jpg" alt="Casa en el proyecto" loading="lazy">
-      <div class="sello"><div><b>530</b>metros<br>de altura</div></div>
+      <img data-fx="wipe" class="c1" src="assets/aerea-lotes.jpg" alt="Vista aérea del proyecto" loading="lazy">
+      <img data-fx="wipe-l" style="--fd:250ms" class="c2" src="assets/casa-montana.jpg" alt="Casa en el proyecto" loading="lazy">
+      <div data-fx="pop" style="--fd:550ms" class="sello"><div><b>530</b>metros<br>de altura</div></div>
     </div>
     <div class="rev">
-      <h2 class="h2">Un sueño en el <em>corazón de la isla</em></h2>
+      <h2 data-fx="line" class="h2">Un sueño en el <em>corazón de la isla</em></h2>
       <p class="lead">Tuvimos el sueño de crear un lugar donde las familias pudieran descansar del estrés de la vida. Así nació Rancho Arroyo Naranjo: un complejo de más de 350,000 m² a 530 metros sobre el nivel del mar, dividido en 80 lotes con vistas extraordinarias y facilidades para que adquieras el tuyo y construyas tu casa en las montañas.</p>
-      <div class="cita-dev">
+      <div data-fx="rise" class="cita-dev">
         <p>“El diseño salió de la misma topografía del terreno: fuimos desarrollando los caminos y los accesos como el mismo proyecto nos fue hablando.”</p>
         <span>Arq. Francisco Carias · Desarrollador inmobiliario</span>
       </div>
@@ -328,10 +329,10 @@ footer{background:var(--bosque);color:#9fbfa8;padding:3rem 0 1.5rem;border-top:1
 <section class="amen" id="amenidades">
   <div class="wrap">
     <div class="rev">
-      <h2 class="h2">Amenidades para tu <span class="mano">tranquilidad</span></h2>
+      <h2 data-fx="line" class="h2">Amenidades para tu <span class="mano">tranquilidad</span></h2>
       <p class="lead">Todo pensado para que tu única preocupación sea disfrutar de la naturaleza.</p>
     </div>
-    <div class="amen-grid">
+    <div data-fx="stagger" class="amen-grid">
       <div class="am rev"><i><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M13 2 3 14h9l-1 8 10-12h-9z"/></svg></i><h3>Cableado soterrado</h3><p>Sistema eléctrico completamente soterrado para no entorpecer las vistas.</p></div>
       <div class="am rev"><i><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M8 3 2 21h20L14 9l-3 5z"/></svg></i><h3>Espacios naturales</h3><p>Vista privilegiada a la Loma Casabito, hogar de la reserva científica Ébano Verde.</p></div>
       <div class="am rev"><i><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17.5 19H9a7 7 0 1 1 6.7-9h1.8a4.5 4.5 0 1 1 0 9z"/></svg></i><h3>Clima privilegiado</h3><p>El inigualable clima de montaña de Jarabacoa durante todo el año.</p></div>
@@ -345,16 +346,16 @@ footer{background:var(--bosque);color:#9fbfa8;padding:3rem 0 1.5rem;border-top:1
 <section id="ubicacion">
   <div class="wrap ubi-grid">
     <div class="rev">
-      <h2 class="h2">Tranquilidad, <em>sin perder la comodidad</em></h2>
+      <h2 data-fx="line" class="h2">Tranquilidad, <em>sin perder la comodidad</em></h2>
       <p class="lead">Desconéctate de la ciudad con todos los servicios de la vida moderna a pocos minutos.</p>
-      <div class="ruta">
+      <div data-fx="stagger" data-fx-step="160" class="ruta">
         <div class="parada"><b>3 min</b><span>Río Camú</span><small>Rafting, baños de río y paseos</small></div>
         <div class="parada"><b>5 min</b><span>Campo de Golf de Jarabacoa</span><small>Para los amantes del golf</small></div>
         <div class="parada"><b>15 min</b><span>Centro de Jarabacoa</span>
           <div class="servicios"><span>Supermercados</span><span>Farmacias</span><span>Clínicas</span><span>Gasolineras</span><span>Restaurantes</span><span>Salones de belleza</span></div></div>
       </div>
     </div>
-    <div class="mapa rev">
+    <div data-fx="wipe" class="mapa rev">
       <iframe title="Ubicación de Rancho Arroyo Naranjo" loading="lazy" referrerpolicy="no-referrer-when-downgrade" src="https://www.google.com/maps?q=Rancho+Arroyo+Naranjo,+Jarabacoa,+Republica+Dominicana&z=13&output=embed"></iframe>
     </div>
   </div>
@@ -364,10 +365,10 @@ footer{background:var(--bosque);color:#9fbfa8;padding:3rem 0 1.5rem;border-top:1
 <section style="padding-top:0">
   <div class="wrap">
     <div class="rev">
-      <h2 class="h2">Vive Jarabacoa <span class="mano">a tu ritmo</span></h2>
+      <h2 data-fx="line" class="h2">Vive Jarabacoa <span class="mano">a tu ritmo</span></h2>
       <p class="lead">Montar a caballo, enduro, rafting, paseos en 4 wheels, caminatas o simplemente disfrutar la majestuosa naturaleza.</p>
     </div>
-    <div class="act-grid">
+    <div data-fx="stagger" data-fx-v="zoom" data-fx-step="110" class="act-grid">
       <div class="act alto rev"><img src="assets/caballo.jpg" alt="Paseo a caballo" loading="lazy"><h3>Pasión por los caballos<small>Caballerizas dentro del proyecto</small></h3></div>
       <div class="act ancho rev"><img src="assets/enduro.jpg" alt="Enduro y 4 wheels" loading="lazy"><h3>Enduro & 4 wheels<small>Aventura en los caminos de montaña</small></h3></div>
       <div class="act rev"><img src="assets/golf.jpg" alt="Golf" loading="lazy"><h3>Golf<small>A menos de 5 minutos</small></h3></div>
@@ -382,13 +383,13 @@ footer{background:var(--bosque);color:#9fbfa8;padding:3rem 0 1.5rem;border-top:1
   <div class="wrap">
     <div class="lotes-top rev">
       <div>
-        <h2 class="h2">Elige tu <em>pedazo de montaña</em></h2>
+        <h2 data-fx="line" class="h2">Elige tu <em>pedazo de montaña</em></h2>
         <p class="lead">Filtra por etapa y tamaño, compara en metros cuadrados o en tareas, y descarga el plano catastral de cada solar.</p>
       </div>
       <a class="btn btn-verde" href="https://ranchoarroyonaranjo.com/wp-content/uploads/2019/08/disponibilidad-solares-rancho-arroyo-naranjo.pdf" target="_blank" rel="noopener">Descargar plano general</a>
     </div>
     <div class="lotes-grid">
-      <div class="plano rev">
+      <div data-fx="wipe" class="plano rev">
         <img src="assets/plano-maestro.jpg" alt="Plano de disponibilidad de solares" id="planoImg" loading="lazy">
         <p>Toca el plano para ampliarlo</p>
       </div>
@@ -412,9 +413,9 @@ footer{background:var(--bosque);color:#9fbfa8;padding:3rem 0 1.5rem;border-top:1
 <section>
   <div class="wrap">
     <div class="rev" style="text-align:center">
-      <h2 class="h2">Lo que dicen <em>nuestros vecinos</em></h2>
+      <h2 data-fx="line" class="h2">Lo que dicen <em>nuestros vecinos</em></h2>
     </div>
-    <div class="test-grid">
+    <div data-fx="stagger" data-fx-step="150" class="test-grid">
       <div class="test rev"><p>Lo que más me gusta del proyecto es poder entrar y desconectarme de la metrópolis, llegar a un ambiente de paz donde duermo y apenas me levantan unos pajaritos y un pequeño riachuelo que tengo detrás de mi casa.</p><b>Lic. Jorge Amado Méndez</b><small>Propietario</small></div>
       <div class="test rev"><p>Después de mirar una serie de proyectos en la zona, encontramos que Arroyo Naranjo es el que te ofrece una solución que se conjuga con el descanso.</p><b>Ing. José Ariza Durán</b><small>Propietario</small></div>
     </div>
@@ -425,9 +426,9 @@ footer{background:var(--bosque);color:#9fbfa8;padding:3rem 0 1.5rem;border-top:1
 <section id="galeria" style="padding-top:0">
   <div class="wrap">
     <div class="rev">
-      <h2 class="h2">Las mejores <span class="mano">vistas</span></h2>
+      <h2 data-fx="line" class="h2">Las mejores <span class="mano">vistas</span></h2>
     </div>
-    <div class="galeria rev" id="galeria-g">
+    <div data-fx="stagger" data-fx-v="wipe" data-fx-step="70" class="galeria rev" id="galeria-g">
       <img src="assets/atardecer.jpg" alt="Atardecer sobre las montañas" loading="lazy">
       <img src="assets/casas.jpg" alt="Casas del proyecto" loading="lazy">
       <img src="assets/naturaleza.jpg" alt="Naturaleza de Jarabacoa" loading="lazy">
@@ -443,11 +444,11 @@ footer{background:var(--bosque);color:#9fbfa8;padding:3rem 0 1.5rem;border-top:1
 <!-- DESARROLLADOR -->
 <section class="dev">
   <div class="wrap dev-grid">
-    <div class="dev-logo rev"><img src="assets/pini-carias.png" alt="Pini Carias Arquitectura & Desarrollo"></div>
+    <div data-fx="wipe-x" class="dev-logo rev"><img src="assets/pini-carias.png" alt="Pini Carias Arquitectura & Desarrollo"></div>
     <div class="rev">
-      <h2 class="h2">Desarrollado por <em>Pini Carias</em></h2>
+      <h2 data-fx="line" class="h2">Desarrollado por <em>Pini Carias</em></h2>
       <p class="lead">Rancho Arroyo Naranjo es un proyecto de Pini Carias, Arquitectura & Desarrollo. Nuestra especialidad es hacer arquitectura combinando excelencia en diseño y calidad/economía en construcción para beneficio del cliente.</p>
-      <div class="valores">
+      <div data-fx="stagger" class="valores">
         <div><h3>Excelencia & calidad</h3><p>Excelencia en diseño y calidad/economía en construcción.</p></div>
         <div><h3>Respaldo</h3><p>Una compañía confiable con un portafolio que muestra su compromiso con los clientes.</p></div>
         <div><h3>Profesionales de experiencia</h3><p>Posicionados en el mercado por nuestra política de calidad y seriedad.</p></div>
@@ -461,14 +462,14 @@ footer{background:var(--bosque);color:#9fbfa8;padding:3rem 0 1.5rem;border-top:1
 <section class="contacto" id="contacto">
   <div class="wrap cont-grid">
     <div class="rev">
-      <h2 class="h2">Ven a conocer <span class="mano">tu próximo hogar</span></h2>
+      <h2 data-fx="line" class="h2">Ven a conocer <span class="mano">tu próximo hogar</span></h2>
       <p class="lead">Agenda una visita guiada al proyecto y recorre los lotes disponibles con nuestro equipo.</p>
       <div class="canal"><i><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.9v3a2 2 0 0 1-2.2 2A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 1.9.7 2.8a2 2 0 0 1-.5 2.1L8 9.9a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.8.7a2 2 0 0 1 1.7 2z"/></svg></i><div><small>Rancho Arroyo Naranjo</small><b><a href="tel:+18094304828">+1 (809) 430-4828</a></b></div></div>
       <div class="canal"><i><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.9v3a2 2 0 0 1-2.2 2A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 1.9.7 2.8a2 2 0 0 1-.5 2.1L8 9.9a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.8.7a2 2 0 0 1 1.7 2z"/></svg></i><div><small>Pini Carias Arquitectura & Desarrollo</small><b><a href="tel:+18095494143">+1 (809) 549-4143</a></b></div></div>
       <div class="canal"><i><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 6-10 7L2 6"/></svg></i><div><small>Correo</small><b><a href="mailto:info@ranchoarroyonaranjo.com">info@ranchoarroyonaranjo.com</a></b></div></div>
       <div class="canal"><i><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="2" width="20" height="20" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r=".5"/></svg></i><div><small>Instagram</small><b><a href="https://www.instagram.com/ranchoarroyonaranjo/" target="_blank" rel="noopener">@ranchoarroyonaranjo</a></b></div></div>
     </div>
-    <form class="card rev" id="form">
+    <form data-fx="rise" class="card rev" id="form">
       <h3>Agenda tu visita</h3>
       <div class="campos">
         <div><label for="fNom">Nombre</label><input id="fNom" required placeholder="Tu nombre"></div>

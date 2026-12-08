@@ -171,7 +171,7 @@ header.nav.scrolled{border-color:var(--linea);box-shadow:0 8px 30px -18px rgba(1
 .lid .ini{flex:none;width:84px;height:84px;border-radius:50%;background:linear-gradient(135deg,var(--verde),var(--verde-2));display:grid;place-items:center;font:800 1.6rem Sen,sans-serif;color:#fff}
 .lid:nth-child(2) .ini{background:linear-gradient(135deg,var(--azul),var(--marino))}
 .lid h3{font-size:1.25rem}
-.lid small{font:700 .78rem Sen,sans-serif;color:var(--verde-osc);text-transform:uppercase;letter-spacing:.08em}
+.lid small{display:block;font:600 .92rem "Albert Sans",sans-serif;color:var(--verde-osc);margin-top:.15rem}
 .lid p{color:var(--gris);font-size:.93rem;margin-top:.4rem}
 .nov-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1.6rem;margin-top:3.5rem}
 .nov{background:#fff;border-radius:var(--radio);overflow:hidden;border:1px solid var(--linea);transition:.3s}
@@ -279,6 +279,7 @@ footer{background:var(--marino-2);color:#9FB6D3;padding:4rem 0 1.5rem;margin-top
   form.card{padding:1.5rem}
 }
 </style>
+<script src="assets/fx.js" defer></script>
 </head>
 <body>
 
@@ -329,7 +330,7 @@ footer{background:var(--marino-2);color:#9FB6D3;padding:4rem 0 1.5rem;margin-top
 <!-- ASEGURADORAS -->
 <div class="aliados">
   <p>Reconocidos por las principales aseguradoras del país</p>
-  <div class="cinta"><div class="cinta-in" id="cinta"></div></div>
+  <div class="cinta"><div data-fx="stagger" data-fx-step="50" class="cinta-in" id="cinta"></div></div>
 </div>
 
 <!-- SERVICIOS -->
@@ -337,12 +338,12 @@ footer{background:var(--marino-2);color:#9FB6D3;padding:4rem 0 1.5rem;margin-top
   <div class="wrap">
     <div class="serv-head rev">
       <div>
-        <h2 class="titulo">Protección para lo que más valoras</h2>
+        <h2 data-fx="line" class="titulo">Protección para lo que más valoras</h2>
         <p class="lead">Asesoría y corretaje de seguros que se manejan de manera individual, colectiva y empresarial.</p>
       </div>
       <a href="#cotizar" class="btn btn-verde">Cotizar ahora</a>
     </div>
-    <div class="serv-grid">
+    <div data-fx="stagger" data-fx-v="wipe" data-fx-step="130" class="serv-grid">
       <article class="serv rev">
         <div class="serv-img"><img src="assets/propiedades.jpg" alt="Entrega de llaves de una propiedad" loading="lazy"><span class="serv-tag">Empresas y hogares</span></div>
         <div class="serv-body">
@@ -380,7 +381,7 @@ footer{background:var(--marino-2);color:#9FB6D3;padding:4rem 0 1.5rem;margin-top
         </div>
       </article>
     </div>
-    <div class="lineas rev">
+    <div data-fx="stagger" class="lineas rev">
       <div class="linea"><i><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.7l-1-1.1a5.5 5.5 0 0 0-7.8 7.8l1 1.1L12 21l7.8-7.6 1-1a5.5 5.5 0 0 0 0-7.8z"/></svg></i><div><b>Salud</b><small>Planes de salud local</small></div></div>
       <div class="linea"><i><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M2 12h20M12 2a15 15 0 0 1 0 20M12 2a15 15 0 0 0 0 20"/></svg></i><div><b>Salud Internacional</b><small>Cobertura médica en el exterior</small></div></div>
       <div class="linea"><i><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg></i><div><b>Riesgos Generales</b><small>Programas para empresas</small></div></div>
@@ -392,10 +393,10 @@ footer{background:var(--marino-2);color:#9FB6D3;padding:4rem 0 1.5rem;margin-top
 <section class="riesgos">
   <div class="wrap">
     <div class="rev" style="text-align:center">
-      <h2 class="titulo">Tu Departamento de Administración de Riesgos</h2>
+      <h2 data-fx="line" class="titulo">Tu Departamento de Administración de Riesgos</h2>
       <p class="lead" style="margin-inline:auto">Te acompañamos en cada paso: desde la primera cotización hasta el momento en que más nos necesitas.</p>
     </div>
-    <div class="pasos">
+    <div data-fx="stagger" data-fx-step="140" class="pasos">
       <div class="paso rev"><h3>Asesoría técnica</h3><p>Analizamos tus necesidades y riesgos con asesoramiento profesional y una consulta gratuita.</p></div>
       <div class="paso rev"><h3>Diseño del plan</h3><p>Creamos tu plan de seguros a la medida, comparando opciones del mercado asegurador.</p></div>
       <div class="paso rev"><h3>Gestión de reclamaciones</h3><p>Tramitamos tus reclamaciones con el mayor sentido de urgencia para que puedas dormir tranquilo.</p></div>
@@ -408,13 +409,13 @@ footer{background:var(--marino-2);color:#9FB6D3;padding:4rem 0 1.5rem;margin-top
 <section id="nosotros">
   <div class="wrap nos-grid">
     <div class="nos-visual rev">
-      <div class="marco"><img src="assets/mercado.jpg" alt="Entrevista de Revista Mercado a Peña Izquierdo" loading="lazy"></div>
-      <div class="nos-anio"><b>+40</b><small>años en el mercado</small></div>
+      <div data-fx="wipe" class="marco"><img src="assets/mercado.jpg" alt="Entrevista de Revista Mercado a Peña Izquierdo" loading="lazy"></div>
+      <div data-fx="pop" style="--fd:500ms" class="nos-anio"><b>+40</b><small>años en el mercado</small></div>
     </div>
     <div class="rev">
-      <h2 class="titulo">Un referente en seguros de personas, propiedades y empresas</h2>
+      <h2 data-fx="line" class="titulo">Un referente en seguros de personas, propiedades y empresas</h2>
       <p class="lead">Peña Izquierdo, corredores de seguros, cuenta con más de 40 años en el mercado ofreciendo asesoría y corretaje de seguros personales y de propiedad, de manera individual, colectiva y empresarial. Somos un referente por nuestra experiencia, especialización y servicio oportuno.</p>
-      <div class="mv">
+      <div data-fx="stagger" data-fx-step="150" class="mv">
         <div><h3>Misión</h3><p>Servir con calidad y profesionalidad en el corretaje de seguros personales, laborales y generales, asesorando con seriedad e integridad en todo el territorio nacional.</p></div>
         <div><h3>Visión</h3><p>Ser líder en el mercado asegurador, fidelizando a nuestros clientes mediante un servicio integral, personalizado y de fácil acceso.</p></div>
       </div>
@@ -427,10 +428,10 @@ footer{background:var(--marino-2);color:#9FB6D3;padding:4rem 0 1.5rem;margin-top
 <section class="valores">
   <div class="wrap">
     <div class="rev">
-      <h2 class="titulo">Nuestros valores</h2>
+      <h2 data-fx="line" class="titulo">Nuestros valores</h2>
       <p class="lead">Lo que guía cada póliza, cada reclamación y cada conversación con nuestros clientes.</p>
     </div>
-    <div class="val-grid">
+    <div data-fx="stagger" class="val-grid">
       <div class="val rev"><i><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.9M16 3.1a4 4 0 0 1 0 7.8"/></svg></i><h3>Trabajo en equipo</h3><p>Con clientes, suplidores e internamente para asegurar calidad, rapidez y servicio.</p></div>
       <div class="val rev"><i><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.5a8.4 8.4 0 0 1-9 8.4 8.5 8.5 0 0 1-3.8-.9L3 21l1.9-5.7A8.4 8.4 0 0 1 12.5 3 8.4 8.4 0 0 1 21 11.5z"/></svg></i><h3>Vocación de servicio</h3><p>El mejor y más rápido servicio para que nuestros clientes puedan dormir tranquilos.</p></div>
       <div class="val rev"><i><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg></i><h3>Sentido de urgencia</h3><p>Atendemos cada reclamación, inquietud y pregunta con la mayor prontitud posible.</p></div>
@@ -445,7 +446,7 @@ footer{background:var(--marino-2);color:#9FB6D3;padding:4rem 0 1.5rem;margin-top
   <div class="wrap">
     <div class="logros-top rev">
       <div>
-        <h2 class="titulo">Más de dos décadas de reconocimientos</h2>
+        <h2 data-fx="line" class="titulo">Más de dos décadas de reconocimientos</h2>
         <p class="lead">Las principales aseguradoras del país han reconocido nuestra producción, crecimiento y servicio.</p>
       </div>
       <div class="filtros" id="filtros"></div>
@@ -459,17 +460,17 @@ footer{background:var(--marino-2);color:#9FB6D3;padding:4rem 0 1.5rem;margin-top
 <section class="lider" id="novedades">
   <div class="wrap">
     <div class="rev">
-      <h2 class="titulo">Una empresa familiar con trayectoria</h2>
+      <h2 data-fx="line" class="titulo">Una empresa familiar con trayectoria</h2>
     </div>
-    <div class="lid-grid">
-      <div class="lid rev"><div class="ini">AI</div><div><small>Fundadora y VP</small><h3>Alexandra Izquierdo</h3><p>Homenajeada por FEMUPERP como “Mujer Gestora Pública Ejemplar”.</p></div></div>
-      <div class="lid rev"><div class="ini">LP</div><div><small>VP – Gerente General</small><h3>Laura Peña</h3><p>Entrevistada por Revista Mercado sobre el acompañamiento al cliente en el sector seguros.</p></div></div>
+    <div data-fx="stagger" data-fx-step="150" class="lid-grid">
+      <div class="lid rev"><div class="ini">AI</div><div><h3>Alexandra Izquierdo</h3><small>Fundadora y VP</small><p>Homenajeada por FEMUPERP como “Mujer Gestora Pública Ejemplar”.</p></div></div>
+      <div class="lid rev"><div class="ini">LP</div><div><h3>Laura Peña</h3><small>VP – Gerente General</small><p>Entrevistada por Revista Mercado sobre el acompañamiento al cliente en el sector seguros.</p></div></div>
     </div>
 
     <div class="rev" style="margin-top:4.5rem">
-      <h2 class="titulo">En los medios</h2>
+      <h2 data-fx="line" class="titulo">En los medios</h2>
     </div>
-    <div class="nov-grid">
+    <div data-fx="stagger" data-fx-v="zoom" data-fx-step="120" class="nov-grid">
       <article class="nov rev"><div class="img"><img src="assets/mercado.jpg" alt="Entrevista Revista Mercado" loading="lazy"></div><div class="t"><time>30 de julio de 2022</time><h3>Entrevista de Revista Mercado a la VP-Gerente General Laura Peña</h3><p>Acompañar al cliente en cada paso del proceso, desde la primera cotización hasta la materialización del producto.</p></div></article>
       <article class="nov rev"><div class="img"><img src="assets/lo-seguro.jpg" alt="Segmento Lo Seguro" loading="lazy"></div><div class="t"><time>1 de julio de 2022</time><h3>Lo Seguro: cobertura de asistencia vial</h3><p>Remolque, cambio de neumáticos, batería descargada o combustible: apoyo inmediato cuando tu vehículo lo necesita.</p></div></article>
       <article class="nov rev"><div class="img"><img src="assets/femuperp.jpg" alt="Homenaje FEMUPERP" loading="lazy"></div><div class="t"><time>6 de junio de 2022</time><h3>Nuestra fundadora es homenajeada por FEMUPERP</h3><p>Alexandra Izquierdo es reconocida como “Mujer Gestora Pública Ejemplar”.</p></div></article>
@@ -481,16 +482,16 @@ footer{background:var(--marino-2);color:#9FB6D3;padding:4rem 0 1.5rem;margin-top
 <section id="cotizar">
   <div class="wrap cotizar-grid">
     <div class="rev">
-      <h2 class="titulo">Cotiza tu seguro en minutos</h2>
+      <h2 data-fx="line" class="titulo">Cotiza tu seguro en minutos</h2>
       <p class="lead">Déjanos tus datos y un asesor se pondrá en contacto contigo para encontrar la mejor cobertura al mejor precio.</p>
-      <ul class="beneficios">
+      <ul data-fx="stagger" class="beneficios">
         <li>Comparamos opciones entre las principales aseguradoras del país.</li>
         <li>Asesoría técnica profesional sin costo para ti.</li>
         <li>Te acompañamos en tus reclamaciones de principio a fin.</li>
         <li>Más de 40 años de experiencia respaldan nuestra recomendación.</li>
       </ul>
     </div>
-    <form class="card rev" id="form">
+    <form data-fx="rise" class="card rev" id="form">
       <div class="tipos">
         <label><input type="radio" name="tipo" value="Vehículos" id="t-vehiculos" checked><span><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 17h14M5 17a2 2 0 1 0 4 0M15 17a2 2 0 1 0 4 0M3 17v-5l2-5h14l2 5v5"/></svg>Vehículo</span></label>
         <label><input type="radio" name="tipo" value="Personas" id="t-personas"><span><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.7l-1-1.1a5.5 5.5 0 0 0-7.8 7.8l1 1.1L12 21l7.8-7.6 1-1a5.5 5.5 0 0 0 0-7.8z"/></svg>Vida / Salud</span></label>
@@ -514,7 +515,7 @@ footer{background:var(--marino-2);color:#9FB6D3;padding:4rem 0 1.5rem;margin-top
 <section class="faq">
   <div class="wrap">
     <div class="rev" style="text-align:center">
-      <h2 class="titulo">Resolvemos tus dudas</h2>
+      <h2 data-fx="line" class="titulo">Resolvemos tus dudas</h2>
     </div>
     <div class="faq-list rev">
       <details><summary>¿Qué hace un corredor de seguros?</summary><p>Un corredor te asesora de forma técnica e independiente, compara las opciones del mercado asegurador y diseña un plan de seguros de acuerdo a tus necesidades. Además, tramita tus reclamaciones y mantiene tus pólizas actualizadas.</p></details>
@@ -530,10 +531,10 @@ footer{background:var(--marino-2);color:#9FB6D3;padding:4rem 0 1.5rem;margin-top
 <section id="contacto">
   <div class="wrap">
     <div class="rev" style="margin-bottom:2.5rem">
-      <h2 class="titulo">Visítanos o llámanos</h2>
+      <h2 data-fx="line" class="titulo">Visítanos o llámanos</h2>
     </div>
     <div class="contacto-grid">
-      <div class="datos rev">
+      <div data-fx="wipe-x" class="datos rev">
         <h3>Estamos para servirte</h3>
         <div class="dato"><i><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 10c0 7-9 13-9 13S3 17 3 10a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg></i><div><small>Dirección</small><b>Torre Empresarial Novo-Centro, Av. Lope de Vega 29, Santo Domingo 10104</b></div></div>
         <div class="dato"><i><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 1.9.7 2.8a2 2 0 0 1-.5 2.1L8 9.9a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.8.7a2 2 0 0 1 1.7 2z"/></svg></i><div><small>Teléfono</small><b><a href="tel:+18095621494">(809) 562-1494</a></b></div></div>
@@ -545,7 +546,7 @@ footer{background:var(--marino-2);color:#9FB6D3;padding:4rem 0 1.5rem;margin-top
           <a href="https://twitter.com/penaizquierdo" target="_blank" rel="noopener" aria-label="X / Twitter"><svg viewBox="0 0 24 24"><path d="M18.2 2h3.4l-7.4 8.5L23 22h-6.8l-5.3-7-6.1 7H1.4l7.9-9L1 2h7l4.8 6.4zm-1.2 18h1.9L7.1 4H5.1z"/></svg></a>
         </div>
       </div>
-      <div class="mapa rev">
+      <div data-fx="wipe-l" class="mapa rev">
         <iframe title="Ubicación Peña Izquierdo" loading="lazy" referrerpolicy="no-referrer-when-downgrade" src="https://www.google.com/maps?q=Torre+Empresarial+Novo-Centro,+Av.+Lope+de+Vega+29,+Santo+Domingo&output=embed"></iframe>
       </div>
     </div>
@@ -553,7 +554,7 @@ footer{background:var(--marino-2);color:#9FB6D3;padding:4rem 0 1.5rem;margin-top
 </section>
 
 <div class="wrap">
-  <div class="cta-final rev">
+  <div data-fx="wipe-x" class="cta-final rev">
     <h3>¿Listo para proteger lo que más te importa?</h3>
     <a href="#cotizar" class="btn">Solicitar consulta gratuita →</a>
   </div>
