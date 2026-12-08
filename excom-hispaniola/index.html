@@ -1,0 +1,523 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Excom Hispaniola · Distribución de combustibles en República Dominicana</title>
+<meta name="description" content="Excom Hispaniola: distribución, importación y transporte de combustibles líquidos para empresas, industrias, generación eléctrica y flotas en República Dominicana.">
+<link rel="icon" href="assets/logo.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100..125,400..800&family=Public+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --azul:#1CA4D0; --azul-texto:#0B6E91; --verde:#3CAE60; --verde-texto:#23793F;
+  --marino:#0A1C2E; --marino-2:#10283F; --tinta:#14212E; --gris:#4A5866; --linea:#DCE3EA;
+  --fondo:#F6F8FA; --blanco:#FFFFFF;
+  --ease:cubic-bezier(.16,1,.3,1);
+  --sans:"Public Sans",system-ui,sans-serif; --disp:"Archivo",system-ui,sans-serif;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;overflow-x:clip;scrollbar-color:var(--azul-texto) var(--fondo)}
+body{font-family:var(--sans);color:var(--tinta);background:var(--blanco);line-height:1.6;font-size:1.0625rem;-webkit-font-smoothing:antialiased}
+::selection{background:var(--azul);color:var(--marino)}
+img,video{display:block;max-width:100%}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--azul);outline-offset:3px;border-radius:4px}
+h1,h2,h3{font-family:var(--disp);font-stretch:112%;line-height:1.08;letter-spacing:-.01em;text-wrap:balance}
+h2{font-size:clamp(2rem,4.2vw,3.25rem);font-weight:750}
+h3{font-size:1.3rem;font-weight:700}
+p{text-wrap:pretty}
+.w{width:min(1180px,100% - 2.5rem);margin-inline:auto}
+.intro{max-width:62ch;color:var(--gris);margin-top:1rem;font-size:1.125rem}
+section{padding:clamp(4.5rem,9vw,7.5rem) 0}
+
+/* franja de propuesta */
+.propuesta{background:var(--marino);color:#C9D6E3;font-size:.82rem;text-align:center;padding:.5rem 1rem}
+.propuesta b{color:#fff}
+
+/* nav */
+.nav{position:sticky;top:0;z-index:50;background:rgba(255,255,255,.94);backdrop-filter:blur(10px);border-bottom:1px solid var(--linea)}
+.nav .w{display:flex;align-items:center;justify-content:space-between;height:72px;gap:1.5rem}
+.nav img{height:38px;width:auto}
+.nav ul{display:flex;gap:1.75rem;list-style:none;font-size:.95rem;font-weight:500}
+.nav ul a{text-decoration:none;color:var(--gris);transition:color .2s}
+.nav ul a:hover{color:var(--tinta)}
+.btn{display:inline-flex;align-items:center;gap:.55rem;font:600 .98rem var(--sans);text-decoration:none;padding:.85rem 1.35rem;border-radius:8px;border:0;cursor:pointer;transition:background .25s var(--ease)}
+.btn .fl{transition:transform .3s var(--ease)}
+.btn:hover .fl{transform:translateX(4px)}
+.btn-p{background:var(--verde-texto);color:#fff}
+.btn-p:hover{background:#1C6634}
+.btn-s{background:rgba(255,255,255,.1);color:#fff;box-shadow:inset 0 0 0 1px rgba(255,255,255,.45)}
+.btn-s:hover{background:rgba(255,255,255,.18)}
+.menu-btn{display:none;background:none;border:0;width:44px;height:44px;cursor:pointer}
+.menu-btn span{display:block;width:22px;height:2px;background:var(--tinta);margin:5px auto}
+
+/* hero */
+.hero{position:relative;min-height:min(88vh,820px);display:flex;align-items:flex-end;color:#fff;overflow:hidden;background:var(--marino)}
+.hero video,.hero .poster{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.hero::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(10,28,46,.25) 0%,rgba(10,28,46,.55) 45%,rgba(10,28,46,.94) 100%)}
+.hero .w{position:relative;z-index:2;padding-bottom:clamp(3rem,7vw,5.5rem)}
+.hero h1{font-size:clamp(2.25rem,6vw,5.2rem);font-weight:800;max-width:18ch}
+.hero h1 em{font-style:normal;color:#7FD3EE}
+.hero p.lead{max-width:56ch;margin-top:1.4rem;font-size:clamp(1.05rem,1.6vw,1.25rem);color:#DCE7F1}
+.hero .ctas{display:flex;flex-wrap:wrap;gap:.8rem;margin-top:2rem}
+.hero .ctas .btn-p{background:var(--verde);color:var(--marino)}
+.hero .ctas .btn-p:hover{background:#52C276}
+.sellos{display:flex;flex-wrap:wrap;gap:.6rem 2rem;margin-top:2.6rem;padding-top:1.5rem;border-top:1px solid rgba(255,255,255,.22);font-size:.95rem;color:#C9D9E6}
+.sellos li{list-style:none;display:flex;align-items:center;gap:.55rem}
+.sellos svg{flex:none;color:var(--verde)}
+.hero .w > *{animation:sube .9s var(--ease) both}
+.hero .w > *:nth-child(2){animation-delay:.08s}.hero .w > *:nth-child(3){animation-delay:.16s}.hero .w > *:nth-child(4){animation-delay:.24s}
+@keyframes sube{from{opacity:0;transform:translateY(18px)}}
+
+/* problema / propuesta de valor */
+.valor{background:var(--fondo)}
+.valor .grid{display:grid;grid-template-columns:1.05fr 1fr;gap:clamp(2rem,6vw,5rem);align-items:center}
+.valor figure{position:relative;border-radius:14px;overflow:hidden;aspect-ratio:4/3}
+.valor figure img{width:100%;height:100%;object-fit:cover}
+.valor figcaption{position:absolute;left:1rem;bottom:1rem;background:rgba(10,28,46,.82);color:#fff;font-size:.8rem;padding:.35rem .7rem;border-radius:6px}
+.puntos{margin-top:2rem;display:grid;gap:1.25rem}
+.puntos > div{display:grid;grid-template-columns:auto 1fr;gap:1rem;align-items:start}
+.puntos svg{color:var(--azul-texto);margin-top:.2rem}
+.puntos b{display:block;font-family:var(--disp);font-size:1.08rem}
+.puntos p{color:var(--gris);font-size:.98rem}
+
+/* servicios */
+.serv-top{display:flex;justify-content:space-between;align-items:end;gap:2rem;flex-wrap:wrap}
+.servicios{display:grid;grid-template-columns:repeat(12,1fr);gap:1.25rem;margin-top:3rem}
+.sv{position:relative;border-radius:14px;overflow:hidden;background:var(--marino);color:#fff;min-height:340px;display:flex;align-items:flex-end;text-decoration:none}
+.sv img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform 1s var(--ease)}
+.sv:hover img{transform:scale(1.045)}
+.sv::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,transparent 30%,rgba(10,28,46,.92))}
+.sv .tx{position:relative;z-index:2;padding:1.6rem}
+.sv p{color:#D2DEE9;font-size:.97rem;margin-top:.5rem;max-width:44ch}
+.sv-1{grid-column:span 7;min-height:420px}.sv-2{grid-column:span 5;min-height:420px}
+.sv-3{grid-column:span 5}.sv-4{grid-column:span 7}
+.sv-plano{background:var(--marino-2)}
+.sv-plano::after{display:none}
+.sv-plano .tx{padding:2rem}
+.sv-plano ul{list-style:none;margin-top:1.2rem;display:grid;gap:.55rem;font-size:.97rem;color:#D2DEE9}
+.sv-plano li{display:flex;gap:.6rem}
+.sv-plano li::before{content:"";flex:none;width:7px;height:7px;border-radius:50%;background:var(--verde);margin-top:.6rem}
+
+/* cadena (momento focal) */
+.cadena{background:var(--marino);color:#fff;overflow:hidden}
+.cadena .intro{color:#B8C8D7}
+.ruta{position:relative;margin-top:4rem}
+.ruta .linea{position:absolute;left:10px;right:10px;top:36px;height:3px;background:rgba(255,255,255,.15);border-radius:2px}
+.ruta .viva{position:absolute;inset:0;background:var(--azul);transform-origin:left;transform:scaleX(var(--k,0));border-radius:2px}
+.ruta .camion{position:absolute;top:10px;z-index:2;left:calc(var(--k,0) * (100% - 44px));width:44px;height:40px;color:var(--verde);transition:left .1s linear}
+.etapas{display:grid;grid-template-columns:repeat(4,1fr);gap:1.5rem;list-style:none;position:relative}
+.etapas li{padding-top:84px;position:relative}
+.etapas li::before{content:"";position:absolute;top:28px;left:0;width:20px;height:20px;border-radius:50%;background:var(--marino);box-shadow:inset 0 0 0 3px rgba(255,255,255,.3);transition:box-shadow .4s var(--ease),background .4s}
+.etapas li.on::before{background:var(--azul);box-shadow:inset 0 0 0 3px var(--azul)}
+.etapas b{font-family:var(--disp);font-size:1.2rem;display:block}
+.etapas p{color:#B8C8D7;font-size:.96rem;margin-top:.45rem;max-width:30ch}
+.etapas small{display:block;color:#7FD3EE;font-size:.82rem;margin-top:.7rem;font-weight:600}
+
+/* seguridad */
+.seg .grid{display:grid;grid-template-columns:1fr 1.1fr;gap:clamp(2rem,6vw,5rem);align-items:start}
+.seg dl{display:grid;gap:0;margin-top:.5rem}
+.seg dl div{padding:1.4rem 0;border-top:1px solid var(--linea)}
+.seg dl div:last-child{border-bottom:1px solid var(--linea)}
+.seg dt{font-family:var(--disp);font-weight:700;font-size:1.12rem}
+.seg dd{color:var(--gris);margin-top:.35rem;max-width:58ch}
+.seg figure{border-radius:14px;overflow:hidden;position:sticky;top:96px}
+.seg figure img{width:100%;aspect-ratio:4/5;object-fit:cover}
+
+/* estimador */
+.est{background:var(--fondo)}
+.est-box{display:grid;grid-template-columns:1.1fr 1fr;margin-top:3rem;background:#fff;border:1px solid var(--linea);border-radius:16px;overflow:hidden}
+.est form{padding:clamp(1.5rem,4vw,2.75rem);display:grid;gap:1.4rem}
+.campo label{display:block;font-weight:600;font-size:.95rem;margin-bottom:.5rem}
+.campo .ayuda{font-size:.85rem;color:var(--gris);margin-top:.35rem}
+.chips{display:flex;flex-wrap:wrap;gap:.5rem}
+.chips input{position:absolute;opacity:0;pointer-events:none}
+.chips label{margin:0;padding:.6rem 1rem;border:1px solid var(--linea);border-radius:999px;font-weight:500;cursor:pointer;transition:background .2s,border-color .2s,color .2s}
+.chips input:checked + label{background:var(--marino);border-color:var(--marino);color:#fff}
+.chips input:focus-visible + label{outline:3px solid var(--azul);outline-offset:2px}
+input[type=range]{width:100%;accent-color:var(--azul-texto)}
+.vol{display:flex;justify-content:space-between;align-items:baseline}
+.vol output{font-family:var(--disp);font-weight:750;font-size:1.5rem;font-variant-numeric:tabular-nums}
+input[type=text],input[type=email],input[type=tel],select,textarea{width:100%;font:inherit;font-size:1rem;padding:.8rem .95rem;border:1px solid #C3CED9;border-radius:8px;background:#fff;color:var(--tinta)}
+input:focus,select:focus,textarea:focus{outline:none;border-color:var(--azul-texto);box-shadow:0 0 0 3px rgba(28,164,208,.25)}
+.dos{display:grid;grid-template-columns:1fr 1fr;gap:1rem}
+.resumen{background:var(--marino);color:#fff;padding:clamp(1.5rem,4vw,2.75rem);display:flex;flex-direction:column}
+.resumen h3{font-size:1.1rem;color:#B8C8D7;font-weight:600;font-family:var(--sans);font-stretch:100%}
+.cifras{display:grid;grid-template-columns:1fr 1fr;gap:1.5rem 1rem;margin:1.6rem 0}
+.cifras b{display:block;font-family:var(--disp);font-size:clamp(1.8rem,3vw,2.4rem);font-weight:800;font-variant-numeric:tabular-nums;line-height:1.1}
+.cifras span{font-size:.86rem;color:#B8C8D7}
+.tanques{display:flex;flex-wrap:wrap;gap:6px;min-height:30px}
+.tanques i{width:30px;height:16px;border-radius:8px;background:var(--azul);animation:cae .5s var(--ease) both}
+@keyframes cae{from{opacity:0;transform:translateY(-8px)}}
+.nota{font-size:.8rem;color:#93A7BA;margin-top:auto;padding-top:1.5rem}
+.resumen .btn{margin-top:1.4rem;justify-content:center;background:var(--verde);color:var(--marino)}
+.resumen .btn:hover{background:#52C276}
+
+/* liderazgo */
+.lideres{display:grid;grid-template-columns:1fr 1fr;gap:2rem;margin-top:3rem}
+.lider{display:grid;grid-template-columns:150px 1fr;gap:1.5rem;align-items:start}
+.lider img{width:150px;height:180px;object-fit:cover;border-radius:12px;background:var(--fondo)}
+.lider span{display:block;color:var(--azul-texto);font-weight:600;font-size:.92rem;margin:.3rem 0 .75rem}
+.lider p{color:var(--gris);font-size:.98rem}
+.grupo{margin-top:4.5rem;padding-top:2.5rem;border-top:1px solid var(--linea);display:grid;grid-template-columns:1fr 2fr;gap:2rem}
+.grupo ul{list-style:none;display:grid;grid-template-columns:repeat(3,1fr);gap:1.5rem}
+.grupo li b{font-family:var(--disp);font-size:1.1rem;display:block}
+.grupo li p{color:var(--gris);font-size:.93rem;margin-top:.3rem}
+
+/* estación */
+.estacion{padding:0}
+.estacion .w{display:grid;grid-template-columns:1fr 1fr;align-items:stretch;background:var(--marino-2);color:#fff;border-radius:18px;overflow:hidden}
+.estacion .tx{padding:clamp(2rem,5vw,3.5rem)}
+.estacion .tx p{color:#C3D2E0;margin-top:1rem;max-width:48ch}
+.estacion iframe{width:100%;height:100%;min-height:340px;border:0;background:#1a3550}
+
+/* faq */
+.faq .grid{display:grid;grid-template-columns:1fr 1.6fr;gap:3rem}
+details{border-bottom:1px solid var(--linea)}
+details:first-child{border-top:1px solid var(--linea)}
+summary{cursor:pointer;list-style:none;padding:1.25rem 2.5rem 1.25rem 0;font-weight:600;font-size:1.05rem;position:relative}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"";position:absolute;right:.4rem;top:50%;width:11px;height:11px;border-right:2px solid var(--azul-texto);border-bottom:2px solid var(--azul-texto);transform:translateY(-70%) rotate(45deg);transition:transform .3s var(--ease)}
+details[open] summary::after{transform:translateY(-30%) rotate(-135deg)}
+details p{color:var(--gris);padding:0 0 1.3rem;max-width:64ch}
+
+/* contacto */
+.contacto{background:var(--fondo)}
+.contacto .grid{display:grid;grid-template-columns:1fr 1fr;gap:3rem}
+.datos{display:grid;gap:1.4rem;margin-top:2rem}
+.datos > div{display:grid;grid-template-columns:auto 1fr;gap:1rem}
+.datos svg{color:var(--azul-texto);margin-top:.2rem}
+.datos b{display:block;font-size:.88rem;color:var(--gris);font-weight:500}
+.datos a{text-decoration:none;font-weight:600}
+.datos a:hover{color:var(--azul-texto)}
+.contacto iframe{width:100%;height:100%;min-height:380px;border:0;border-radius:14px;background:#e4eaf0}
+
+footer{background:var(--marino);color:#9FB2C4;padding:3.5rem 0 2rem;font-size:.92rem}
+footer .w{display:flex;justify-content:space-between;gap:2rem;flex-wrap:wrap;align-items:center}
+footer img{height:34px}
+footer a{color:#fff}
+.creditos{width:100%;border-top:1px solid rgba(255,255,255,.12);padding-top:1.4rem;margin-top:.5rem;font-size:.82rem}
+
+@media (max-width:960px){
+  .nav ul{display:none}
+  .nav ul.abierto{display:flex;flex-direction:column;position:absolute;top:72px;left:0;right:0;background:#fff;padding:1.25rem 1.25rem 1.5rem;border-bottom:1px solid var(--linea);gap:1rem}
+  .menu-btn{display:block}
+  .nav .btn-p{display:none}
+  .valor .grid,.seg .grid,.est-box,.lideres,.grupo,.estacion .w,.faq .grid,.contacto .grid{grid-template-columns:1fr}
+  .sv-1,.sv-2,.sv-3,.sv-4{grid-column:span 12;min-height:320px}
+  .etapas{grid-template-columns:1fr 1fr;row-gap:2.5rem}
+  .ruta .linea,.ruta .camion{display:none}
+  .etapas li{padding-top:42px}.etapas li::before{top:0}
+  .seg figure{position:static}
+  .grupo ul{grid-template-columns:1fr}
+  .estacion .w{width:100%;border-radius:0}
+}
+@media (max-width:560px){
+  .lider{grid-template-columns:96px 1fr}.lider img{width:96px;height:120px}
+  .dos,.etapas{grid-template-columns:1fr}
+  .sellos{gap:.5rem 1.25rem}
+}
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}
+}
+</style>
+</head>
+<body>
+
+<div class="propuesta"><b>Propuesta de diseño</b> · Vista previa de un sitio web para Excom Hispaniola, preparada por Montalvo. No es el sitio oficial.</div>
+
+<header class="nav">
+  <div class="w">
+    <a href="#inicio" aria-label="Excom Hispaniola, inicio"><img src="assets/logo.png" alt="Excom Hispaniola" width="152" height="38"></a>
+    <nav aria-label="Principal">
+      <ul id="menu">
+        <li><a href="#servicios">Servicios</a></li>
+        <li><a href="#cadena">Cómo operamos</a></li>
+        <li><a href="#seguridad">Seguridad</a></li>
+        <li><a href="#cotizar">Cotizar</a></li>
+        <li><a href="#equipo">Equipo</a></li>
+        <li><a href="#contacto">Contacto</a></li>
+      </ul>
+    </nav>
+    <a class="btn btn-p" href="#cotizar">Solicitar suministro</a>
+    <button class="menu-btn" aria-label="Abrir menú" aria-expanded="false" aria-controls="menu"><span></span><span></span><span></span></button>
+  </div>
+</header>
+
+<main id="inicio">
+<section class="hero" aria-label="Presentación">
+  <img class="poster" src="assets/terminal-noche.jpg" alt="" fetchpriority="high">
+  <video id="heroVid" muted loop playsinline preload="none" poster="assets/terminal-noche.jpg" aria-hidden="true"></video>
+  <div class="w">
+    <h1>Combustible para la operación que <em>no se puede detener</em>.</h1>
+    <p class="lead">Distribuimos, importamos y transportamos combustibles líquidos para empresas, industrias, generación eléctrica y flotas en toda la República Dominicana, con flota propia y acceso directo a Refidomsa.</p>
+    <div class="ctas">
+      <a class="btn btn-p" href="#cotizar">Calcular mi pedido <span class="fl" aria-hidden="true">→</span></a>
+      <a class="btn btn-s" href="tel:+18096832593">Llamar (809) 683-2593</a>
+    </div>
+    <ul class="sellos">
+      <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path d="M5 12l5 5L20 7"/></svg>Acceso directo a Refidomsa</li>
+      <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path d="M5 12l5 5L20 7"/></svg>Flota propia de camiones cisterna</li>
+      <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path d="M5 12l5 5L20 7"/></svg>Cumplimiento con el MICM</li>
+      <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path d="M5 12l5 5L20 7"/></svg>Más de 15 años de experiencia del grupo en hidrocarburos</li>
+    </ul>
+  </div>
+</section>
+
+<section class="valor" aria-labelledby="t-valor">
+  <div class="w grid">
+    <figure>
+      <img src="assets/flota-camion.jpg" alt="Camión cisterna blanco con el logo de Excom Hispaniola" loading="lazy" width="1200" height="900">
+      <figcaption>Flota Excom Hispaniola</figcaption>
+    </figure>
+    <div>
+      <h2 id="t-valor">Un solo proveedor, de la refinería a tu tanque.</h2>
+      <p class="intro">Cuando el combustible se retrasa, se detiene la planta, la obra o el generador. Por eso controlamos cada tramo de la cadena con equipo y personal propio.</p>
+      <div class="puntos">
+        <div><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M3 21h18M5 21V8l7-5 7 5v13M9 21v-6h6v6"/></svg><div><b>Capital dominicano</b><p>Somos parte de un grupo con más de 15 años en el sector de hidrocarburos en el país.</p></div></div>
+        <div><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="1" y="7" width="14" height="10" rx="2"/><path d="M15 10h4l3 3v4h-7"/><circle cx="6" cy="18" r="2"/><circle cx="18" cy="18" r="2"/></svg><div><b>Flota y choferes propios</b><p>Camiones cisterna operados por conductores capacitados en ética, integridad y manejo de emergencias.</p></div></div>
+        <div><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 2l8 4v6c0 5-3.5 8.5-8 10-4.5-1.5-8-5-8-10V6z"/><path d="M8.5 12l2.5 2.5 4.5-5"/></svg><div><b>Operación en regla</b><p>Trabajamos bajo las normativas del Ministerio de Industria, Comercio y Mipymes (MICM).</p></div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="servicios" aria-labelledby="t-serv">
+  <div class="w">
+    <div class="serv-top">
+      <div>
+        <h2 id="t-serv">Suministro al por mayor, a la medida de tu consumo.</h2>
+        <p class="intro">Entregas programadas o por demanda para quienes no pueden quedarse sin combustible.</p>
+      </div>
+      <a class="btn btn-p" href="#cotizar">Pedir cotización <span class="fl" aria-hidden="true">→</span></a>
+    </div>
+    <div class="servicios">
+      <article class="sv sv-1">
+        <img src="assets/generador.jpg" alt="Técnico supervisando el abastecimiento de un generador industrial" loading="lazy">
+        <div class="tx"><h3>Generación eléctrica</h3><p>Abastecimiento continuo para plantas, generadores de respaldo y proyectos que dependen de energía firme.</p></div>
+      </article>
+      <article class="sv sv-2 sv-plano">
+        <div class="tx">
+          <h3>Industrias y empresas</h3>
+          <p>Despachos directos a tus tanques, con la frecuencia que pida tu operación.</p>
+          <ul><li>Manufactura y zonas francas</li><li>Construcción y minería</li><li>Agroindustria</li><li>Hoteles y comercios</li></ul>
+        </div>
+      </article>
+      <article class="sv sv-3">
+        <img src="assets/flota-camion.jpg" alt="Camión cisterna de Excom Hispaniola" loading="lazy">
+        <div class="tx"><h3>Flotas</h3><p>Combustible para flotas de transporte y logística, sin depender de la estación.</p></div>
+      </article>
+      <article class="sv sv-4">
+        <img src="assets/carretera.jpg" alt="Vista aérea de una carretera costera con un camión cisterna" loading="lazy">
+        <div class="tx"><h3>Transporte e importación</h3><p>Importamos y movemos combustibles líquidos por todo el territorio nacional con nuestra propia flota.</p></div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section class="cadena" id="cadena" aria-labelledby="t-cad">
+  <div class="w">
+    <h2 id="t-cad">Así llega el combustible a tu operación.</h2>
+    <p class="intro">Cuatro tramos, un mismo responsable. Desliza y sigue el recorrido.</p>
+    <div class="ruta" id="ruta">
+      <div class="linea" aria-hidden="true"><div class="viva"></div></div>
+      <svg class="camion" viewBox="0 0 44 40" aria-hidden="true"><rect x="2" y="12" width="26" height="14" rx="7" fill="currentColor"/><path d="M29 15h7l5 6v5H29z" fill="#fff"/><circle cx="10" cy="30" r="4" fill="#fff"/><circle cx="34" cy="30" r="4" fill="#fff"/></svg>
+      <ol class="etapas">
+        <li><b>Refidomsa</b><p>Adquirimos el producto con acceso directo a la refinería nacional.</p><small>Origen certificado</small></li>
+        <li><b>Carga en terminal</b><p>Llenado controlado de cisternas y verificación de volúmenes.</p><small>Control de calidad</small></li>
+        <li><b>Flota Excom</b><p>Transporte en camiones propios con conductores capacitados.</p><small>Ruta planificada</small></li>
+        <li><b>Tu operación</b><p>Descarga segura en tus tanques, en la fecha y hora acordadas.</p><small>Entrega documentada</small></li>
+      </ol>
+    </div>
+  </div>
+</section>
+
+<section class="seg" id="seguridad" aria-labelledby="t-seg">
+  <div class="w grid">
+    <div>
+      <h2 id="t-seg">La seguridad no es un anexo del contrato.</h2>
+      <p class="intro">Mover combustible exige disciplina. Estos son los compromisos con los que trabajamos.</p>
+      <dl style="margin-top:2rem">
+        <div><dt>Conductores capacitados</dt><dd>Formación en ética, integridad y protocolos de emergencia para cada chofer de la flota.</dd></div>
+        <div><dt>Equipos en buen estado</dt><dd>Camiones cisterna con mantenimiento programado e inspección antes de cada despacho.</dd></div>
+        <div><dt>Cumplimiento regulatorio</dt><dd>Operación alineada con las normas del MICM para la distribución de combustibles.</dd></div>
+        <div><dt>Trazabilidad</dt><dd>Cada entrega queda documentada: producto, volumen, hora y punto de descarga.</dd></div>
+      </dl>
+    </div>
+    <figure><img src="assets/terminal-noche.jpg" alt="Terminal de carga de combustible iluminada de noche" loading="lazy"></figure>
+  </div>
+</section>
+
+<section class="est" id="cotizar" aria-labelledby="t-est">
+  <div class="w">
+    <h2 id="t-est">Calcula tu pedido en un minuto.</h2>
+    <p class="intro">Indica tu consumo y te decimos cuántos despachos necesitas. Envía la solicitud y un asesor te contacta con precio y fecha de entrega.</p>
+    <div class="est-box">
+      <form id="calc" novalidate>
+        <div class="campo">
+          <label id="l-prod">Producto</label>
+          <div class="chips" role="radiogroup" aria-labelledby="l-prod">
+            <input type="radio" name="prod" id="p1" value="Gasoil" checked><label for="p1">Gasoil</label>
+            <input type="radio" name="prod" id="p2" value="Gasolina"><label for="p2">Gasolina</label>
+            <input type="radio" name="prod" id="p3" value="Fuel oil"><label for="p3">Fuel oil</label>
+            <input type="radio" name="prod" id="p4" value="Otro / por definir"><label for="p4">Otro</label>
+          </div>
+        </div>
+        <div class="campo">
+          <div class="vol"><label for="vol">Consumo mensual</label><output id="volOut" for="vol">10,000 gal</output></div>
+          <input type="range" id="vol" min="1000" max="100000" step="1000" value="10000">
+        </div>
+        <div class="campo">
+          <label id="l-frec">Frecuencia de entrega</label>
+          <div class="chips" role="radiogroup" aria-labelledby="l-frec">
+            <input type="radio" name="frec" id="f1" value="4"><label for="f1">Semanal</label>
+            <input type="radio" name="frec" id="f2" value="2" checked><label for="f2">Quincenal</label>
+            <input type="radio" name="frec" id="f3" value="1"><label for="f3">Mensual</label>
+          </div>
+        </div>
+        <div class="dos">
+          <div class="campo"><label for="emp">Empresa</label><input type="text" id="emp" autocomplete="organization" placeholder="Nombre de la empresa"></div>
+          <div class="campo"><label for="tel">Teléfono</label><input type="tel" id="tel" autocomplete="tel" placeholder="809 000 0000"></div>
+        </div>
+        <div class="campo"><label for="ubi">Lugar de entrega</label><input type="text" id="ubi" placeholder="Ciudad o provincia"></div>
+      </form>
+      <div class="resumen" aria-live="polite">
+        <h3>Tu estimado</h3>
+        <div class="cifras">
+          <div><b id="rDesp">2</b><span>despachos al mes</span></div>
+          <div><b id="rPor">5,000</b><span>galones por despacho</span></div>
+          <div><b id="rCis">1</b><span>cisternas por despacho</span></div>
+          <div><b id="rAnual">120,000</b><span>galones al año</span></div>
+        </div>
+        <div class="tanques" id="tanques" aria-hidden="true"></div>
+        <a class="btn" id="enviar" href="mailto:info@excom.com.do">Enviar solicitud <span class="fl" aria-hidden="true">→</span></a>
+        <p class="nota">Cálculo orientativo. Supone cisternas de 8,000 galones como referencia; la capacidad real, el precio y la logística se confirman con un asesor.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="equipo" aria-labelledby="t-eq">
+  <div class="w">
+    <h2 id="t-eq">Dirección con trayectoria en energía y finanzas.</h2>
+    <div class="lideres">
+      <article class="lider">
+        <img src="assets/eduardo-asmar.jpg" alt="Eduardo Asmar" loading="lazy">
+        <div><h3>Eduardo Asmar</h3><span>Cofundador</span><p>Ingeniero industrial egresado del INTEC, con más de 10 años en ExxonMobil / Esso. Cofundador de Morini Dominicana y Supernova.</p></div>
+      </article>
+      <article class="lider">
+        <img src="assets/manuel-garcia.jpg" alt="Manuel Alejandro García" loading="lazy">
+        <div><h3>Manuel Alejandro García</h3><span>Cofundador</span><p>Egresado de la PUCMM, con estudios en Harvard y Boston University. Vicepresidente de Maga Asset Management y fundador de Global Storage en 2012.</p></div>
+      </article>
+    </div>
+    <div class="grupo">
+      <h3>Empresas vinculadas a sus fundadores</h3>
+      <ul>
+        <li><b>Global Storage</b><p>Fundada en 2012.</p></li>
+        <li><b>Morini Dominicana</b><p>Cofundada por Eduardo Asmar.</p></li>
+        <li><b>Supernova</b><p>Cofundada por Eduardo Asmar.</p></li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section class="estacion" aria-labelledby="t-estac">
+  <div class="w">
+    <div class="tx">
+      <h2 id="t-estac">Estación El Factor, Nagua.</h2>
+      <p>Además del suministro al por mayor, operamos una estación de servicio en El Factor, provincia María Trinidad Sánchez, al servicio de conductores y transportistas del nordeste.</p>
+      <a class="btn btn-s" style="margin-top:1.75rem" href="https://www.google.com/maps/search/?api=1&query=El+Factor+Nagua+Republica+Dominicana" target="_blank" rel="noopener">Cómo llegar <span class="fl" aria-hidden="true">→</span></a>
+    </div>
+    <iframe title="Mapa de El Factor, Nagua" loading="lazy" src="https://www.google.com/maps?q=El+Factor,+Nagua,+Republica+Dominicana&z=13&output=embed"></iframe>
+  </div>
+</section>
+
+<section class="faq" aria-labelledby="t-faq">
+  <div class="w grid">
+    <div><h2 id="t-faq">Preguntas frecuentes</h2><p class="intro">¿No encuentras tu respuesta? Escríbenos a info@excom.com.do.</p></div>
+    <div>
+      <details><summary>¿A qué zonas del país entregan?</summary><p>Con nuestra flota propia atendemos clientes en distintas provincias del país. Indícanos tu punto de entrega y confirmamos la logística.</p></details>
+      <details><summary>¿Hay un volumen mínimo de pedido?</summary><p>El suministro está pensado para consumo comercial e industrial. El mínimo depende del producto y la ubicación; un asesor te lo confirma al cotizar.</p></details>
+      <details><summary>¿Pueden programar entregas recurrentes?</summary><p>Sí. Acordamos contigo un calendario semanal, quincenal o mensual, y atendemos pedidos adicionales cuando tu consumo cambie.</p></details>
+      <details><summary>¿De dónde proviene el combustible?</summary><p>Contamos con acceso directo a Refidomsa, la refinería nacional, y operamos según las normativas del MICM.</p></details>
+      <details><summary>¿Cómo solicito una cotización?</summary><p>Usa la calculadora de esta página, escríbenos a info@excom.com.do o llama al (809) 683-2593.</p></details>
+    </div>
+  </div>
+</section>
+
+<section class="contacto" id="contacto" aria-labelledby="t-con">
+  <div class="w grid">
+    <div>
+      <h2 id="t-con">Hablemos de tu consumo.</h2>
+      <p class="intro">Oficina principal en Santo Domingo.</p>
+      <div class="datos">
+        <div><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 22s7-6.5 7-12a7 7 0 10-14 0c0 5.5 7 12 7 12z"/><circle cx="12" cy="10" r="2.5"/></svg><div><b>Dirección</b>Av. San Martín #279, casi esq. John F. Kennedy, Ensanche La Fe, Santo Domingo</div></div>
+        <div><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 005 5L15 13l5 2v4a2 2 0 01-2 2A16 16 0 013 6a2 2 0 012-2"/></svg><div><b>Teléfono</b><a href="tel:+18096832593">+1 (809) 683-2593</a></div></div>
+        <div><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/></svg><div><b>Correo</b><a href="mailto:info@excom.com.do">info@excom.com.do</a></div></div>
+        <div><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor"/></svg><div><b>Instagram</b><a href="https://www.instagram.com/excomhispaniola/" target="_blank" rel="noopener">@excomhispaniola</a></div></div>
+      </div>
+    </div>
+    <iframe title="Mapa de la oficina de Excom Hispaniola" loading="lazy" src="https://www.google.com/maps?q=Av.+San+Martin+279,+Ensanche+La+Fe,+Santo+Domingo&z=16&output=embed"></iframe>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="w">
+    <img src="assets/logo-blanco.png" alt="Excom Hispaniola" width="136" height="34">
+    <p>Distribución, importación y transporte de combustibles líquidos · <a href="tel:+18096832593">(809) 683-2593</a></p>
+    <p class="creditos">© Excom Hispaniola. Propuesta de sitio web preparada por Montalvo. Imágenes de terminal, generador y carretera creadas con IA a modo ilustrativo.</p>
+  </div>
+</footer>
+
+<script>
+// menú móvil
+const mb=document.querySelector('.menu-btn'),menu=document.getElementById('menu');
+mb.addEventListener('click',()=>{const a=menu.classList.toggle('abierto');mb.setAttribute('aria-expanded',a)});
+menu.addEventListener('click',e=>{if(e.target.tagName==='A'){menu.classList.remove('abierto');mb.setAttribute('aria-expanded',false)}});
+
+const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+// video de portada: solo si no hay movimiento reducido y la conexión lo permite
+const v=document.getElementById('heroVid');
+if(!reduce && !(navigator.connection&&navigator.connection.saveData)){
+  v.src='assets/hero.mp4';
+  v.addEventListener('canplay',()=>{v.play().catch(()=>{});},{once:true});
+  v.load();
+}
+
+// momento focal: la ruta se dibuja con el scroll y el camión avanza
+const ruta=document.getElementById('ruta'),etapas=[...ruta.querySelectorAll('.etapas li')];
+function pinta(){
+  const r=ruta.getBoundingClientRect(),vh=innerHeight;
+  let k=(vh*.85-r.top)/(vh*.6); k=Math.max(0,Math.min(1,k));
+  if(reduce)k=1;
+  ruta.style.setProperty('--k',k);
+  etapas.forEach((li,i)=>li.classList.toggle('on',k>=i/(etapas.length-1)-.02));
+}
+addEventListener('scroll',()=>requestAnimationFrame(pinta),{passive:true});pinta();
+
+// calculadora
+const f=document.getElementById('calc'),fmt=n=>n.toLocaleString('en-US');
+const CAP=8000;
+function calc(){
+  const vol=+f.vol.value,frec=+f.frec.value,prod=f.prod.value;
+  document.getElementById('volOut').textContent=fmt(vol)+' gal';
+  const por=Math.round(vol/frec),cis=Math.ceil(por/CAP);
+  document.getElementById('rDesp').textContent=frec;
+  document.getElementById('rPor').textContent=fmt(por);
+  document.getElementById('rCis').textContent=cis;
+  document.getElementById('rAnual').textContent=fmt(vol*12);
+  const t=document.getElementById('tanques'),n=Math.min(cis*frec,24);
+  if(t.children.length!==n){t.innerHTML='';for(let i=0;i<n;i++){const s=document.createElement('i');s.style.animationDelay=i*30+'ms';t.appendChild(s)}}
+  const fr={4:'semanal',2:'quincenal',1:'mensual'}[frec];
+  const cuerpo=`Hola, Excom Hispaniola:\n\nQuisiera una cotización de suministro.\n\nProducto: ${prod}\nConsumo mensual: ${fmt(vol)} galones\nFrecuencia: ${fr} (${fmt(por)} gal por despacho)\nEmpresa: ${f.emp.value||'-'}\nTeléfono: ${f.tel.value||'-'}\nLugar de entrega: ${f.ubi.value||'-'}\n\nGracias.`;
+  document.getElementById('enviar').href='mailto:info@excom.com.do?subject='+encodeURIComponent('Solicitud de suministro - '+(f.emp.value||prod))+'&body='+encodeURIComponent(cuerpo);
+}
+f.addEventListener('input',calc);calc();
+</script>
+</body>
+</html>
